@@ -261,8 +261,8 @@ class _LoginPageState extends State<LoginPage> {
                                   ),
                                 ],
                               ),
-                              child: SvgPicture.asset(
-                                'assets/Images/app_logo.svg',
+                              child: Image.asset(
+                                'assets/Icons/sky_high_original_logo.png',
                               ),
                             ).animate().scale(
                               duration: 800.ms,

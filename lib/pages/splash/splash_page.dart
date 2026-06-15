@@ -75,8 +75,8 @@ class _SplashPageState extends State<SplashPage> {
                       ),
                     ],
                   ),
-                  child: SvgPicture.asset(
-                    'assets/Images/app_logo.svg',
+                  child: Image.asset(
+                    'assets/Icons/sky_high_original_logo.png',
                     width: 140,
                     height: 140,
                   ),

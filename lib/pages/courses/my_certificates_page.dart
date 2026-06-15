@@ -16,7 +16,7 @@ class MyCertificatesPage extends StatefulWidget {
 class _MyCertificatesPageState extends State<MyCertificatesPage> {
   final Dio _dio = ApiService().dio;
   final TextEditingController _searchController = TextEditingController();
-  
+
   List<dynamic> _allCertificates = [];
   List<dynamic> _filteredCertificates = [];
   bool _isLoading = true;
@@ -72,7 +72,9 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
       } else {
         _filteredCertificates = _allCertificates.where((cert) {
           final title = (cert['category_title'] ?? '').toString().toLowerCase();
-          final code = (cert['certificate_code'] ?? '').toString().toLowerCase();
+          final code = (cert['certificate_code'] ?? '')
+              .toString()
+              .toLowerCase();
           return title.contains(query) || code.contains(query);
         }).toList();
       }
@@ -83,8 +85,18 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
     try {
       final dateTime = DateTime.parse(dateStr);
       final months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec',
       ];
       return '${months[dateTime.month - 1]} ${dateTime.day}, ${dateTime.year}';
     } catch (_) {
@@ -418,7 +430,8 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        childAspectRatio: 0.65, // Elegant tall cards to prevent overflowing text
+        childAspectRatio:
+            0.65, // Elegant tall cards to prevent overflowing text
         crossAxisSpacing: 16,
         mainAxisSpacing: 16,
       ),
@@ -429,25 +442,28 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
         final code = cert['certificate_code'] ?? 'SH-XXXXXX';
         final issuedAt = cert['issued_at'] ?? '';
         final rawPath = cert['pdf_path'] ?? '';
-        
+
         // Standardize base path to premium https domain
         final fullPdfUrl = rawPath.startsWith('http')
             ? rawPath
             : 'https://skyhighdevapi.digilogy.dev/$rawPath';
-            
+
         final securePdfUrl = fullPdfUrl.startsWith('http://')
             ? fullPdfUrl.replaceFirst('http://', 'https://')
             : fullPdfUrl;
 
         return _buildCertificateCard(
-          title,
-          code,
-          issuedAt,
-          securePdfUrl,
-          primaryColor,
-          secondaryPrimary,
-          accentHighlight,
-        ).animate().fadeIn(delay: (index * 50).ms).scale(begin: const Offset(0.9, 0.9));
+              title,
+              code,
+              issuedAt,
+              securePdfUrl,
+              primaryColor,
+              secondaryPrimary,
+              accentHighlight,
+            )
+            .animate()
+            .fadeIn(delay: (index * 50).ms)
+            .scale(begin: const Offset(0.9, 0.9));
       },
     );
   }
@@ -548,7 +564,7 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  
+
                   // Action Buttons (View, Download)
                   Row(
                     children: [
@@ -556,11 +572,7 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
                       Expanded(
                         child: OutlinedButton(
                           onPressed: () {
-                            PdfViewerPage.open(
-                              context,
-                              pdfUrl,
-                              title,
-                            );
+                            PdfViewerPage.open(context, pdfUrl, title);
                           },
                           style: OutlinedButton.styleFrom(
                             side: BorderSide(color: primaryColor, width: 1.5),
@@ -580,7 +592,7 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
                         ),
                       ),
                       const SizedBox(width: 6),
-                      
+
                       // Download
                       Expanded(
                         child: ElevatedButton(
@@ -588,7 +600,10 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
                             final Uri uri = Uri.parse(pdfUrl);
                             try {
                               if (await canLaunchUrl(uri)) {
-                                await launchUrl(uri, mode: LaunchMode.externalApplication);
+                                await launchUrl(
+                                  uri,
+                                  mode: LaunchMode.externalApplication,
+                                );
                               }
                             } catch (_) {}
                           },
