@@ -9,6 +9,7 @@ import 'package:sky_high/data/models/study_material_model.dart';
 import 'package:sky_high/data/models/mock_question_model.dart';
 import 'package:sky_high/data/models/mcq_set_model.dart';
 import 'package:sky_high/data/models/mock_test_result_model.dart';
+import 'package:sky_high/data/models/job_model.dart';
 
 class ExamService {
   static final ExamService _instance = ExamService._internal();
@@ -18,6 +19,25 @@ class ExamService {
   final String baseUrl = ApiService.baseUrl;
 
   ExamService._internal();
+
+  Future<List<JobModel>> getPostedJobs({int limit = 5}) async {
+    try {
+      final response = await _dio.get(
+        '$baseUrl/admin/posted-jobs',
+        queryParameters: {'limit': limit},
+      );
+      if (response.statusCode == 200 || response.statusCode == 304) {
+        final List<dynamic> data = response.data;
+        return data
+            .map((json) => JobModel.fromJson(json as Map<String, dynamic>))
+            .toList();
+      }
+      return [];
+    } catch (e) {
+      print("ExamService: Error getting posted jobs: $e");
+      return [];
+    }
+  }
 
   Future<List<ExamCategoryModel>> getCategories() async {
     try {

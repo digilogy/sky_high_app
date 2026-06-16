@@ -17,7 +17,7 @@ class LocalizationService {
       'search_hint': 'Search courses, tests, subjects...',
       'categories': 'Categories',
       'continue_studying': 'Continue Studying',
-      'free_exams': 'Free Exams',
+      'free_exams': 'Free Mock Tests',
       'study_materials': 'Study Materials',
       'view_all': 'View All',
       'login': 'Login',

@@ -1,3 +1,5 @@
+import 'package:sky_high/core/utils/localization_helper.dart';
+
 class JobModel {
   final int id;
   final int companyId;
@@ -25,8 +27,8 @@ class JobModel {
     return JobModel(
       id: json['id'] ?? 0,
       companyId: json['company_id'] ?? 0,
-      title: json['title'] ?? '',
-      description: json['description'],
+      title: LocalizationHelper.getLocalized(json, 'title'),
+      description: LocalizationHelper.getLocalized(json, 'description'),
       location: json['location'],
       salary: json['salary'],
       jobType: json['job_type'],

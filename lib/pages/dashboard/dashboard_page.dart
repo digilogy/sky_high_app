@@ -27,6 +27,8 @@ import 'package:sky_high/pages/dashboard/widgets/whatsapp_section.dart';
 import 'package:sky_high/pages/dashboard/widgets/testimonials_section.dart';
 import 'package:sky_high/pages/dashboard/widgets/about_us_section.dart';
 import 'package:sky_high/pages/dashboard/widgets/profile_tab.dart';
+import 'package:sky_high/pages/dashboard/widgets/popular_posting_section.dart';
+import 'package:sky_high/data/models/job_model.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -46,6 +48,7 @@ class _DashboardPageState extends State<DashboardPage> {
   Future<List<TestimonialModel>>? _testimonialsFuture;
   Future<List<FreeExamModel>>? _freeExamsFuture;
   Future<List<StudyMaterialModel>>? _studyMaterialsFuture;
+  Future<List<JobModel>>? _postedJobsFuture;
   int _notificationCount = 0;
   final NotificationService _notificationService = NotificationService();
 
@@ -59,6 +62,7 @@ class _DashboardPageState extends State<DashboardPage> {
     _studyMaterialsFuture = ExamService().getStudyMaterials(
       language: selectedLang,
     );
+    _postedJobsFuture = ExamService().getPostedJobs(limit: 5);
     _loadNotificationCount();
     _loadRecentStudy();
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -83,6 +87,7 @@ class _DashboardPageState extends State<DashboardPage> {
       _studyMaterialsFuture = ExamService().getStudyMaterials(
         language: selectedLang,
       );
+      _postedJobsFuture = ExamService().getPostedJobs(limit: 5);
       _loadNotificationCount();
       _loadRecentStudy();
     });
@@ -158,6 +163,8 @@ class _DashboardPageState extends State<DashboardPage> {
                 ),
                 const SizedBox(height: 30),
                 CoursesSection(categoriesFuture: _categoriesFuture),
+                PopularPostingSection(postedJobsFuture: _postedJobsFuture),
+                const SizedBox(height: 15),
                 FreeExamsSection(freeExamsFuture: _freeExamsFuture),
                 StudyMaterialsSection(
                   studyMaterialsFuture: _studyMaterialsFuture,

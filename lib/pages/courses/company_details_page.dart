@@ -151,7 +151,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
     });
   }
 
-  String _getAboutText() {
+  String? _getAboutText() {
     if (_entityDetails != null) {
       final localizedAbout = LocalizationHelper.getLocalized(
         _entityDetails!,
@@ -163,7 +163,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
     }
     return widget.company.description?.isNotEmpty == true
         ? widget.company.description!
-        : _l10n.tr('company_default_desc');
+        : null;
   }
 
   Future<void> _loadLastStudied() async {
@@ -236,6 +236,97 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
     setState(() {
       _lastStudiedSubJob = subJob;
     });
+  }
+
+  void _showNoPostAvailableDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => Dialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(28),
+        ),
+        elevation: 0,
+        backgroundColor: Colors.transparent,
+        child: Container(
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            shape: BoxShape.rectangle,
+            borderRadius: BorderRadius.circular(28),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.15),
+                blurRadius: 25,
+                offset: const Offset(0, 10),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 64,
+                height: 64,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF6C63FF).withOpacity(0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: const Center(
+                  child: Icon(
+                    Icons.info_outline_rounded,
+                    color: Color(0xFF6C63FF),
+                    size: 32,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              Text(
+                'No Posts Available',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  color: const Color(0xFF1A1D2E),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                'There are no specialized training paths or sub-posts currently available for this opening. Please check back later.',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 13.5,
+                  color: const Color(0xFF6B7280),
+                  height: 1.5,
+                ),
+              ),
+              const SizedBox(height: 24),
+              SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: ElevatedButton(
+                  onPressed: () => Navigator.pop(context),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF6C63FF),
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: Text(
+                    'Okay',
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -461,14 +552,33 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                             ),
                           ),
                           const SizedBox(height: 8),
-                          Text(
-                            aboutText,
-                            style: GoogleFonts.plusJakartaSans(
-                              fontSize: 14.5,
-                              color: Colors.white70,
-                              height: 1.6,
-                            ),
-                          ),
+                          aboutText != null
+                              ? Text(
+                                  aboutText,
+                                  style: GoogleFonts.plusJakartaSans(
+                                    fontSize: 14.5,
+                                    color: Colors.white70,
+                                    height: 1.6,
+                                  ),
+                                )
+                              : Row(
+                                  children: [
+                                    const Icon(
+                                      Icons.info_outline_rounded,
+                                      color: Colors.white60,
+                                      size: 18,
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      'No description available',
+                                      style: GoogleFonts.plusJakartaSans(
+                                        fontSize: 13.5,
+                                        color: Colors.white60,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                         ],
                       ),
                     ),
@@ -555,6 +665,10 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                                 // Expandable header row
                                 InkWell(
                                   onTap: () {
+                                    if (matchingSubs.isEmpty) {
+                                      _showNoPostAvailableDialog();
+                                      return;
+                                    }
                                     setState(() {
                                       _expandedJobIndex = isSelected ? null : i;
                                     });
@@ -1003,20 +1117,42 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
           const SizedBox(height: 12),
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.all(18),
+            padding: desc != null
+                ? const EdgeInsets.all(18)
+                : const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
             decoration: BoxDecoration(
-              color: _kWhite,
+              color: desc != null ? _kWhite : const Color(0xFFF8FAFC),
               borderRadius: BorderRadius.circular(18),
               border: Border.all(color: const Color(0xFFE5E7EB)),
             ),
-            child: Text(
-              desc,
-              style: GoogleFonts.plusJakartaSans(
-                fontSize: 13.5,
-                color: const Color(0xFF6B7280),
-                height: 1.7,
-              ),
-            ),
+            child: desc != null
+                ? Text(
+                    desc,
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 13.5,
+                      color: const Color(0xFF6B7280),
+                      height: 1.7,
+                    ),
+                  )
+                : Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.info_outline_rounded,
+                        color: const Color(0xFF94A3B8).withOpacity(0.8),
+                        size: 28,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        'No description available',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFF64748B),
+                        ),
+                      ),
+                    ],
+                  ),
           ),
         ],
       ).animate().fadeIn(duration: 500.ms).slideY(begin: 0.1),
@@ -1212,6 +1348,10 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
 
                   return GestureDetector(
                         onTap: () {
+                          if (matchingSubs.isEmpty) {
+                            _showNoPostAvailableDialog();
+                            return;
+                          }
                           setState(() {
                             _expandedJobIndex = isSelected ? null : i;
                           });
