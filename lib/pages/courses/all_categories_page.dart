@@ -57,15 +57,16 @@ class _AllCategoriesPageState extends State<AllCategoriesPage> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F9FB),
+      backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF9F9FB),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back_ios_new,
-            color: Color(0xFF1E293B),
+            color: isDark ? Colors.white : const Color(0xFF1E293B),
             size: 20,
           ),
           onPressed: () {
@@ -84,22 +85,22 @@ class _AllCategoriesPageState extends State<AllCategoriesPage> {
             ? Container(
                 height: 45,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF1F5F9),
+                  color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: TextField(
                   controller: _searchController,
                   onChanged: _filterCategories,
                   autofocus: true,
-                  style: GoogleFonts.inter(fontSize: 14),
+                  style: GoogleFonts.inter(fontSize: 14, color: isDark ? Colors.white : Colors.black),
                   decoration: InputDecoration(
                     hintText: _l10n.tr('search_categories'),
                     hintStyle: GoogleFonts.inter(
-                      color: const Color(0xFF94A3B8),
+                      color: isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8),
                     ),
-                    prefixIcon: const Icon(
+                    prefixIcon: Icon(
                       Icons.search,
-                      color: Color(0xFF94A3B8),
+                      color: isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8),
                       size: 20,
                     ),
                     border: InputBorder.none,
@@ -110,7 +111,7 @@ class _AllCategoriesPageState extends State<AllCategoriesPage> {
             : Text(
                 _l10n.tr('all_categories'),
                 style: GoogleFonts.inter(
-                  color: const Color(0xFF1E293B),
+                  color: isDark ? Colors.white : const Color(0xFF1E293B),
                   fontWeight: FontWeight.bold,
                   fontSize: 20,
                 ),
@@ -119,13 +120,13 @@ class _AllCategoriesPageState extends State<AllCategoriesPage> {
         actions: [
           if (!_isSearching)
             IconButton(
-              icon: const Icon(Icons.search, color: Color(0xFF1E293B)),
+              icon: Icon(Icons.search, color: isDark ? Colors.white : const Color(0xFF1E293B)),
               onPressed: () => setState(() => _isSearching = true),
             ),
         ],
       ),
       body: _filteredCategories.isEmpty
-          ? _buildEmptyState()
+          ? _buildEmptyState(isDark)
           : ListView.builder(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
               itemCount: _filteredCategories.length,
@@ -146,10 +147,10 @@ class _AllCategoriesPageState extends State<AllCategoriesPage> {
                     margin: const EdgeInsets.only(bottom: 12),
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: isDark ? const Color(0xFF1E293B) : Colors.white,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: const Color(0xFFF1F5F9),
+                        color: isDark ? Colors.white10 : const Color(0xFFF1F5F9),
                         width: 1,
                       ),
                       boxShadow: [
@@ -185,17 +186,17 @@ class _AllCategoriesPageState extends State<AllCategoriesPage> {
                                 style: GoogleFonts.plusJakartaSans(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w800,
-                                  color: const Color(0xFF1E293B),
+                                  color: isDark ? Colors.white : const Color(0xFF1E293B),
                                   letterSpacing: 0.3,
                                 ),
                               ),
                               const SizedBox(height: 4),
                               Row(
                                 children: [
-                                  const Icon(
+                                  Icon(
                                     Icons.menu_book_rounded,
                                     size: 12,
-                                    color: Color(0xFF64748B),
+                                    color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                                   ),
                                   const SizedBox(width: 4),
                                   Text(
@@ -203,7 +204,7 @@ class _AllCategoriesPageState extends State<AllCategoriesPage> {
                                     style: GoogleFonts.plusJakartaSans(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w600,
-                                      color: const Color(0xFF64748B),
+                                      color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                                     ),
                                   ),
                                 ],
@@ -214,14 +215,14 @@ class _AllCategoriesPageState extends State<AllCategoriesPage> {
                         // Arrow icon on the right
                         Container(
                           padding: const EdgeInsets.all(8),
-                          decoration: const BoxDecoration(
-                            color: Color(0xFFF1F5F9),
+                          decoration: BoxDecoration(
+                            color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.arrow_forward_rounded,
                             size: 14,
-                            color: Color(0xFF64748B),
+                            color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                           ),
                         ),
                       ],
@@ -236,26 +237,26 @@ class _AllCategoriesPageState extends State<AllCategoriesPage> {
     );
   }
 
-  Widget _buildEmptyState() {
+  Widget _buildEmptyState(bool isDark) {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.search_off_rounded, size: 80, color: Colors.blueGrey[100]),
+          Icon(Icons.search_off_rounded, size: 80, color: isDark ? Colors.blueGrey[800] : Colors.blueGrey[100]),
           const SizedBox(height: 16),
           Text(
             _l10n.tr('no_categories_found'),
             style: GoogleFonts.inter(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: const Color(0xFF1E293B),
+              color: isDark ? Colors.white : const Color(0xFF1E293B),
             ),
             maxLines: 2,
           ),
           const SizedBox(height: 8),
           Text(
             _l10n.tr('try_searching_else'),
-            style: GoogleFonts.inter(color: const Color(0xFF64748B)),
+            style: GoogleFonts.inter(color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B)),
             maxLines: 2,
           ),
         ],

@@ -197,9 +197,10 @@ class _LoginDialogState extends State<LoginDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-      backgroundColor: Colors.white,
+      backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
       surfaceTintColor: Colors.transparent,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 420),
@@ -219,11 +220,11 @@ class _LoginDialogState extends State<LoginDialog> {
                       style: GoogleFonts.inter(
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF0F172A),
+                        color: isDark ? Colors.white : const Color(0xFF0F172A),
                       ),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.close_rounded, color: Color(0xFF64748B)),
+                      icon: Icon(Icons.close_rounded, color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B)),
                       onPressed: () => Navigator.pop(context),
                     ),
                   ],
@@ -235,7 +236,7 @@ class _LoginDialogState extends State<LoginDialog> {
                   'Please sign in to your account to access free exams and track your progress.',
                   style: GoogleFonts.inter(
                     fontSize: 14,
-                    color: const Color(0xFF64748B),
+                    color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                     height: 1.4,
                   ),
                 ),
@@ -245,10 +246,10 @@ class _LoginDialogState extends State<LoginDialog> {
                 Container(
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF1F5F9),
+                    color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                      color: const Color(0xFFE2E8F0),
+                      color: isDark ? Colors.white10 : const Color(0xFFE2E8F0),
                     ),
                   ),
                   child: Row(
@@ -280,10 +281,10 @@ class _LoginDialogState extends State<LoginDialog> {
                 // Email field with Autocomplete
                 Container(
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF8FAFC),
+                    color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                      color: const Color(0xFFE2E8F0),
+                      color: isDark ? Colors.white10 : const Color(0xFFE2E8F0),
                     ),
                   ),
                   child: RawAutocomplete<String>(
@@ -305,19 +306,20 @@ class _LoginDialogState extends State<LoginDialog> {
                       _emailController.text = selection;
                     },
                     optionsViewBuilder: (context, onSelected, options) {
+                      final subIsDark = Theme.of(context).brightness == Brightness.dark;
                       return Align(
                         alignment: Alignment.topLeft,
                         child: Material(
                           elevation: 8.0,
                           borderRadius: BorderRadius.circular(16),
-                          color: Colors.white,
+                          color: subIsDark ? const Color(0xFF1E293B) : Colors.white,
                           child: Container(
                             width: 320,
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: subIsDark ? const Color(0xFF1E293B) : Colors.white,
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(
-                                color: const Color(0xFFE2E8F0),
+                                color: subIsDark ? Colors.white10 : const Color(0xFFE2E8F0),
                               ),
                             ),
                             child: ListView.builder(
@@ -346,7 +348,7 @@ class _LoginDialogState extends State<LoginDialog> {
                                             option,
                                             style: GoogleFonts.inter(
                                               fontSize: 14,
-                                              color: const Color(0xFF0F172A),
+                                              color: subIsDark ? Colors.white : const Color(0xFF0F172A),
                                               fontWeight: FontWeight.w500,
                                             ),
                                           ),
@@ -367,23 +369,24 @@ class _LoginDialogState extends State<LoginDialog> {
                       focusNode,
                       onFieldSubmitted,
                     ) {
+                      final fieldIsDark = Theme.of(context).brightness == Brightness.dark;
                       return TextField(
                         controller: controller,
                         focusNode: focusNode,
                         keyboardType: TextInputType.emailAddress,
                         style: GoogleFonts.inter(
-                          color: const Color(0xFF0F172A),
+                          color: fieldIsDark ? Colors.white : const Color(0xFF0F172A),
                           fontSize: 15,
                         ),
                         decoration: InputDecoration(
                           hintText: _l10n.tr('email_address'),
                           hintStyle: GoogleFonts.inter(
-                            color: const Color(0xFF94A3B8),
+                            color: fieldIsDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8),
                             fontSize: 15,
                           ),
-                          prefixIcon: const Icon(
+                          prefixIcon: Icon(
                             Icons.alternate_email_rounded,
-                            color: Color(0xFF94A3B8),
+                            color: fieldIsDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8),
                             size: 20,
                           ),
                           border: InputBorder.none,
@@ -417,7 +420,7 @@ class _LoginDialogState extends State<LoginDialog> {
                             : _l10n.tr('resend_otp'),
                         style: GoogleFonts.inter(
                           color: _resendSeconds > 0
-                              ? const Color(0xFF94A3B8)
+                              ? (isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8))
                               : const Color(0xFF3B82F6),
                           fontWeight: FontWeight.w700,
                           fontSize: 12,
@@ -490,6 +493,7 @@ class _LoginDialogState extends State<LoginDialog> {
   }
 
   Widget _buildMethodTab(String title, bool isSelected, VoidCallback onTap) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Expanded(
       child: GestureDetector(
         onTap: onTap,
@@ -503,7 +507,7 @@ class _LoginDialogState extends State<LoginDialog> {
           child: Text(
             title,
             style: GoogleFonts.inter(
-              color: isSelected ? Colors.white : const Color(0xFF94A3B8),
+              color: isSelected ? Colors.white : (isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8)),
               fontWeight: FontWeight.w800,
               fontSize: 12,
             ),
@@ -520,31 +524,32 @@ class _LoginDialogState extends State<LoginDialog> {
     bool isPassword = false,
     TextInputType keyboardType = TextInputType.text,
   }) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: isDark ? Colors.white10 : const Color(0xFFE2E8F0)),
       ),
       child: TextField(
         controller: controller,
         obscureText: isPassword && _obscurePassword,
         keyboardType: keyboardType,
-        style: GoogleFonts.inter(color: const Color(0xFF0F172A), fontSize: 15),
+        style: GoogleFonts.inter(color: isDark ? Colors.white : const Color(0xFF0F172A), fontSize: 15),
         decoration: InputDecoration(
           hintText: hint,
           hintStyle: GoogleFonts.inter(
-            color: const Color(0xFF94A3B8),
+            color: isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8),
             fontSize: 15,
           ),
-          prefixIcon: Icon(icon, color: const Color(0xFF94A3B8), size: 20),
+          prefixIcon: Icon(icon, color: isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8), size: 20),
           suffixIcon: isPassword
               ? IconButton(
                   icon: Icon(
                     _obscurePassword
                         ? Icons.visibility_off_rounded
                         : Icons.visibility_rounded,
-                    color: const Color(0xFF94A3B8),
+                    color: isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8),
                     size: 20,
                   ),
                   onPressed: () =>

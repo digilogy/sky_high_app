@@ -84,25 +84,26 @@ class _NotificationPageState extends State<NotificationPage> {
   @override
   Widget build(BuildContext context) {
     final filtered = _filteredNotifications;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: isDark ? Theme.of(context).scaffoldBackgroundColor : const Color(0xFFF8FAFC),
       appBar: AppBar(
         title: Text(
           _l10n.tr('notifications'),
           style: GoogleFonts.outfit(
             fontWeight: FontWeight.bold,
-            color: const Color(0xFF1E293B),
+            color: isDark ? Colors.white : const Color(0xFF1E293B),
             fontSize: 20,
           ),
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: isDark ? Theme.of(context).colorScheme.surface : Colors.white,
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back_ios_new_rounded,
-            color: Color(0xFF1E293B),
+            color: isDark ? Colors.white : const Color(0xFF1E293B),
             size: 20,
           ),
           onPressed: () => Navigator.pop(context),
@@ -111,17 +112,17 @@ class _NotificationPageState extends State<NotificationPage> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _notifications.isEmpty
-          ? _buildEmptyState()
+          ? _buildEmptyState(isDark)
           : Column(
               children: [
-                _buildFilterChips(),
+                _buildFilterChips(isDark),
                 Expanded(
                   child: filtered.isEmpty
-                      ? _buildFilteredEmptyState()
+                      ? _buildFilteredEmptyState(isDark)
                       : RefreshIndicator(
                           onRefresh: _loadNotifications,
                           color: const Color(0xFF00897B),
-                          backgroundColor: Colors.white,
+                          backgroundColor: isDark ? Theme.of(context).colorScheme.surface : Colors.white,
                           child: ListView.builder(
                             padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
                             itemCount: filtered.length,
@@ -169,33 +170,26 @@ class _NotificationPageState extends State<NotificationPage> {
                               IconData iconData;
 
                               if (isJob) {
-                                themeColor = const Color(
-                                  0xFF10B981,
-                                ); // Emerald Green
-                                bgLight = const Color(0xFFECFDF5);
+                                themeColor = const Color(0xFF10B981); // Emerald Green
+                                bgLight = isDark ? themeColor.withOpacity(0.15) : const Color(0xFFECFDF5);
                                 iconData = Icons.work_outline_rounded;
                               } else {
                                 switch (urgency) {
                                   case 'high':
                                     themeColor = const Color(0xFFEF4444); // Red
-                                    bgLight = const Color(0xFFFEF2F2);
+                                    bgLight = isDark ? themeColor.withOpacity(0.15) : const Color(0xFFFEF2F2);
                                     iconData = Icons.campaign_rounded;
                                     break;
                                   case 'low':
-                                    themeColor = const Color(
-                                      0xFF6C63FF,
-                                    ); // Blue/Indigo
-                                    bgLight = const Color(0xFFEEF2FF);
+                                    themeColor = const Color(0xFF6C63FF); // Blue/Indigo
+                                    bgLight = isDark ? themeColor.withOpacity(0.15) : const Color(0xFFEEF2FF);
                                     iconData = Icons.notifications_rounded;
                                     break;
                                   case 'medium':
                                   default:
-                                    themeColor = const Color(
-                                      0xFFF59E0B,
-                                    ); // Amber
-                                    bgLight = const Color(0xFFFFFBEB);
-                                    iconData =
-                                        Icons.notifications_active_rounded;
+                                    themeColor = const Color(0xFFF59E0B); // Amber
+                                    bgLight = isDark ? themeColor.withOpacity(0.15) : const Color(0xFFFFFBEB);
+                                    iconData = Icons.notifications_active_rounded;
                                     break;
                                 }
                               }
@@ -204,16 +198,16 @@ class _NotificationPageState extends State<NotificationPage> {
                                     margin: const EdgeInsets.only(bottom: 16),
                                     padding: const EdgeInsets.all(16),
                                     decoration: BoxDecoration(
-                                      color: Colors.white,
+                                      color: isDark ? Theme.of(context).colorScheme.surface : Colors.white,
                                       borderRadius: BorderRadius.circular(20),
                                       border: Border.all(
-                                        color: const Color(0xFFF1F5F9),
+                                        color: isDark ? Colors.white10 : const Color(0xFFF1F5F9),
                                       ),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: const Color(
-                                            0xFF0F172A,
-                                          ).withOpacity(0.02),
+                                          color: isDark
+                                              ? Colors.black.withOpacity(0.2)
+                                              : const Color(0xFF0F172A).withOpacity(0.02),
                                           blurRadius: 10,
                                           offset: const Offset(0, 4),
                                         ),
@@ -229,9 +223,7 @@ class _NotificationPageState extends State<NotificationPage> {
                                           width: 48,
                                           decoration: BoxDecoration(
                                             color: bgLight,
-                                            borderRadius: BorderRadius.circular(
-                                              14,
-                                            ),
+                                            borderRadius: BorderRadius.circular(14),
                                           ),
                                           child: Icon(
                                             iconData,
@@ -254,9 +246,7 @@ class _NotificationPageState extends State<NotificationPage> {
                                                 style: GoogleFonts.outfit(
                                                   fontSize: 16,
                                                   fontWeight: FontWeight.bold,
-                                                  color: const Color(
-                                                    0xFF1E293B,
-                                                  ),
+                                                  color: isDark ? Colors.white : const Color(0xFF1E293B),
                                                   height: 1.3,
                                                 ),
                                               ),
@@ -268,9 +258,7 @@ class _NotificationPageState extends State<NotificationPage> {
                                                   description,
                                                   style: GoogleFonts.inter(
                                                     fontSize: 13,
-                                                    color: const Color(
-                                                      0xFF475569,
-                                                    ),
+                                                    color: isDark ? Colors.white70 : const Color(0xFF475569),
                                                     height: 1.4,
                                                   ),
                                                 ),
@@ -280,21 +268,18 @@ class _NotificationPageState extends State<NotificationPage> {
                                               const SizedBox(height: 10),
                                               Row(
                                                 children: [
-                                                  const Icon(
+                                                  Icon(
                                                     Icons.access_time_rounded,
                                                     size: 12,
-                                                    color: Color(0xFF94A3B8),
+                                                    color: isDark ? Colors.white38 : const Color(0xFF94A3B8),
                                                   ),
                                                   const SizedBox(width: 4),
                                                   Text(
                                                     _formatDate(createdAt),
                                                     style: GoogleFonts.inter(
                                                       fontSize: 11,
-                                                      color: const Color(
-                                                        0xFF94A3B8,
-                                                      ),
-                                                      fontWeight:
-                                                          FontWeight.w500,
+                                                      color: isDark ? Colors.white38 : const Color(0xFF94A3B8),
+                                                      fontWeight: FontWeight.w500,
                                                     ),
                                                   ),
                                                 ],
@@ -320,6 +305,7 @@ class _NotificationPageState extends State<NotificationPage> {
                                                         '💼 $totalVacancy Vacancies',
                                                         const Color(0xFF10B981),
                                                         const Color(0xFFECFDF5),
+                                                        isDark,
                                                       ),
                                                     // Date range tag
                                                     if (dateRange.isNotEmpty)
@@ -327,6 +313,7 @@ class _NotificationPageState extends State<NotificationPage> {
                                                         '📅 $dateRange',
                                                         const Color(0xFFF59E0B),
                                                         const Color(0xFFFFFBEB),
+                                                        isDark,
                                                       ),
                                                     // Exam Name tag
                                                     if (examName.isNotEmpty)
@@ -334,13 +321,15 @@ class _NotificationPageState extends State<NotificationPage> {
                                                         '🎓 $examName',
                                                         const Color(0xFF6C63FF),
                                                         const Color(0xFFEEF2FF),
+                                                        isDark,
                                                       ),
                                                     // Company Name tag
                                                     if (companyName.isNotEmpty)
                                                       _buildBadge(
                                                         '🏢 $companyName',
-                                                        const Color(0xFF475569),
-                                                        const Color(0xFFF1F5F9),
+                                                        isDark ? Colors.white70 : const Color(0xFF475569),
+                                                        isDark ? Colors.white10 : const Color(0xFFF1F5F9),
+                                                        isDark,
                                                       ),
                                                     // Category Name tag
                                                     if (categoryName.isNotEmpty)
@@ -348,6 +337,7 @@ class _NotificationPageState extends State<NotificationPage> {
                                                         '🏷️ $categoryName',
                                                         const Color(0xFF0D9488),
                                                         const Color(0xFFF0FDFA),
+                                                        isDark,
                                                       ),
                                                   ],
                                                 ),
@@ -373,7 +363,7 @@ class _NotificationPageState extends State<NotificationPage> {
     );
   }
 
-  Widget _buildFilterChips() {
+  Widget _buildFilterChips(bool isDark) {
     final filters = [
       {'key': 'all', 'label': 'All'},
       {'key': 'high', 'label': 'High'},
@@ -426,12 +416,14 @@ class _NotificationPageState extends State<NotificationPage> {
               margin: const EdgeInsets.only(right: 10),
               padding: const EdgeInsets.symmetric(horizontal: 18),
               decoration: BoxDecoration(
-                color: isSelected ? activeBg : Colors.white,
+                color: isSelected
+                    ? (isDark ? activeColor.withOpacity(0.15) : activeBg)
+                    : (isDark ? Colors.white10 : Colors.white),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
                   color: isSelected
-                      ? activeColor.withOpacity(0.3)
-                      : const Color(0xFFF1F5F9),
+                      ? activeColor.withOpacity(isDark ? 0.6 : 0.3)
+                      : (isDark ? Colors.white12 : const Color(0xFFF1F5F9)),
                   width: 1.5,
                 ),
                 boxShadow: isSelected
@@ -450,7 +442,9 @@ class _NotificationPageState extends State<NotificationPage> {
                 style: GoogleFonts.outfit(
                   fontSize: 14,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-                  color: isSelected ? activeColor : const Color(0xFF64748B),
+                  color: isSelected
+                      ? (isDark ? activeColor.withOpacity(0.9) : activeColor)
+                      : (isDark ? Colors.white60 : const Color(0xFF64748B)),
                 ),
               ),
             ),
@@ -460,26 +454,26 @@ class _NotificationPageState extends State<NotificationPage> {
     );
   }
 
-  Widget _buildBadge(String label, Color color, Color bgColor) {
+  Widget _buildBadge(String label, Color color, Color bgColor, bool isDark) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: bgColor,
+        color: isDark ? color.withOpacity(0.15) : bgColor,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withOpacity(0.15)),
+        border: Border.all(color: color.withOpacity(isDark ? 0.3 : 0.15)),
       ),
       child: Text(
         label,
         style: GoogleFonts.inter(
           fontSize: 10,
           fontWeight: FontWeight.bold,
-          color: color,
+          color: isDark ? color.withOpacity(0.9) : color,
         ),
       ),
     );
   }
 
-  Widget _buildFilteredEmptyState() {
+  Widget _buildFilteredEmptyState(bool isDark) {
     final capitalized =
         _selectedUrgency[0].toUpperCase() + _selectedUrgency.substring(1);
     return Center(
@@ -489,13 +483,13 @@ class _NotificationPageState extends State<NotificationPage> {
           Container(
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: const Color(0xFFCBD5E1).withOpacity(0.1),
+              color: isDark ? Colors.white10 : const Color(0xFFCBD5E1).withOpacity(0.1),
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.filter_list_off_rounded,
               size: 64,
-              color: Color(0xFF94A3B8),
+              color: isDark ? Colors.white38 : const Color(0xFF94A3B8),
             ),
           ),
           const SizedBox(height: 24),
@@ -504,7 +498,7 @@ class _NotificationPageState extends State<NotificationPage> {
             style: GoogleFonts.outfit(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: const Color(0xFF1E293B),
+              color: isDark ? Colors.white : const Color(0xFF1E293B),
             ),
           ),
           const SizedBox(height: 8),
@@ -512,7 +506,7 @@ class _NotificationPageState extends State<NotificationPage> {
             'Try selecting another filter level above',
             style: GoogleFonts.inter(
               fontSize: 14,
-              color: const Color(0xFF64748B),
+              color: isDark ? Colors.white54 : const Color(0xFF64748B),
             ),
           ),
         ],
@@ -520,7 +514,7 @@ class _NotificationPageState extends State<NotificationPage> {
     );
   }
 
-  Widget _buildEmptyState() {
+  Widget _buildEmptyState(bool isDark) {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -528,13 +522,13 @@ class _NotificationPageState extends State<NotificationPage> {
           Container(
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: const Color(0xFFCBD5E1).withOpacity(0.1),
+              color: isDark ? Colors.white10 : const Color(0xFFCBD5E1).withOpacity(0.1),
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.notifications_off_outlined,
               size: 72,
-              color: Color(0xFF94A3B8),
+              color: isDark ? Colors.white38 : const Color(0xFF94A3B8),
             ),
           ),
           const SizedBox(height: 24),
@@ -543,7 +537,7 @@ class _NotificationPageState extends State<NotificationPage> {
             style: GoogleFonts.outfit(
               fontSize: 20,
               fontWeight: FontWeight.bold,
-              color: const Color(0xFF1E293B),
+              color: isDark ? Colors.white : const Color(0xFF1E293B),
             ),
           ),
         ],

@@ -14,12 +14,13 @@ class FreeExamsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = LocalizationService();
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return FutureBuilder<List<FreeExamModel>>(
       future: freeExamsFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return _buildFreeExamSkeleton();
+          return _buildFreeExamSkeleton(context);
         }
 
         final exams = snapshot.hasData ? snapshot.data! : <FreeExamModel>[];
@@ -41,29 +42,11 @@ class FreeExamsSection extends StatelessWidget {
                             ? 17
                             : 20,
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF1E293B),
+                        color: isDark ? Colors.white : const Color(0xFF1E293B),
                       ),
                     ),
                   ),
                   const SizedBox(width: 12),
-                  //  Container(
-                  //    padding: const EdgeInsets.symmetric(
-                  //      horizontal: 10,
-                  //      vertical: 4,
-                  //    ),
-                  //    decoration: BoxDecoration(
-                  //      color: const Color(0xFF10B981).withOpacity(0.1),
-                  //      borderRadius: BorderRadius.circular(20),
-                  //    ),
-                  //    child: Text(
-                  //      'FREE',
-                  //      style: GoogleFonts.inter(
-                  //        fontSize: 11,
-                  //        fontWeight: FontWeight.w500,
-                  //        color: const Color(0xFF10B981),
-                  //      ),
-                  //    ),
-                  //  ),
                   if (exams.length > 4) ...[
                     const SizedBox(width: 16),
                     TextButton(
@@ -96,7 +79,7 @@ class FreeExamsSection extends StatelessWidget {
             ),
             const SizedBox(height: 15),
             if (snapshot.hasError || exams.isEmpty)
-              _buildEmptyState('No mock tests available')
+              _buildEmptyState(context, 'No mock tests available')
             else
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -110,15 +93,19 @@ class FreeExamsSection extends StatelessWidget {
     );
   }
 
-  Widget _buildEmptyState(String message) {
+  Widget _buildEmptyState(BuildContext context, String message) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.symmetric(horizontal: 24),
       padding: const EdgeInsets.all(32),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: isDark ? Theme.of(context).colorScheme.surface : const Color(0xFFF8FAFC),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(
+          color: isDark ? Theme.of(context).colorScheme.outlineVariant : const Color(0xFFE2E8F0),
+        ),
       ),
       child: Column(
         children: [
@@ -131,7 +118,7 @@ class FreeExamsSection extends StatelessWidget {
           Text(
             message,
             style: GoogleFonts.inter(
-              color: const Color(0xFF64748B),
+              color: isDark ? Colors.white70 : const Color(0xFF64748B),
               fontSize: 14,
               fontWeight: FontWeight.w500,
             ),
@@ -141,7 +128,9 @@ class FreeExamsSection extends StatelessWidget {
     );
   }
 
-  Widget _buildFreeExamSkeleton() {
+  Widget _buildFreeExamSkeleton(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -152,14 +141,14 @@ class FreeExamsSection extends StatelessWidget {
                     width: 150,
                     height: 24,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF1F5F9),
+                      color: isDark ? Colors.grey[850] : const Color(0xFFF1F5F9),
                       borderRadius: BorderRadius.circular(8),
                     ),
                   )
                   .animate(onPlay: (controller) => controller.repeat())
                   .shimmer(
                     duration: const Duration(milliseconds: 1500),
-                    color: Colors.white54,
+                    color: isDark ? Colors.grey[800] : Colors.white54,
                   ),
         ),
         const SizedBox(height: 15),
@@ -170,15 +159,17 @@ class FreeExamsSection extends StatelessWidget {
                     height: 200,
                     width: double.infinity,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF1F5F9),
+                      color: isDark ? Theme.of(context).colorScheme.surface : const Color(0xFFF1F5F9),
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      border: Border.all(
+                        color: isDark ? Theme.of(context).colorScheme.outlineVariant : const Color(0xFFE2E8F0),
+                      ),
                     ),
                   )
                   .animate(onPlay: (controller) => controller.repeat())
                   .shimmer(
                     duration: const Duration(milliseconds: 1500),
-                    color: Colors.white54,
+                    color: isDark ? Colors.grey[800] : Colors.white54,
                   ),
         ),
       ],

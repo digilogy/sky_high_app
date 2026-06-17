@@ -21,6 +21,8 @@ class _BannerCarouselState extends State<BannerCarousel> {
     final user = storage.getUserData();
     final userName = user?['name'] ?? 'User';
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return GestureDetector(
       onTap: () async {
         if (widget.categoriesFuture != null) {
@@ -41,14 +43,16 @@ class _BannerCarouselState extends State<BannerCarousel> {
         margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(32),
-          color: Colors.white,
+          color: isDark ? Theme.of(context).colorScheme.surface : Colors.white,
           border: Border.all(
-            color: const Color(0xFFE2E8F0),
+            color: isDark
+                ? Theme.of(context).colorScheme.outlineVariant
+                : const Color(0xFFE2E8F0),
             width: 1,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.03),
+              color: Colors.black.withOpacity(isDark ? 0.2 : 0.03),
               blurRadius: 20,
               offset: const Offset(0, 10),
             ),
@@ -67,13 +71,18 @@ class _BannerCarouselState extends State<BannerCarousel> {
                     width: 150,
                     height: 150,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFECE9FF).withOpacity(0.4),
+                      color: isDark
+                          ? const Color(0xFF6C63FF).withOpacity(0.15)
+                          : const Color(0xFFECE9FF).withOpacity(0.4),
                       shape: BoxShape.circle,
                     ),
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 16,
+                  ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -90,7 +99,9 @@ class _BannerCarouselState extends State<BannerCarousel> {
                                 style: GoogleFonts.plusJakartaSans(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w700,
-                                  color: const Color(0xFF64748B),
+                                  color: isDark
+                                      ? Colors.white70
+                                      : const Color(0xFF64748B),
                                 ),
                                 children: [
                                   const TextSpan(text: 'Welcome! '),
@@ -110,7 +121,9 @@ class _BannerCarouselState extends State<BannerCarousel> {
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w800,
-                                color: const Color(0xFF1E293B),
+                                color: isDark
+                                    ? Colors.white
+                                    : const Color(0xFF1E293B),
                                 height: 1.25,
                               ),
                             ),
@@ -125,7 +138,9 @@ class _BannerCarouselState extends State<BannerCarousel> {
                                 borderRadius: BorderRadius.circular(20),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: const Color(0xFFEF4444).withOpacity(0.2),
+                                    color: const Color(
+                                      0xFFEF4444,
+                                    ).withOpacity(0.2),
                                     blurRadius: 10,
                                     offset: const Offset(0, 4),
                                   ),
@@ -158,10 +173,39 @@ class _BannerCarouselState extends State<BannerCarousel> {
                       // Right Illustration Image
                       Expanded(
                         flex: 9,
-                        child: Image.asset(
-                          'assets/Images/banner_student.png',
-                          fit: BoxFit.contain,
-                        ),
+                        child: isDark
+                            ? ColorFiltered(
+                                colorFilter: const ColorFilter.matrix(<double>[
+                                  -1.0,
+                                  0.0,
+                                  0.0,
+                                  0.0,
+                                  255.0,
+                                  0.0,
+                                  -1.0,
+                                  0.0,
+                                  0.0,
+                                  255.0,
+                                  0.0,
+                                  0.0,
+                                  -1.0,
+                                  0.0,
+                                  255.0,
+                                  -0.33,
+                                  -0.33,
+                                  -0.33,
+                                  1.0,
+                                  0.0,
+                                ]),
+                                child: Image.asset(
+                                  'assets/Images/banner_student.png',
+                                  fit: BoxFit.contain,
+                                ),
+                              )
+                            : Image.asset(
+                                'assets/Images/banner_student.png',
+                                fit: BoxFit.contain,
+                              ),
                       ),
                     ],
                   ),

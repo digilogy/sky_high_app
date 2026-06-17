@@ -12,23 +12,26 @@ class PopularPostingSection extends StatelessWidget {
 
   const PopularPostingSection({super.key, required this.postedJobsFuture});
 
-  // Harmonious gradient colors matching the aesthetic themes
-  static final List<List<Color>> cardGradients = [
-    [const Color(0xFF854F3D), const Color(0xFF532E22)], // Card 1: Warm Sienna/Brown
-    [const Color(0xFF2E7E65), const Color(0xFF1B4E3E)], // Card 2: Emerald Green/Teal
-    [const Color(0xFF3F69A7), const Color(0xFF223E68)], // Card 3: Deep Slate/Blue
-    [const Color(0xFF6B457D), const Color(0xFF432551)], // Card 4: Royal Plum/Purple
-    [const Color(0xFF943C5E), const Color(0xFF5A1C34)], // Card 5: Muted Crimson/Pink
-  ];
+  // Keyword-based image finder to "search image by name/title"
+  String _getImageUrlByJobTitle(String title) {
+    final name = title.toLowerCase();
 
-  // Industry and work themed premium background images from Unsplash
-  static final List<String> backgroundImages = [
-    'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=600&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=600&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=600&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=600&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=600&auto=format&fit=crop',
-  ];
+    // Technical / Engineering
+    if (name.contains('engineer') ||
+        name.contains('graduate') ||
+        name.contains('technician') ||
+        name.contains('trades')) {
+      return 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=400&auto=format&fit=crop';
+    }
+    // Management / Business / Trainee
+    if (name.contains('management') ||
+        name.contains('trainee') ||
+        name.contains('executive')) {
+      return 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=400&auto=format&fit=crop';
+    }
+    // Any invalid/unmapped name will return a broken URL to trigger the default fallback image
+    return 'https://images.unsplash.com/broken-url-to-trigger-error-widget-fallback';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +41,7 @@ class PopularPostingSection extends StatelessWidget {
       future: postedJobsFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return _buildSkeleton();
+          return _buildSkeleton(context);
         }
 
         final jobs = snapshot.hasData ? snapshot.data! : <JobModel>[];
@@ -46,6 +49,7 @@ class PopularPostingSection extends StatelessWidget {
           return const SizedBox.shrink();
         }
 
+        final isDark = Theme.of(context).brightness == Brightness.dark;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -56,26 +60,30 @@ class PopularPostingSection extends StatelessWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 24,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF1E293B),
+                    color: isDark ? Colors.white : const Color(0xFF1E293B),
                     letterSpacing: -0.5,
                   ),
                   children: [
                     TextSpan(text: '${l10n.tr('popular')} '),
                     const TextSpan(
                       text: 'Posting',
-                      style: TextStyle(
-                        color: Color(0xFF3B82F6),
-                      ),
+                      style: TextStyle(color: Color(0xFF3B82F6)),
                     ),
                   ],
                 ),
               ),
             ),
             const SizedBox(height: 16),
-            ListView.builder(
+            GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               padding: const EdgeInsets.symmetric(horizontal: 24),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 16,
+                mainAxisSpacing: 16,
+                childAspectRatio: 0.76,
+              ),
               itemCount: jobs.length,
               itemBuilder: (context, index) {
                 final job = jobs[index];
@@ -90,137 +98,121 @@ class PopularPostingSection extends StatelessWidget {
   }
 
   Widget _buildJobCard(BuildContext context, JobModel job, int index) {
-    final gradient = cardGradients[index % cardGradients.length];
-    final imageUrl = backgroundImages[index % backgroundImages.length];
+    final imageUrl = _getImageUrlByJobTitle(job.title);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 16),
-      height: 110,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: gradient,
-        ),
+        color: isDark ? Theme.of(context).colorScheme.surface : Colors.white,
+        borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.06),
-            blurRadius: 15,
-            offset: const Offset(0, 8),
+            color: Colors.black.withOpacity(isDark ? 0.2 : 0.03),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
           ),
         ],
+        border: Border.all(
+          color: isDark ? Theme.of(context).colorScheme.outlineVariant : const Color(0xFFF1F5F9),
+          width: 1,
+        ),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(16),
         child: Stack(
           children: [
-            // Background Image with dark blend overlay
-            Positioned.fill(
-              child: Opacity(
-                opacity: 0.15,
-                child: CachedNetworkImage(
-                  imageUrl: imageUrl,
-                  fit: BoxFit.cover,
-                  errorWidget: (context, url, error) => const SizedBox.shrink(),
-                ),
-              ),
-            ),
-            // Outlined large serial number
-            Positioned(
-              left: 24,
-              top: 0,
-              bottom: 0,
-              child: Center(
-                child: Text(
-                  (index + 1).toString().padLeft(2, '0'),
-                  style: GoogleFonts.plusJakartaSans(
-                    fontSize: 76,
-                    fontWeight: FontWeight.w900,
-                    foreground: Paint()
-                      ..style = PaintingStyle.stroke
-                      ..strokeWidth = 1.5
-                      ..color = Colors.white.withOpacity(0.18),
-                  ),
-                ),
-              ),
-            ),
-            // Inner content and interactive inkwell
+            // Inner Content
             Material(
               color: Colors.transparent,
               child: InkWell(
                 onTap: () => _handleJobClick(context, job),
-                borderRadius: BorderRadius.circular(24),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                  child: Align(
-                    alignment: Alignment.centerRight,
-                    child: FractionallySizedBox(
-                      widthFactor: 0.72,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            job.title,
-                            textAlign: TextAlign.right,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.plusJakartaSans(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.white,
-                              height: 1.25,
-                            ),
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Card Image Container
+                      Expanded(
+                        child: Container(
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF8FAFC),
+                            borderRadius: BorderRadius.circular(12),
                           ),
-                          const SizedBox(height: 10),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              if (job.companyName != null && job.companyName!.isNotEmpty)
-                                Flexible(
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-                                    decoration: BoxDecoration(
-                                      color: const Color(0xFF3B82F6).withOpacity(0.9),
-                                      borderRadius: BorderRadius.circular(20),
-                                      border: Border.all(
-                                        color: Colors.white.withOpacity(0.2),
-                                        width: 1,
-                                      ),
-                                    ),
-                                    child: Text(
-                                      job.companyName!.toUpperCase(),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: GoogleFonts.plusJakartaSans(
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w800,
-                                        color: Colors.white,
-                                        letterSpacing: 0.5,
-                                      ),
-                                    ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: CachedNetworkImage(
+                              imageUrl: imageUrl,
+                              fit: BoxFit.cover,
+                              placeholder: (context, url) => Container(
+                                color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                                child: const Center(
+                                  child: CircularProgressIndicator.adaptive(
+                                    strokeWidth: 2,
                                   ),
                                 ),
-                              const SizedBox(width: 10),
-                              Container(
-                                width: 30,
-                                height: 30,
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withOpacity(0.16),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: const Icon(
-                                  Icons.chevron_right_rounded,
-                                  color: Colors.white,
-                                  size: 18,
-                                ),
                               ),
-                            ],
+                              errorWidget: (context, url, error) => Image.asset(
+                                'assets/Images/dashboard2.jpg',
+                                fit: BoxFit.cover,
+                              ),
+                            ),
                           ),
-                        ],
+                        ),
                       ),
+                      const SizedBox(height: 8),
+                      // Job Name / Title in bottom
+                      Text(
+                        job.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: isDark ? Colors.white : const Color(0xFF0F172A),
+                          height: 1.25,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      // Company Name at the very bottom
+                      Text(
+                        job.companyName ?? 'SkyHigh Opportunity',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                          color: const Color(0xFF3B82F6),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            // Top Right Corner Number Badge
+            Positioned(
+              top: 18,
+              right: 18,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF3B82F6),
+                  borderRadius: BorderRadius.circular(8),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.12),
+                      blurRadius: 4,
+                      offset: const Offset(0, 2),
                     ),
+                  ],
+                ),
+                child: Text(
+                  (index + 1).toString().padLeft(2, '0'),
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 9,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white,
                   ),
                 ),
               ),
@@ -228,7 +220,7 @@ class PopularPostingSection extends StatelessWidget {
           ],
         ),
       ),
-    ).animate().fadeIn(delay: (index * 80).ms).slideY(begin: 0.1);
+    );
   }
 
   void _handleJobClick(BuildContext context, JobModel job) {
@@ -245,42 +237,79 @@ class PopularPostingSection extends StatelessWidget {
     );
   }
 
-  Widget _buildSkeleton() {
+  Widget _buildSkeleton(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Container(
-            width: 180,
-            height: 24,
-            decoration: BoxDecoration(
-              color: const Color(0xFFE2E8F0),
-              borderRadius: BorderRadius.circular(8),
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        ListView.builder(
-          shrinkWrap: true,
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: 3,
-          itemBuilder: (context, index) {
-            return Container(
-              height: 110,
-              margin: const EdgeInsets.only(bottom: 16),
-              decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
-                borderRadius: BorderRadius.circular(24),
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Container(
+                width: 180,
+                height: 24,
+                decoration: BoxDecoration(
+                  color: isDark ? Colors.grey[800] : const Color(0xFFE2E8F0),
+                  borderRadius: BorderRadius.circular(8),
+                ),
               ),
-            );
-          },
-        ),
-      ],
-    ).animate(onPlay: (controller) => controller.repeat()).shimmer(
+            ),
+            const SizedBox(height: 16),
+            GridView.builder(
+              shrinkWrap: true,
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 16,
+                mainAxisSpacing: 16,
+                childAspectRatio: 0.76,
+              ),
+              itemCount: 4,
+              itemBuilder: (context, index) {
+                return Container(
+                  decoration: BoxDecoration(
+                    color: isDark ? Theme.of(context).colorScheme.surface : Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: isDark ? Theme.of(context).colorScheme.outlineVariant : const Color(0xFFF1F5F9),
+                    ),
+                  ),
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: isDark ? Colors.grey[850] : const Color(0xFFF1F5F9),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Container(
+                        width: 100,
+                        height: 12,
+                        color: isDark ? Colors.grey[800] : const Color(0xFFE2E8F0),
+                      ),
+                      const SizedBox(height: 6),
+                      Container(
+                        width: 60,
+                        height: 10,
+                        color: isDark ? Colors.grey[850] : const Color(0xFFF1F5F9),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ],
+        )
+        .animate(onPlay: (controller) => controller.repeat())
+        .shimmer(
           duration: 1500.ms,
-          color: Colors.white54,
+          color: isDark ? Colors.grey[850] : Colors.white54,
         );
   }
 }

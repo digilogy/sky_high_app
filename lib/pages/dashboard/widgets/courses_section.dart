@@ -29,11 +29,13 @@ class _CoursesSectionState extends State<CoursesSection> {
   Widget build(BuildContext context) {
     final l10n = LocalizationService();
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return FutureBuilder<List<ExamCategoryModel>>(
       future: widget.categoriesFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return _buildCourseSkeleton();
+          return _buildCourseSkeleton(context);
         }
 
         final categories = snapshot.hasData
@@ -58,7 +60,7 @@ class _CoursesSectionState extends State<CoursesSection> {
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 24,
                               fontWeight: FontWeight.w800,
-                              color: const Color(0xFF1E293B),
+                              color: isDark ? Colors.white : const Color(0xFF1E293B),
                               letterSpacing: -0.5,
                             ),
                           ),
@@ -94,7 +96,7 @@ class _CoursesSectionState extends State<CoursesSection> {
                               vertical: 6,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFF1F5F9),
+                              color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Row(
@@ -127,7 +129,7 @@ class _CoursesSectionState extends State<CoursesSection> {
                         l10n.tr('explore_gov_exams'),
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 13,
-                          color: const Color(0xFF64748B),
+                          color: isDark ? Colors.white70 : const Color(0xFF64748B),
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -139,6 +141,7 @@ class _CoursesSectionState extends State<CoursesSection> {
             const SizedBox(height: 25),
             if (snapshot.hasError || categories.isEmpty)
               _buildEmptyState(
+                context,
                 l10n.tr('no_courses_right_now'),
                 'assets/Icons/courses_icon.svg',
               )
@@ -211,12 +214,13 @@ class _CoursesSectionState extends State<CoursesSection> {
                                         .maxScrollExtent)
                                 .clamp(0.0, 1.0);
                       }
+                      final localIsDark = Theme.of(context).brightness == Brightness.dark;
                       return Center(
                         child: Container(
                           width: 60,
                           height: 4,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFE2E8F0),
+                            color: localIsDark ? Theme.of(context).colorScheme.outlineVariant : const Color(0xFFE2E8F0),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Stack(
@@ -256,15 +260,19 @@ class _CoursesSectionState extends State<CoursesSection> {
     );
   }
 
-  Widget _buildEmptyState(String message, String iconPath) {
+  Widget _buildEmptyState(BuildContext context, String message, String iconPath) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       height: 140,
       decoration: BoxDecoration(
-        color: const Color(0xFFF5F3FF),
+        color: isDark ? Theme.of(context).colorScheme.surface : const Color(0xFFF5F3FF),
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE9E4FF)),
+        border: Border.all(
+          color: isDark ? Theme.of(context).colorScheme.outlineVariant : const Color(0xFFE9E4FF),
+        ),
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(24),
@@ -277,7 +285,7 @@ class _CoursesSectionState extends State<CoursesSection> {
                 width: 120,
                 height: 120,
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.5),
+                  color: isDark ? Colors.grey[850]!.withOpacity(0.2) : Colors.white.withOpacity(0.5),
                   shape: BoxShape.circle,
                 ),
               ),
@@ -289,7 +297,7 @@ class _CoursesSectionState extends State<CoursesSection> {
                 width: 100,
                 height: 100,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE9E4FF).withOpacity(0.5),
+                  color: isDark ? Colors.grey[800]!.withOpacity(0.2) : const Color(0xFFE9E4FF).withOpacity(0.5),
                   shape: BoxShape.circle,
                 ),
               ),
@@ -303,7 +311,7 @@ class _CoursesSectionState extends State<CoursesSection> {
                   width: 80,
                   height: 100,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: isDark ? const Color(0xFF1E293B) : Colors.white,
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
@@ -322,7 +330,7 @@ class _CoursesSectionState extends State<CoursesSection> {
                         child: Container(
                           height: 8,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFC4B5FD),
+                            color: isDark ? Colors.grey[700] : const Color(0xFFC4B5FD),
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -339,7 +347,7 @@ class _CoursesSectionState extends State<CoursesSection> {
                               ),
                               height: 6,
                               decoration: BoxDecoration(
-                                color: const Color(0xFFF5F3FF),
+                                color: isDark ? Theme.of(context).colorScheme.surface : const Color(0xFFF5F3FF),
                                 borderRadius: BorderRadius.circular(3),
                               ),
                               child: i == 0
@@ -347,8 +355,8 @@ class _CoursesSectionState extends State<CoursesSection> {
                                       children: [
                                         Container(
                                           width: 6,
-                                          decoration: const BoxDecoration(
-                                            color: Color(0xFFC4B5FD),
+                                          decoration: BoxDecoration(
+                                            color: isDark ? Colors.grey[600] : const Color(0xFFC4B5FD),
                                             shape: BoxShape.circle,
                                           ),
                                         ),
@@ -395,7 +403,7 @@ class _CoursesSectionState extends State<CoursesSection> {
                         width: 60,
                         height: 45,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFC4B5FD),
+                          color: isDark ? Colors.grey[800] : const Color(0xFFC4B5FD),
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Stack(
@@ -408,7 +416,7 @@ class _CoursesSectionState extends State<CoursesSection> {
                                 child: Container(
                                   width: 30,
                                   height: 20,
-                                  color: const Color(0xFFDDD6FE),
+                                  color: isDark ? Colors.grey[700] : const Color(0xFFDDD6FE),
                                 ),
                               ),
                             ),
@@ -420,7 +428,7 @@ class _CoursesSectionState extends State<CoursesSection> {
                                 child: Container(
                                   width: 30,
                                   height: 20,
-                                  color: const Color(0xFFDDD6FE),
+                                  color: isDark ? Colors.grey[700] : const Color(0xFFDDD6FE),
                                 ),
                               ),
                             ),
@@ -447,7 +455,7 @@ class _CoursesSectionState extends State<CoursesSection> {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF1E293B),
+                        color: isDark ? Colors.white : const Color(0xFF1E293B),
                         letterSpacing: -0.2,
                       ),
                     ),
@@ -459,7 +467,7 @@ class _CoursesSectionState extends State<CoursesSection> {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: const Color(0xFF64748B),
+                        color: isDark ? Colors.white70 : const Color(0xFF64748B),
                       ),
                     ),
                   ],
@@ -472,22 +480,25 @@ class _CoursesSectionState extends State<CoursesSection> {
     ).animate().fadeIn(duration: 500.ms);
   }
 
-  Widget _buildSkeletonBox({
+  Widget _buildSkeletonBox(
+    BuildContext context, {
     double width = double.infinity,
     double height = 14,
     double borderRadius = 8,
   }) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: width,
       height: height,
       decoration: BoxDecoration(
-        color: const Color(0xFFE2E8F0),
+        color: isDark ? Colors.grey[800] : const Color(0xFFE2E8F0),
         borderRadius: BorderRadius.circular(borderRadius),
       ),
     );
   }
 
-  Widget _buildCourseSkeleton() {
+  Widget _buildCourseSkeleton(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -496,8 +507,8 @@ class _CoursesSectionState extends State<CoursesSection> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildSkeletonBox(width: 100, height: 20),
-              _buildSkeletonBox(width: 50, height: 14),
+              _buildSkeletonBox(context, width: 100, height: 20),
+              _buildSkeletonBox(context, width: 50, height: 14),
             ],
           ),
         ),
@@ -518,7 +529,7 @@ class _CoursesSectionState extends State<CoursesSection> {
                     ),
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF1F5F9),
+                      color: isDark ? Colors.grey[900] : const Color(0xFFF1F5F9),
                       borderRadius: BorderRadius.circular(24),
                     ),
                     child: Column(
@@ -527,20 +538,23 @@ class _CoursesSectionState extends State<CoursesSection> {
                         Container(
                           width: 48,
                           height: 48,
-                          decoration: const BoxDecoration(
-                            color: Color(0xFFE2E8F0),
+                          decoration: BoxDecoration(
+                            color: isDark ? Colors.grey[800] : const Color(0xFFE2E8F0),
                             shape: BoxShape.circle,
                           ),
                         ),
                         const Spacer(),
-                        _buildSkeletonBox(width: 120, height: 16),
+                        _buildSkeletonBox(context, width: 120, height: 16),
                         const SizedBox(height: 8),
-                        _buildSkeletonBox(width: 80, height: 12),
+                        _buildSkeletonBox(context, width: 80, height: 12),
                       ],
                     ),
                   )
                   .animate(onPlay: (c) => c.repeat())
-                  .shimmer(duration: 1200.ms, color: const Color(0xFFF8FAFC));
+                  .shimmer(
+                    duration: 1200.ms,
+                    color: isDark ? Colors.grey[850] : const Color(0xFFF8FAFC),
+                  );
             },
           ),
         ),

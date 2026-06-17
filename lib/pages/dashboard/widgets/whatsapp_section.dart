@@ -10,13 +10,16 @@ class WhatsAppSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = LocalizationService();
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
       decoration: BoxDecoration(
-        color: const Color(0xFFF0FDF4),
+        color: isDark ? const Color(0xFF064E3B).withOpacity(0.4) : const Color(0xFFF0FDF4),
         borderRadius: BorderRadius.circular(32),
-        border: Border.all(color: const Color(0xFFDCFCE7)),
+        border: Border.all(
+          color: isDark ? Theme.of(context).colorScheme.outlineVariant : const Color(0xFFDCFCE7),
+        ),
       ),
       child: Stack(
         clipBehavior: Clip.none,
@@ -40,11 +43,11 @@ class WhatsAppSection extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: isDark ? const Color(0xFF064E3B) : Colors.white,
                         borderRadius: BorderRadius.circular(16),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF22C55E).withOpacity(0.1),
+                            color: const Color(0xFF22C55E).withOpacity(isDark ? 0.0 : 0.1),
                             blurRadius: 10,
                             offset: const Offset(0, 4),
                           ),
@@ -66,7 +69,7 @@ class WhatsAppSection extends StatelessWidget {
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 18,
                               fontWeight: FontWeight.w800,
-                              color: const Color(0xFF1E293B),
+                              color: isDark ? Colors.white : const Color(0xFF1E293B),
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -75,7 +78,7 @@ class WhatsAppSection extends StatelessWidget {
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
-                              color: const Color(0xFF64748B),
+                              color: isDark ? Colors.white70 : const Color(0xFF64748B),
                             ),
                           ),
                         ],
@@ -139,7 +142,10 @@ class WhatsAppSection extends StatelessWidget {
                   child: Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(color: Colors.white, width: 2),
+                      border: Border.all(
+                        color: isDark ? Theme.of(context).colorScheme.surface : Colors.white,
+                        width: 2,
+                      ),
                     ),
                     child: CircleAvatar(
                       radius: 14,

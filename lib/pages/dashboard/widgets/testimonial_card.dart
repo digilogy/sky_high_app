@@ -22,22 +22,24 @@ class TestimonialCard extends StatelessWidget {
     ];
     final theme = themes[index % themes.length];
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       width: 300,
       margin: const EdgeInsets.only(right: 20, bottom: 20),
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: isDark ? Theme.of(context).colorScheme.surface : Colors.white,
         borderRadius: BorderRadius.circular(32),
         border: Border.all(
           color: index % 2 == 0
               ? Colors.transparent
-              : const Color(0xFF6366F1).withOpacity(0.15),
+              : (isDark ? Theme.of(context).colorScheme.outlineVariant : const Color(0xFF6366F1).withOpacity(0.15)),
           width: 2,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withOpacity(isDark ? 0.2 : 0.04),
             blurRadius: 30,
             offset: const Offset(0, 15),
           ),
@@ -52,7 +54,7 @@ class TestimonialCard extends StatelessWidget {
                 width: 50,
                 height: 50,
                 decoration: BoxDecoration(
-                  color: theme['bg'],
+                  color: isDark ? theme['bg']?.withOpacity(0.15) : theme['bg'],
                   shape: BoxShape.circle,
                 ),
                 alignment: Alignment.center,
@@ -63,7 +65,7 @@ class TestimonialCard extends StatelessWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
-                    color: theme['text'],
+                    color: isDark ? Colors.white : theme['text'],
                   ),
                 ),
               ),
@@ -77,7 +79,7 @@ class TestimonialCard extends StatelessWidget {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF1E293B),
+                        color: isDark ? Colors.white : const Color(0xFF1E293B),
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -90,7 +92,7 @@ class TestimonialCard extends StatelessWidget {
                           size: 14,
                           color: i < testimonial.stars
                               ? const Color(0xFFF59E0B)
-                              : const Color(0xFFE2E8F0),
+                              : (isDark ? Colors.grey[800] : const Color(0xFFE2E8F0)),
                         );
                       }),
                     ),
@@ -109,7 +111,7 @@ class TestimonialCard extends StatelessWidget {
             testimonial.content,
             style: GoogleFonts.plusJakartaSans(
               fontSize: 13,
-              color: const Color(0xFF475569),
+              color: isDark ? Colors.white70 : const Color(0xFF475569),
               height: 1.6,
             ),
           ),
@@ -120,8 +122,8 @@ class TestimonialCard extends StatelessWidget {
               if (index % 2 == 0)
                 Container(
                   padding: const EdgeInsets.all(6),
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFF1F5F9),
+                  decoration: BoxDecoration(
+                    color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
@@ -133,8 +135,8 @@ class TestimonialCard extends StatelessWidget {
               else
                 Container(
                   padding: const EdgeInsets.all(6),
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFDCFCE7),
+                  decoration: BoxDecoration(
+                    color: isDark ? const Color(0xFF064E3B).withOpacity(0.5) : const Color(0xFFDCFCE7),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(

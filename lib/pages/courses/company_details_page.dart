@@ -19,10 +19,6 @@ import 'package:sky_high/core/utils/localization_helper.dart';
 // ─────────────────────────────────────────────
 const _kPurple = Color(0xFF6C63FF);
 const _kPurpleLight = Color(0xFFEEEDFE);
-const _kDark = Color(0xFF1A1D2E);
-const _kGrey = Color(0xFF9CA3AF);
-const _kSurface = Color(0xFFF7F8FC);
-const _kWhite = Colors.white;
 
 // ─────────────────────────────────────────────
 //  MAIN PAGE
@@ -36,6 +32,13 @@ class CompanyDetailsPage extends StatefulWidget {
 }
 
 class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
+  bool get _isDark => Theme.of(context).brightness == Brightness.dark;
+  Color get _kSurface =>
+      _isDark ? const Color(0xFF0F172A) : const Color(0xFFF7F8FC);
+  Color get _kWhite => _isDark ? const Color(0xFF1E293B) : Colors.white;
+  Color get _kDark => _isDark ? Colors.white : const Color(0xFF1A1D2E);
+  Color get _kGrey => _isDark ? Colors.white60 : const Color(0xFF9CA3AF);
+
   final Dio _dio = ApiService().dio;
   List<JobModel> _jobs = [];
   List<JobModel> _filteredJobs = [];
@@ -239,23 +242,23 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
   }
 
   void _showNoPostAvailableDialog() {
+    final isDark = _isDark;
     showDialog(
       context: context,
       builder: (context) => Dialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(28),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
         elevation: 0,
         backgroundColor: Colors.transparent,
         child: Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: isDark ? const Color(0xFF1E293B) : Colors.white,
             shape: BoxShape.rectangle,
             borderRadius: BorderRadius.circular(28),
+            border: isDark ? Border.all(color: Colors.white10) : null,
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.15),
+                color: Colors.black.withOpacity(isDark ? 0.4 : 0.15),
                 blurRadius: 25,
                 offset: const Offset(0, 10),
               ),
@@ -286,7 +289,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 20,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF1A1D2E),
+                  color: isDark ? Colors.white : const Color(0xFF1A1D2E),
                 ),
               ),
               const SizedBox(height: 12),
@@ -295,7 +298,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                 textAlign: TextAlign.center,
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 13.5,
-                  color: const Color(0xFF6B7280),
+                  color: isDark ? Colors.white60 : const Color(0xFF6B7280),
                   height: 1.5,
                 ),
               ),
@@ -644,12 +647,14 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                           return Container(
                             margin: const EdgeInsets.only(bottom: 20),
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: _kWhite,
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(
                                 color: isSelected
                                     ? accent
-                                    : const Color(0xFFE5E7EB),
+                                    : (_isDark
+                                          ? Colors.white10
+                                          : const Color(0xFFE5E7EB)),
                                 width: isSelected ? 2 : 1,
                               ),
                               boxShadow: [
@@ -778,9 +783,11 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                                     ),
                                     child: Column(
                                       children: [
-                                        const Divider(
+                                        Divider(
                                           height: 1,
-                                          color: Color(0xFFF1F5F9),
+                                          color: _isDark
+                                              ? Colors.white10
+                                              : const Color(0xFFF1F5F9),
                                         ),
                                         const SizedBox(height: 20),
                                         if (matchingSubs.isEmpty)
@@ -846,9 +853,11 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
           decoration: BoxDecoration(
             color: _kSurface,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0xFFE5E7EB)),
+            border: Border.all(
+              color: _isDark ? Colors.white10 : const Color(0xFFE5E7EB),
+            ),
           ),
-          child: const Icon(
+          child: Icon(
             Icons.arrow_back_ios_new_rounded,
             size: 16,
             color: _kDark,
@@ -898,7 +907,11 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                         decoration: BoxDecoration(
                           color: _kWhite,
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: const Color(0xFFE5E7EB)),
+                          border: Border.all(
+                            color: _isDark
+                                ? Colors.white10
+                                : const Color(0xFFE5E7EB),
+                          ),
                         ),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(14),
@@ -964,10 +977,12 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: _kWhite,
               borderRadius: BorderRadius.circular(24),
               border: Border.all(
-                color: const Color(0xFFE5E7EB).withOpacity(0.5),
+                color: _isDark
+                    ? Colors.white10
+                    : const Color(0xFFE5E7EB).withOpacity(0.5),
               ),
               boxShadow: [
                 BoxShadow(
@@ -1017,7 +1032,9 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                               child: LinearProgressIndicator(
                                 value: 0.68,
                                 minHeight: 6,
-                                backgroundColor: const Color(0xFFF1F1FE),
+                                backgroundColor: _isDark
+                                    ? Colors.white12
+                                    : const Color(0xFFF1F1FE),
                                 valueColor: const AlwaysStoppedAnimation<Color>(
                                   Color(0xFF6C63FF),
                                 ),
@@ -1121,16 +1138,22 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                 ? const EdgeInsets.all(18)
                 : const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
             decoration: BoxDecoration(
-              color: desc != null ? _kWhite : const Color(0xFFF8FAFC),
+              color: desc != null
+                  ? _kWhite
+                  : (_isDark
+                        ? const Color(0xFF0F172A)
+                        : const Color(0xFFF8FAFC)),
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: const Color(0xFFE5E7EB)),
+              border: Border.all(
+                color: _isDark ? Colors.white10 : const Color(0xFFE5E7EB),
+              ),
             ),
             child: desc != null
                 ? Text(
                     desc,
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 13.5,
-                      color: const Color(0xFF6B7280),
+                      color: _isDark ? Colors.white70 : const Color(0xFF6B7280),
                       height: 1.7,
                     ),
                   )
@@ -1161,17 +1184,21 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
 
   Widget _buildDesktopShimmer() {
     return Shimmer.fromColors(
-      baseColor: const Color(0xFFE2E8F0),
-      highlightColor: const Color(0xFFF8FAFC),
+      baseColor: _isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
+      highlightColor: _isDark
+          ? const Color(0xFF334155)
+          : const Color(0xFFF8FAFC),
       child: Column(
         children: List.generate(3, (idx) {
           return Container(
             margin: const EdgeInsets.only(bottom: 20),
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: _kWhite,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: const Color(0xFFE5E7EB)),
+              border: Border.all(
+                color: _isDark ? Colors.white10 : const Color(0xFFE5E7EB),
+              ),
             ),
             child: Row(
               children: [
@@ -1179,7 +1206,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: _kWhite,
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
@@ -1192,7 +1219,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                         width: 200,
                         height: 16,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: _kWhite,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -1201,7 +1228,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                         width: 120,
                         height: 12,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: _kWhite,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -1211,8 +1238,8 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                 Container(
                   width: 24,
                   height: 24,
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
+                  decoration: BoxDecoration(
+                    color: _kWhite,
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -1226,8 +1253,10 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
 
   Widget _buildMobileShimmer() {
     return Shimmer.fromColors(
-      baseColor: const Color(0xFFE2E8F0),
-      highlightColor: const Color(0xFFF8FAFC),
+      baseColor: _isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
+      highlightColor: _isDark
+          ? const Color(0xFF334155)
+          : const Color(0xFFF8FAFC),
       child: SizedBox(
         height: 410,
         child: GridView.builder(
@@ -1244,9 +1273,11 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
             return Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: _kWhite,
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: const Color(0xFFE5E7EB)),
+                border: Border.all(
+                  color: _isDark ? Colors.white10 : const Color(0xFFE5E7EB),
+                ),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -1255,7 +1286,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                     width: 44,
                     height: 44,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: _kWhite,
                       borderRadius: BorderRadius.circular(13),
                     ),
                   ),
@@ -1264,7 +1295,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                     width: 110,
                     height: 14,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: _kWhite,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -1273,7 +1304,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                     width: 70,
                     height: 12,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: _kWhite,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -1285,7 +1316,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                         width: 28,
                         height: 28,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: _kWhite,
                           borderRadius: BorderRadius.circular(8),
                         ),
                       ),
@@ -1377,7 +1408,9 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                             border: Border.all(
                               color: isSelected
                                   ? accent
-                                  : const Color(0xFFE5E7EB),
+                                  : (_isDark
+                                        ? Colors.white10
+                                        : const Color(0xFFE5E7EB)),
                               width: isSelected ? 2 : 1,
                             ),
                             boxShadow: [
@@ -1531,7 +1564,6 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
     );
   }
 
-  // ── Empty State ───────────────────────────────
   Widget _buildEmptyState() {
     return Container(
       width: double.infinity,
@@ -1539,14 +1571,16 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
       decoration: BoxDecoration(
         color: _kWhite,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(
+          color: _isDark ? Colors.white10 : const Color(0xFFE5E7EB),
+        ),
       ),
       child: Column(
         children: [
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: _kPurpleLight,
+              color: _isDark ? _kPurple.withOpacity(0.15) : _kPurpleLight,
               shape: BoxShape.circle,
             ),
             child: const Icon(
@@ -1582,8 +1616,10 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
   Widget _buildLogoWidget() {
     if (_loadingWikiLogo) {
       return Shimmer.fromColors(
-        baseColor: const Color(0xFFE2E8F0),
-        highlightColor: const Color(0xFFF8FAFC),
+        baseColor: _isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
+        highlightColor: _isDark
+            ? const Color(0xFF334155)
+            : const Color(0xFFF8FAFC),
         child: Container(color: Colors.white),
       );
     }
@@ -1608,8 +1644,12 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
           );
         },
         placeholder: (c, u) => Shimmer.fromColors(
-          baseColor: const Color(0xFFE2E8F0),
-          highlightColor: const Color(0xFFF8FAFC),
+          baseColor: _isDark
+              ? const Color(0xFF1E293B)
+              : const Color(0xFFE2E8F0),
+          highlightColor: _isDark
+              ? const Color(0xFF334155)
+              : const Color(0xFFF8FAFC),
           child: Container(color: Colors.white),
         ),
         errorWidget: (c, u, e) => _buildFallbackIcon(),
@@ -1622,7 +1662,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
   Widget _buildFallbackIcon() {
     return Container(
       color: _kSurface,
-      child: const Center(
+      child: Center(
         child: Icon(Icons.business_rounded, size: 28, color: _kGrey),
       ),
     );
@@ -1649,13 +1689,16 @@ class _SubJobTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
           margin: const EdgeInsets.only(bottom: 12),
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: isDark ? const Color(0xFF1E293B) : Colors.white,
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: const Color(0xFFE5E7EB)),
+            border: Border.all(
+              color: isDark ? Colors.white10 : const Color(0xFFE5E7EB),
+            ),
           ),
           child: Row(
             children: [
@@ -1682,16 +1725,24 @@ class _SubJobTile extends StatelessWidget {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
-                        color: const Color(0xFF1A1D2E),
+                        color: isDark ? Colors.white : const Color(0xFF1A1D2E),
                       ),
                     ),
                     const SizedBox(height: 6),
                     Wrap(
                       spacing: 12,
                       children: [
-                        _badge(Icons.play_circle_outline_rounded, 'Video'),
-                        _badge(Icons.description_outlined, 'Notes'),
-                        _badge(Icons.emoji_events_outlined, 'Mock Test'),
+                        _badge(
+                          Icons.play_circle_outline_rounded,
+                          'Video',
+                          isDark,
+                        ),
+                        _badge(Icons.description_outlined, 'Notes', isDark),
+                        _badge(
+                          Icons.emoji_events_outlined,
+                          'Mock Test',
+                          isDark,
+                        ),
                       ],
                     ),
                   ],
@@ -1738,17 +1789,18 @@ class _SubJobTile extends StatelessWidget {
         .slideY(begin: 0.1);
   }
 
-  Widget _badge(IconData icon, String label) {
+  Widget _badge(IconData icon, String label, bool isDark) {
+    final Color badgeColor = isDark ? Colors.white54 : const Color(0xFF9CA3AF);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 12, color: const Color(0xFF9CA3AF)),
+        Icon(icon, size: 12, color: badgeColor),
         const SizedBox(width: 3),
         Text(
           label,
           style: GoogleFonts.plusJakartaSans(
             fontSize: 10,
-            color: const Color(0xFF9CA3AF),
+            color: badgeColor,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -1820,18 +1872,25 @@ class _SubJobEmptyCardState extends State<_SubJobEmptyCard> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: isDark ? const Color(0xFF1E293B) : Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(
+          color: isDark ? Colors.white10 : const Color(0xFFE5E7EB),
+        ),
       ),
       child: _loading
           ? Shimmer.fromColors(
-              baseColor: const Color(0xFFE2E8F0),
-              highlightColor: const Color(0xFFF8FAFC),
+              baseColor: isDark
+                  ? const Color(0xFF1E293B)
+                  : const Color(0xFFE2E8F0),
+              highlightColor: isDark
+                  ? const Color(0xFF334155)
+                  : const Color(0xFFF8FAFC),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -1840,8 +1899,10 @@ class _SubJobEmptyCardState extends State<_SubJobEmptyCard> {
                       Container(
                         width: 18,
                         height: 18,
-                        decoration: const BoxDecoration(
-                          color: Colors.white,
+                        decoration: BoxDecoration(
+                          color: isDark
+                              ? const Color(0xFF0F172A)
+                              : Colors.white,
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -1850,7 +1911,9 @@ class _SubJobEmptyCardState extends State<_SubJobEmptyCard> {
                         width: 120,
                         height: 15,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: isDark
+                              ? const Color(0xFF0F172A)
+                              : Colors.white,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -1861,7 +1924,7 @@ class _SubJobEmptyCardState extends State<_SubJobEmptyCard> {
                     width: double.infinity,
                     height: 80,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: isDark ? const Color(0xFF0F172A) : Colors.white,
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
@@ -1870,7 +1933,7 @@ class _SubJobEmptyCardState extends State<_SubJobEmptyCard> {
                     width: double.infinity,
                     height: 44,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: isDark ? const Color(0xFF0F172A) : Colors.white,
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
@@ -1893,7 +1956,7 @@ class _SubJobEmptyCardState extends State<_SubJobEmptyCard> {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: const Color(0xFF1A1D2E),
+                        color: isDark ? Colors.white : const Color(0xFF1A1D2E),
                       ),
                     ),
                   ],
@@ -1903,15 +1966,17 @@ class _SubJobEmptyCardState extends State<_SubJobEmptyCard> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: widget.accent.withOpacity(0.05),
+                    color: widget.accent.withOpacity(isDark ? 0.15 : 0.05),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: widget.accent.withOpacity(0.12)),
+                    border: Border.all(
+                      color: widget.accent.withOpacity(isDark ? 0.3 : 0.12),
+                    ),
                   ),
                   child: Text(
                     _syllabusContent,
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 13,
-                      color: const Color(0xFF475569),
+                      color: isDark ? Colors.white70 : const Color(0xFF475569),
                       height: 1.6,
                     ),
                   ),

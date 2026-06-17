@@ -45,13 +45,37 @@ class MyApp extends StatefulWidget {
 
   @override
   State<MyApp> createState() => _MyAppState();
+
+  /// Changes the theme preference dynamically on the active _MyAppState.
+  static void setThemePreference(BuildContext context, String preference) {
+    final state = context.findAncestorStateOfType<_MyAppState>();
+    state?.updateThemePreference(preference);
+  }
 }
 
 class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
+  String _themePreference = 'app_preference';
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _loadThemePreference();
+  }
+
+  void _loadThemePreference() {
+    try {
+      final storage = GetIt.I<StorageService>();
+      setState(() {
+        _themePreference = storage.getThemePreference();
+      });
+    } catch (_) {}
+  }
+
+  void updateThemePreference(String preference) {
+    setState(() {
+      _themePreference = preference;
+    });
   }
 
   @override
@@ -80,6 +104,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       navigatorKey: MyApp.navigatorKey,
       debugShowCheckedModeBanner: false,
       title: 'SkyHigh',
+      themeMode: _themePreference == 'dark' ? ThemeMode.dark : ThemeMode.light,
       theme: ThemeData(
         useMaterial3: true,
         fontFamily: GoogleFonts.inter().fontFamily,
@@ -96,6 +121,49 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
           ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
+          ),
+        ),
+        snackBarTheme: SnackBarThemeData(
+          backgroundColor: const Color(0xFF0F172A),
+          contentTextStyle: GoogleFonts.inter(
+            color: Colors.white,
+            fontSize: 14,
+          ),
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+        colorSchemeSeed: const Color(0xFF6C63FF),
+      ),
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        brightness: Brightness.dark,
+        fontFamily: GoogleFonts.inter().fontFamily,
+        textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
+        dialogTheme: DialogThemeData(
+          titleTextStyle: GoogleFonts.inter(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+          contentTextStyle: GoogleFonts.inter(
+            fontSize: 16,
+            color: Colors.white70,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
+          ),
+        ),
+        snackBarTheme: SnackBarThemeData(
+          backgroundColor: const Color(0xFF334155),
+          contentTextStyle: GoogleFonts.inter(
+            color: Colors.white,
+            fontSize: 14,
+          ),
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
           ),
         ),
         colorSchemeSeed: const Color(0xFF6C63FF),

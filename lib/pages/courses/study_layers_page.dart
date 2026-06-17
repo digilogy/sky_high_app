@@ -327,6 +327,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return PopScope(
       canPop: false,
       onPopInvoked: (didPop) async {
@@ -342,15 +343,15 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
       },
       child: Scaffold(
         key: _scaffoldKey,
-        backgroundColor: const Color(0xFFF1F5F9),
+        backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
         appBar: AppBar(
-          backgroundColor: Colors.white,
+          backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
           elevation: 0,
           toolbarHeight: 85,
           leading: IconButton(
-            icon: const Icon(
+            icon: Icon(
               Icons.arrow_back_ios_new_rounded,
-              color: Color(0xFF64748B),
+              color: isDark ? Colors.white70 : const Color(0xFF64748B),
               size: 20,
             ),
             onPressed: () async {
@@ -374,7 +375,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: const Color(0xFF1E293B),
+                    color: isDark ? Colors.white : const Color(0xFF1E293B),
                     height: 1.2,
                   ),
                   maxLines: _isTitleExpanded ? 3 : 1,
@@ -385,7 +386,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                   style: GoogleFonts.inter(
                     fontSize: 9,
                     fontWeight: FontWeight.w800,
-                    color: Colors.blue,
+                    color: isDark ? const Color(0xFF818CF8) : Colors.blue,
                     letterSpacing: 1.2,
                   ),
                 ),
@@ -397,12 +398,12 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
               icon: Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: Colors.blue.withOpacity(0.1),
+                  color: isDark ? const Color(0xFF818CF8).withOpacity(0.15) : Colors.blue.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.menu_open_rounded,
-                  color: Colors.blue,
+                  color: isDark ? const Color(0xFF818CF8) : Colors.blue,
                   size: 20,
                 ),
               ),
@@ -489,6 +490,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
 
   Widget _buildMainContent() {
     final group = _moduleGroups[_selectedModuleIndex];
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Center(
       child: ConstrainedBox(
@@ -507,7 +509,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                     Expanded(
                       child: LinearProgressIndicator(
                         value: _progress,
-                        backgroundColor: const Color(0xFFE5E7EB),
+                        backgroundColor: isDark ? Colors.white12 : const Color(0xFFE5E7EB),
                         color: const Color(0xFF6366F1),
                         minHeight: 8,
                       ),
@@ -518,7 +520,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                       style: GoogleFonts.inter(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: const Color(0xFF1E293B),
+                        color: isDark ? Colors.white : const Color(0xFF1E293B),
                       ),
                     ),
                   ],
@@ -529,8 +531,9 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                 child: Container(
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: isDark ? const Color(0xFF1E293B) : Colors.white,
                     borderRadius: BorderRadius.circular(24),
+                    border: isDark ? Border.all(color: Colors.white10) : null,
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(24),
@@ -548,29 +551,33 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
 
   Widget _buildContentHeader(String title, {required int index}) {
     final Color color = const Color(0xFF6366F1);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: isDark ? const Color(0xFF1E293B) : Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.04),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        border: Border.all(color: isDark ? Colors.white10 : const Color(0xFFF1F5F9)),
+        boxShadow: isDark
+            ? []
+            : [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.04),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ],
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(
-              color: const Color(0xFFF1F5F9),
+              color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
               borderRadius: BorderRadius.circular(30),
+              border: isDark ? Border.all(color: Colors.white10) : null,
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -606,7 +613,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: const Color(0xFF1E293B),
+                color: isDark ? Colors.white : const Color(0xFF1E293B),
                 height: 1.2,
               ),
               maxLines: 2,
@@ -617,7 +624,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: const Color(0xFFF8FAFC),
+              color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
               borderRadius: BorderRadius.circular(10),
             ),
             child: ClipRRect(
@@ -719,6 +726,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
   }
 
   Widget _buildEmptyContent({String? message}) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
@@ -737,7 +745,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
               textAlign: TextAlign.center,
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 15,
-                color: const Color(0xFF64748B),
+                color: isDark ? Colors.white70 : const Color(0xFF64748B),
                 height: 1.5,
                 fontWeight: FontWeight.w600,
               ),
@@ -749,6 +757,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
   }
 
   Future<void> _generateCertificate() async {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     // Show a beautiful, non-dismissible loading dialog
     showDialog(
       context: context,
@@ -760,7 +769,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(24),
             ),
-            backgroundColor: Colors.white,
+            backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
               child: Column(
@@ -776,7 +785,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: const Color(0xFF111844),
+                      color: isDark ? Colors.white : const Color(0xFF111844),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -785,7 +794,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                     textAlign: TextAlign.center,
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 14,
-                      color: const Color(0xFF64748B),
+                      color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                     ),
                   ),
                 ],
@@ -846,6 +855,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
   }
 
   void _showCertificateSuccessDialog(String pdfUrl, String code, String message) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -853,7 +863,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
           ),
-          backgroundColor: Colors.white,
+          backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 400),
             child: Padding(
@@ -864,8 +874,8 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                   // Gold Premium Icon
                   Container(
                     padding: const EdgeInsets.all(16),
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFFEF3C7), // Light gold
+                    decoration: BoxDecoration(
+                      color: isDark ? const Color(0xFF78350F).withOpacity(0.3) : const Color(0xFFFEF3C7), // Light gold
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
@@ -881,7 +891,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 22,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF111844),
+                      color: isDark ? Colors.white : const Color(0xFF111844),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -890,7 +900,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                     textAlign: TextAlign.center,
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 14,
-                      color: const Color(0xFF64748B),
+                      color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -899,9 +909,9 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF8FAFC),
+                      color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      border: Border.all(color: isDark ? Colors.white10 : const Color(0xFFE2E8F0)),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -911,7 +921,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                           style: GoogleFonts.plusJakartaSans(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
-                            color: const Color(0xFF64748B),
+                            color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                           ),
                         ),
                         Text(
@@ -943,7 +953,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                             );
                           },
                           style: OutlinedButton.styleFrom(
-                            side: const BorderSide(color: Color(0xFF111844)),
+                            side: BorderSide(color: isDark ? Colors.white30 : const Color(0xFF111844)),
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
@@ -954,7 +964,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                             style: GoogleFonts.plusJakartaSans(
                               fontWeight: FontWeight.bold,
                               fontSize: 14,
-                              color: const Color(0xFF111844),
+                              color: isDark ? Colors.white : const Color(0xFF111844),
                             ),
                           ),
                         ),
@@ -1014,6 +1024,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
   }
 
   void _showCertificateErrorDialog() {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -1021,7 +1032,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
           ),
-          backgroundColor: Colors.white,
+          backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
           child: Padding(
             padding: const EdgeInsets.all(24.0),
             child: Column(
@@ -1029,8 +1040,8 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
               children: [
                 Container(
                   padding: const EdgeInsets.all(16),
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFFEE2E2), // Light red
+                  decoration: BoxDecoration(
+                    color: isDark ? const Color(0xFF7F1D1D).withOpacity(0.3) : const Color(0xFFFEE2E2), // Light red
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
@@ -1046,7 +1057,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: const Color(0xFF111844),
+                    color: isDark ? Colors.white : const Color(0xFF111844),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -1055,7 +1066,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                   textAlign: TextAlign.center,
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 14,
-                    color: const Color(0xFF64748B),
+                    color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                     height: 1.5,
                   ),
                 ),
@@ -1065,7 +1076,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                   child: ElevatedButton(
                     onPressed: () => Navigator.pop(context),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF111844),
+                      backgroundColor: isDark ? const Color(0xFF2563EB) : const Color(0xFF111844),
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
@@ -1126,80 +1137,83 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                 if (!mounted) return;
                 showDialog(
                   context: context,
-                  builder: (context) => Dialog(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(24),
-                    ),
-                    backgroundColor: Colors.white,
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 400),
-                      child: Padding(
-                        padding: const EdgeInsets.all(24.0),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.all(16),
-                              decoration: const BoxDecoration(
-                                color: Color(0xFFFEF3C7), // Light gold/amber
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Icon(
-                                Icons.warning_amber_rounded,
-                                color: Color(0xFFD97706), // Amber
-                                size: 36,
-                              ),
-                            ),
-                            const SizedBox(height: 20),
-                            Text(
-                              'Course Incomplete',
-                              textAlign: TextAlign.center,
-                              style: GoogleFonts.plusJakartaSans(
-                                fontSize: 20,
-                                fontWeight: FontWeight.w800,
-                                color: const Color(0xFF1E293B),
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            Text(
-                              'Please complete every module to get your course certificate.',
-                              textAlign: TextAlign.center,
-                              style: GoogleFonts.plusJakartaSans(
-                                fontSize: 14,
-                                color: const Color(0xFF64748B),
-                                height: 1.5,
-                              ),
-                            ),
-                            const SizedBox(height: 32),
-                            SizedBox(
-                              width: double.infinity,
-                              child: ElevatedButton(
-                                onPressed: () => Navigator.pop(context),
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFF1E293B),
-                                  foregroundColor: Colors.white,
-                                  padding: const EdgeInsets.symmetric(
-                                    vertical: 16,
-                                  ),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  elevation: 0,
+                  builder: (context) {
+                    final isDark = Theme.of(context).brightness == Brightness.dark;
+                    return Dialog(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(24),
+                      ),
+                      backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 400),
+                        child: Padding(
+                          padding: const EdgeInsets.all(24.0),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(16),
+                                decoration: BoxDecoration(
+                                  color: isDark ? const Color(0xFF78350F).withOpacity(0.3) : const Color(0xFFFEF3C7), // Light gold/amber
+                                  shape: BoxShape.circle,
                                 ),
-                                child: Text(
-                                  'Got it!',
-                                  style: GoogleFonts.plusJakartaSans(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 15,
-                                  ),
+                                child: const Icon(
+                                  Icons.warning_amber_rounded,
+                                  color: Color(0xFFD97706), // Amber
+                                  size: 36,
                                 ),
                               ),
-                            ),
-                          ],
+                              const SizedBox(height: 20),
+                              Text(
+                                'Course Incomplete',
+                                textAlign: TextAlign.center,
+                                style: GoogleFonts.plusJakartaSans(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w800,
+                                  color: isDark ? Colors.white : const Color(0xFF1E293B),
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              Text(
+                                'Please complete every module to get your course certificate.',
+                                textAlign: TextAlign.center,
+                                style: GoogleFonts.plusJakartaSans(
+                                  fontSize: 14,
+                                  color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+                                  height: 1.5,
+                                ),
+                              ),
+                              const SizedBox(height: 32),
+                              SizedBox(
+                                width: double.infinity,
+                                child: ElevatedButton(
+                                  onPressed: () => Navigator.pop(context),
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: isDark ? const Color(0xFF2563EB) : const Color(0xFF1E293B),
+                                    foregroundColor: Colors.white,
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 16,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    elevation: 0,
+                                  ),
+                                  child: Text(
+                                    'Got it!',
+                                    style: GoogleFonts.plusJakartaSans(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 15,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                  ),
+                    );
+                  },
                 );
                 return;
               }

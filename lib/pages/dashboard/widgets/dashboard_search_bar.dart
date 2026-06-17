@@ -13,14 +13,18 @@ class DashboardSearchBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Container(
         height: 60,
         decoration: BoxDecoration(
-          color: const Color(0xFFF8FAFC),
+          color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF8FAFC),
           borderRadius: BorderRadius.circular(30),
-          border: Border.all(color: const Color(0xFFF1F5F9)),
+          border: Border.all(
+            color: isDark ? Theme.of(context).colorScheme.outlineVariant : const Color(0xFFF1F5F9),
+          ),
         ),
         child: Row(
           children: [
@@ -50,6 +54,10 @@ class DashboardSearchBar extends StatelessWidget {
                   }
                 },
                 readOnly: true,
+                style: GoogleFonts.plusJakartaSans(
+                  color: isDark ? Colors.white : const Color(0xFF0F172A),
+                  fontSize: 15,
+                ),
                 decoration: InputDecoration(
                   hintText: 'Search courses, tests, subjects...',
                   hintStyle: GoogleFonts.plusJakartaSans(

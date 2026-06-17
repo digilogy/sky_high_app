@@ -58,24 +58,25 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
       appBar: AppBar(
         title: Text(
           _l10n.tr('test_results'),
           style: GoogleFonts.outfit(
             fontWeight: FontWeight.bold,
-            color: const Color(0xFF1E293B),
+            color: isDark ? Colors.white : const Color(0xFF1E293B),
             fontSize: 20,
           ),
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back_ios_new_rounded,
-            color: Color(0xFF1E293B),
+            color: isDark ? Colors.white : const Color(0xFF1E293B),
             size: 20,
           ),
           onPressed: () => Navigator.pop(context),
@@ -84,29 +85,31 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
       body: RefreshIndicator(
         onRefresh: _fetchResults,
         color: const Color(0xFF00897B),
-        backgroundColor: Colors.white,
-        child: _buildBody(),
+        backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
+        child: _buildBody(isDark),
       ),
     );
   }
 
-  Widget _buildBody() {
+  Widget _buildBody(bool isDark) {
     if (_isLoading) {
-      return _buildSkeletonLoader();
+      return _buildSkeletonLoader(isDark);
     }
 
     if (_errorMessage != null) {
-      return _buildErrorState();
+      return _buildErrorState(isDark);
     }
 
     if (_results == null || _results!.isEmpty) {
-      return _buildEmptyState();
+      return _buildEmptyState(isDark);
     }
 
-    return _buildResultsList();
+    return _buildResultsList(isDark);
   }
 
-  Widget _buildSkeletonLoader() {
+  Widget _buildSkeletonLoader(bool isDark) {
+    final baseCol = isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0);
+    final highlightCol = isDark ? const Color(0xFF334155) : const Color(0xFFF1F5F9);
     return SingleChildScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
       child: Padding(
@@ -115,13 +118,13 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
           children: [
             // Stats skeleton
             Shimmer.fromColors(
-              baseColor: const Color(0xFFE2E8F0),
-              highlightColor: const Color(0xFFF1F5F9),
+              baseColor: baseCol,
+              highlightColor: highlightCol,
               child: Container(
                 height: 120,
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: isDark ? const Color(0xFF1E293B) : Colors.white,
                   borderRadius: BorderRadius.circular(24),
                 ),
               ),
@@ -136,13 +139,13 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 16),
                   child: Shimmer.fromColors(
-                    baseColor: const Color(0xFFE2E8F0),
-                    highlightColor: const Color(0xFFF1F5F9),
+                    baseColor: baseCol,
+                    highlightColor: highlightCol,
                     child: Container(
                       height: 110,
                       width: double.infinity,
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: isDark ? const Color(0xFF1E293B) : Colors.white,
                         borderRadius: BorderRadius.circular(20),
                       ),
                     ),
@@ -156,7 +159,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
     );
   }
 
-  Widget _buildErrorState() {
+  Widget _buildErrorState(bool isDark) {
     return Center(
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -167,7 +170,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Colors.red[50],
+                color: isDark ? const Color(0xFF7F1D1D).withOpacity(0.3) : Colors.red[50],
                 shape: BoxShape.circle,
               ),
               child: Icon(
@@ -182,7 +185,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
               style: GoogleFonts.outfit(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: const Color(0xFF1E293B),
+                color: isDark ? Colors.white : const Color(0xFF1E293B),
               ),
             ),
             const SizedBox(height: 8),
@@ -191,7 +194,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 fontSize: 14,
-                color: const Color(0xFF64748B),
+                color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                 height: 1.5,
               ),
             ),
@@ -201,7 +204,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
               icon: const Icon(Icons.refresh_rounded, size: 18),
               label: const Text('Try Again'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF00897B),
+                backgroundColor: isDark ? const Color(0xFF2563EB) : const Color(0xFF00897B),
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 24,
@@ -219,7 +222,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
     );
   }
 
-  Widget _buildEmptyState() {
+  Widget _buildEmptyState(bool isDark) {
     return Center(
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -230,7 +233,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
             Container(
               padding: const EdgeInsets.all(30),
               decoration: BoxDecoration(
-                color: const Color(0xFF00897B).withOpacity(0.05),
+                color: isDark ? const Color(0xFF312E81).withOpacity(0.4) : const Color(0xFF00897B).withOpacity(0.05),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -245,7 +248,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
               style: GoogleFonts.outfit(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
-                color: const Color(0xFF1E293B),
+                color: isDark ? Colors.white : const Color(0xFF1E293B),
                 letterSpacing: -0.5,
               ),
             ),
@@ -255,7 +258,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 fontSize: 15,
-                color: const Color(0xFF64748B),
+                color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                 height: 1.5,
               ),
             ),
@@ -263,7 +266,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
             ElevatedButton(
               onPressed: () => Navigator.pop(context),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF00897B),
+                backgroundColor: isDark ? const Color(0xFF2563EB) : const Color(0xFF00897B),
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 32,
@@ -288,7 +291,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
     );
   }
 
-  Widget _buildResultsList() {
+  Widget _buildResultsList(bool isDark) {
     // Calculate stats
     final totalTests = _results!.length;
     final double avgAccuracy =
@@ -305,7 +308,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Stats Panel
-            _buildStatsPanel(totalTests, avgAccuracy, highestAccuracy),
+            _buildStatsPanel(totalTests, avgAccuracy, highestAccuracy, isDark),
             const SizedBox(height: 28),
 
             // List Header
@@ -317,7 +320,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
                   style: GoogleFonts.outfit(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: const Color(0xFF1E293B),
+                    color: isDark ? Colors.white : const Color(0xFF1E293B),
                   ),
                 ),
                 Text(
@@ -325,7 +328,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
                   style: GoogleFonts.inter(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: const Color(0xFF64748B),
+                    color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                   ),
                 ),
               ],
@@ -339,7 +342,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
               itemCount: _results!.length,
               itemBuilder: (context, index) {
                 final result = _results![index];
-                return _buildResultCard(result, index);
+                return _buildResultCard(result, index, isDark);
               },
             ),
             const SizedBox(height: 20),
@@ -353,23 +356,28 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
     int totalTests,
     double avgAccuracy,
     double highestAccuracy,
+    bool isDark,
   ) {
     return Container(
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [Color(0xFF00897B), Color(0xFF00796B)],
+            gradient: LinearGradient(
+              colors: isDark
+                  ? [const Color(0xFF0F766E), const Color(0xFF115E59)]
+                  : [const Color(0xFF00897B), const Color(0xFF00796B)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             borderRadius: BorderRadius.circular(24),
-            boxShadow: [
-              BoxShadow(
-                color: const Color(0xFF00897B).withOpacity(0.2),
-                blurRadius: 15,
-                offset: const Offset(0, 8),
-              ),
-            ],
+            boxShadow: isDark
+                ? []
+                : [
+                    BoxShadow(
+                      color: const Color(0xFF00897B).withOpacity(0.2),
+                      blurRadius: 15,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -433,7 +441,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
     );
   }
 
-  Widget _buildResultCard(MockTestResultModel result, int index) {
+  Widget _buildResultCard(MockTestResultModel result, int index, bool isDark) {
     final accuracy = result.accuracy;
 
     // Choose colors based on performance
@@ -441,29 +449,31 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
     Color bgLight;
     if (accuracy >= 75) {
       color = const Color(0xFF10B981); // Green
-      bgLight = const Color(0xFFECFDF5);
+      bgLight = isDark ? color.withOpacity(0.12) : const Color(0xFFECFDF5);
     } else if (accuracy >= 40) {
       color = const Color(0xFFF59E0B); // Amber
-      bgLight = const Color(0xFFFFFBEB);
+      bgLight = isDark ? color.withOpacity(0.12) : const Color(0xFFFFFBEB);
     } else {
       color = const Color(0xFFEF4444); // Red
-      bgLight = const Color(0xFFFEF2F2);
+      bgLight = isDark ? color.withOpacity(0.12) : const Color(0xFFFEF2F2);
     }
 
     return Container(
           margin: const EdgeInsets.only(bottom: 14),
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: isDark ? const Color(0xFF1E293B) : Colors.white,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: const Color(0xFFF1F5F9)),
-            boxShadow: [
-              BoxShadow(
-                color: const Color(0xFF0F172A).withOpacity(0.02),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
-              ),
-            ],
+            border: Border.all(color: isDark ? Colors.white10 : const Color(0xFFF1F5F9)),
+            boxShadow: isDark
+                ? []
+                : [
+                    BoxShadow(
+                      color: const Color(0xFF0F172A).withOpacity(0.02),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
           ),
           child: Row(
             children: [
@@ -477,7 +487,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
                     child: CircularProgressIndicator(
                       value: accuracy / 100,
                       strokeWidth: 5,
-                      backgroundColor: const Color(0xFFF1F5F9),
+                      backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
                       valueColor: AlwaysStoppedAnimation<Color>(color),
                     ),
                   ),
@@ -486,7 +496,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
                     style: GoogleFonts.outfit(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
-                      color: const Color(0xFF1E293B),
+                      color: isDark ? Colors.white : const Color(0xFF1E293B),
                     ),
                   ),
                 ],
@@ -502,7 +512,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
                       style: GoogleFonts.outfit(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: const Color(0xFF1E293B),
+                        color: isDark ? Colors.white : const Color(0xFF1E293B),
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -519,7 +529,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
                             vertical: 3,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF1F5F9),
+                            color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
@@ -527,7 +537,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
                             style: GoogleFonts.inter(
                               fontSize: 9,
                               fontWeight: FontWeight.w700,
-                              color: const Color(0xFF475569),
+                              color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF475569),
                             ),
                           ),
                         ),
@@ -558,7 +568,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
                       result.formattedDate,
                       style: GoogleFonts.inter(
                         fontSize: 11,
-                        color: const Color(0xFF94A3B8),
+                        color: isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8),
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -583,7 +593,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
                     'out of ${result.totalQuestions}',
                     style: GoogleFonts.inter(
                       fontSize: 10,
-                      color: const Color(0xFF94A3B8),
+                      color: isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8),
                       fontWeight: FontWeight.w600,
                     ),
                   ),

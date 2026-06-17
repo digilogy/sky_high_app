@@ -20,6 +20,7 @@ class DashboardHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final storage = GetIt.I<StorageService>();
     final selectedLang = storage.getSelectedLanguage();
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
@@ -40,7 +41,7 @@ class DashboardHeader extends StatelessWidget {
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 24,
                           fontWeight: FontWeight.w800,
-                          color: const Color(0xFF0F172A),
+                          color: isDark ? Colors.white : const Color(0xFF0F172A),
                           letterSpacing: -0.5,
                         ),
                       ),
@@ -54,7 +55,7 @@ class DashboardHeader extends StatelessWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
-                    color: const Color(0xFF64748B),
+                    color: isDark ? Colors.white70 : const Color(0xFF64748B),
                   ),
                 ),
               ],
@@ -67,17 +68,19 @@ class DashboardHeader extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
-                color: const Color(0xFFF8FAFC),
+                color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF8FAFC),
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: const Color(0xFFF1F5F9)),
+                border: Border.all(
+                  color: isDark ? Theme.of(context).colorScheme.outlineVariant : const Color(0xFFF1F5F9),
+                ),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.translate_rounded,
                     size: 18,
-                    color: Color(0xFF475569),
+                    color: isDark ? Colors.white70 : const Color(0xFF475569),
                   ),
                   const SizedBox(width: 6),
                   Text(
@@ -85,7 +88,7 @@ class DashboardHeader extends StatelessWidget {
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF475569),
+                      color: isDark ? Colors.white70 : const Color(0xFF475569),
                     ),
                   ),
                 ],
@@ -102,17 +105,19 @@ class DashboardHeader extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: const Color(0xFFF8FAFC),
+                color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF8FAFC),
                 shape: BoxShape.circle,
-                border: Border.all(color: const Color(0xFFF1F5F9)),
+                border: Border.all(
+                  color: isDark ? Theme.of(context).colorScheme.outlineVariant : const Color(0xFFF1F5F9),
+                ),
               ),
               child: Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.notifications_none_rounded,
                     size: 24,
-                    color: Color(0xFF475569),
+                    color: isDark ? Colors.white70 : const Color(0xFF475569),
                   ),
                   if (notificationCount > 0)
                     Positioned(
@@ -148,20 +153,23 @@ class DashboardHeader extends StatelessWidget {
 
     final currentLang = GetIt.I<StorageService>().getSelectedLanguage();
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: isDark ? Theme.of(context).colorScheme.surface : Colors.white,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
       ),
       builder: (context) {
+        final localIsDark = Theme.of(context).brightness == Brightness.dark;
         return Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
-            color: const Color(0xFFFBFDFB),
+            color: localIsDark ? Theme.of(context).colorScheme.surface : const Color(0xFFFBFDFB),
             borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-            gradient: LinearGradient(
+            gradient: localIsDark ? null : LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [const Color(0xFFE8F5E9).withOpacity(0.3), Colors.white],
@@ -175,7 +183,7 @@ class DashboardHeader extends StatelessWidget {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.grey[300],
+                  color: localIsDark ? Colors.grey[700] : Colors.grey[300],
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -192,7 +200,7 @@ class DashboardHeader extends StatelessWidget {
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 22,
                           fontWeight: FontWeight.w800,
-                          color: const Color(0xFF0F172A),
+                          color: localIsDark ? Colors.white : const Color(0xFF0F172A),
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -233,19 +241,19 @@ class DashboardHeader extends StatelessWidget {
                     },
                     child: Container(
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: localIsDark ? const Color(0xFF1E293B) : Colors.white,
                         borderRadius: BorderRadius.circular(24),
                         border: Border.all(
                           color: isSelected
                               ? const Color(0xFF4CAF50)
-                              : const Color(0xFFF1F5F9),
+                              : (localIsDark ? Theme.of(context).colorScheme.outlineVariant : const Color(0xFFF1F5F9)),
                           width: isSelected ? 2 : 1.5,
                         ),
                         boxShadow: [
                           BoxShadow(
                             color: isSelected
                                 ? const Color(0xFF4CAF50).withOpacity(0.06)
-                                : Colors.black.withOpacity(0.02),
+                                : (localIsDark ? Colors.transparent : Colors.black.withOpacity(0.02)),
                             blurRadius: 12,
                             offset: const Offset(0, 6),
                           ),
@@ -260,7 +268,7 @@ class DashboardHeader extends StatelessWidget {
                             width: 52,
                             height: 52,
                             decoration: BoxDecoration(
-                              color: const Color(0xFFF8FAFC),
+                              color: localIsDark ? Theme.of(context).colorScheme.surface : const Color(0xFFF8FAFC),
                               shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
@@ -283,7 +291,7 @@ class DashboardHeader extends StatelessWidget {
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 15,
                               fontWeight: FontWeight.w800,
-                              color: const Color(0xFF0F172A),
+                              color: localIsDark ? Colors.white : const Color(0xFF0F172A),
                             ),
                           ),
                           const SizedBox(height: 2),
@@ -292,7 +300,7 @@ class DashboardHeader extends StatelessWidget {
                             lang['name']!,
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 12,
-                              color: const Color(0xFF64748B),
+                              color: localIsDark ? Colors.white70 : const Color(0xFF64748B),
                               fontWeight: FontWeight.w500,
                             ),
                           ),

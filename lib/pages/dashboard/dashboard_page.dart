@@ -104,8 +104,10 @@ class _DashboardPageState extends State<DashboardPage> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
-      backgroundColor: bgColor,
+      backgroundColor: isDark ? Theme.of(context).scaffoldBackgroundColor : bgColor,
       body: IndexedStack(
         index: _currentIndex,
         children: [
@@ -113,10 +115,18 @@ class _DashboardPageState extends State<DashboardPage> {
           Center(
             child: Text(
               '${_l10n.tr('study_materials')} Tab under construction',
+              style: GoogleFonts.inter(
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
             ),
           ),
           Center(
-            child: Text('${_l10n.tr('free_exams')} Tab under construction'),
+            child: Text(
+              '${_l10n.tr('free_exams')} Tab under construction',
+              style: GoogleFonts.inter(
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+            ),
           ),
           ProfileTab(onAuthStatusChanged: _refreshData),
         ],
@@ -130,11 +140,12 @@ class _DashboardPageState extends State<DashboardPage> {
     final storage = GetIt.I<StorageService>();
     final user = storage.getUserData();
     final userName = user?['name'] ?? 'User';
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return RefreshIndicator(
       onRefresh: _refreshData,
       color: primaryColor,
-      backgroundColor: Colors.white,
+      backgroundColor: isDark ? Theme.of(context).colorScheme.surface : Colors.white,
       child: GestureDetector(
         onTap: () {
           FocusScope.of(context).unfocus();
@@ -186,6 +197,8 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   Widget _buildBottomNav() {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return SafeArea(
       child: Container(
         margin: const EdgeInsets.fromLTRB(24, 0, 24, 20),
@@ -195,11 +208,14 @@ class _DashboardPageState extends State<DashboardPage> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: isDark ? Theme.of(context).colorScheme.surface : Colors.white,
                 borderRadius: BorderRadius.circular(40),
+                border: Border.all(
+                  color: isDark ? Theme.of(context).colorScheme.outlineVariant : const Color(0xFFF1F5F9),
+                ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
+                    color: Colors.black.withOpacity(isDark ? 0.3 : 0.08),
                     blurRadius: 20,
                     offset: const Offset(0, 10),
                   ),

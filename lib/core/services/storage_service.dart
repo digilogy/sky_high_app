@@ -256,7 +256,11 @@ class StorageService {
     }
   }
 
-  Future<void> clearAll() async {
-    await _prefs.clear();
+  String getThemePreference() {
+    return _prefs.getString('app_theme_preference') ?? 'app_preference';
+  }
+
+  Future<void> setThemePreference(String theme) async {
+    await _prefs.setString('app_theme_preference', theme);
   }
 }

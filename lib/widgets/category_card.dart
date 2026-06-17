@@ -22,6 +22,8 @@ class CategoryCard extends StatelessWidget {
     final double topPadding = index % 2 == 0 ? 32 : 20;
     final double bottomPadding = index % 2 == 0 ? 24 : 16;
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return GestureDetector(
           onTap: () {
             Navigator.push(
@@ -34,12 +36,15 @@ class CategoryCard extends StatelessWidget {
           child: Container(
             padding: EdgeInsets.fromLTRB(16, topPadding, 16, bottomPadding),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: isDark ? Theme.of(context).colorScheme.surface : Colors.white,
               borderRadius: BorderRadius.circular(28),
-              border: Border.all(color: const Color(0xFFF1F5F9), width: 1),
+              border: Border.all(
+                color: isDark ? Theme.of(context).colorScheme.outlineVariant : const Color(0xFFF1F5F9),
+                width: 1,
+              ),
               boxShadow: [
                 BoxShadow(
-                  color: color.withOpacity(0.06),
+                  color: color.withOpacity(isDark ? 0.15 : 0.06),
                   blurRadius: 20,
                   offset: const Offset(0, 10),
                 ),
@@ -95,7 +100,7 @@ class CategoryCard extends StatelessWidget {
                           style: GoogleFonts.plusJakartaSans(
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
-                            color: const Color(0xFF1E293B),
+                            color: isDark ? Colors.white : const Color(0xFF1E293B),
                             height: 1.2,
                           ),
                         ),
@@ -111,13 +116,13 @@ class CategoryCard extends StatelessWidget {
                             Container(
                               padding: const EdgeInsets.all(4),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFF1F5F9),
+                                color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
                                 borderRadius: BorderRadius.circular(6),
                               ),
-                              child: const Icon(
+                              child: Icon(
                                 Icons.menu_book_rounded,
                                 size: 12,
-                                color: Color(0xFF64748B),
+                                color: isDark ? Colors.white70 : const Color(0xFF64748B),
                               ),
                             ),
                             const SizedBox(width: 6),
@@ -126,21 +131,21 @@ class CategoryCard extends StatelessWidget {
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w700,
-                                color: const Color(0xFF64748B),
+                                color: isDark ? Colors.white70 : const Color(0xFF64748B),
                               ),
                             ),
                           ],
                         ),
                         Container(
                           padding: const EdgeInsets.all(6),
-                          decoration: const BoxDecoration(
-                            color: Color(0xFFF1F5F9),
+                          decoration: BoxDecoration(
+                            color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.arrow_forward_rounded,
                             size: 12,
-                            color: Color(0xFF64748B),
+                            color: isDark ? Colors.white70 : const Color(0xFF64748B),
                           ),
                         ),
                       ],

@@ -23,6 +23,8 @@ class ContinueStudyingSection extends StatelessWidget {
     if (recentStudies.isEmpty) return const SizedBox.shrink();
     final l10n = LocalizationService();
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -36,7 +38,7 @@ class ContinueStudyingSection extends StatelessWidget {
                 style: GoogleFonts.inter(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xFF0F172A),
+                  color: isDark ? Colors.white : const Color(0xFF0F172A),
                 ),
               ),
               TextButton(
@@ -47,7 +49,7 @@ class ContinueStudyingSection extends StatelessWidget {
                 child: Text(
                   l10n.tr('dismiss_all'),
                   style: GoogleFonts.inter(
-                    color: const Color(0xFF64748B),
+                    color: isDark ? Colors.white70 : const Color(0xFF64748B),
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
@@ -86,16 +88,18 @@ class ContinueStudyingSection extends StatelessWidget {
                     margin: const EdgeInsets.only(right: 16, bottom: 8, top: 4),
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: isDark ? Theme.of(context).colorScheme.surface : Colors.white,
                       borderRadius: BorderRadius.circular(32),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.04),
+                          color: Colors.black.withOpacity(isDark ? 0.2 : 0.04),
                           blurRadius: 15,
                           offset: const Offset(0, 8),
                         ),
                       ],
-                      border: Border.all(color: const Color(0xFFF1F5F9)),
+                      border: Border.all(
+                        color: isDark ? Theme.of(context).colorScheme.outlineVariant : const Color(0xFFF1F5F9),
+                      ),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,7 +109,7 @@ class ContinueStudyingSection extends StatelessWidget {
                             Container(
                               padding: const EdgeInsets.all(10),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFF8FAFC),
+                                color: isDark ? Theme.of(context).colorScheme.surface : const Color(0xFFF8FAFC),
                                 borderRadius: BorderRadius.circular(16),
                               ),
                               child: company.fullLogoUrl.isNotEmpty
@@ -144,7 +148,7 @@ class ContinueStudyingSection extends StatelessWidget {
                                           style: GoogleFonts.inter(
                                             fontSize: 15,
                                             fontWeight: FontWeight.bold,
-                                            color: const Color(0xFF1E293B),
+                                            color: isDark ? Colors.white : const Color(0xFF1E293B),
                                           ),
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
@@ -195,7 +199,7 @@ class ContinueStudyingSection extends StatelessWidget {
                               '${((modIndex + 1) / 8 * 100).toInt()}%',
                               style: GoogleFonts.inter(
                                 fontSize: 13,
-                                color: const Color(0xFF1E293B),
+                                color: isDark ? Colors.white : const Color(0xFF1E293B),
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -206,7 +210,7 @@ class ContinueStudyingSection extends StatelessWidget {
                           borderRadius: BorderRadius.circular(10),
                           child: LinearProgressIndicator(
                             value: (modIndex + 1) / 8,
-                            backgroundColor: const Color(0xFFF1F5F9),
+                            backgroundColor: isDark ? Colors.grey[800] : const Color(0xFFF1F5F9),
                             valueColor: AlwaysStoppedAnimation<Color>(
                               const Color(0xFF6366F1).withOpacity(0.8),
                             ),

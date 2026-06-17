@@ -9,11 +9,12 @@ import 'package:sky_high/pages/subscription/payment_screen.dart';
 
 class StudyLayersDialogs {
   static void showWIPAlert(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     showDialog(
       context: context,
       builder: (context) => Dialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        backgroundColor: Colors.white,
+        backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 400),
           child: Padding(
@@ -29,7 +30,7 @@ class StudyLayersDialogs {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 20,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF1E293B),
+                    color: isDark ? Colors.white : const Color(0xFF1E293B),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -38,7 +39,7 @@ class StudyLayersDialogs {
                   textAlign: TextAlign.center,
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 14,
-                    color: const Color(0xFF64748B),
+                    color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                     height: 1.5,
                   ),
                 ),
@@ -48,7 +49,7 @@ class StudyLayersDialogs {
                   child: ElevatedButton(
                     onPressed: () => Navigator.pop(context),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF6366F1),
+                      backgroundColor: isDark ? const Color(0xFF2563EB) : const Color(0xFF6366F1),
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
@@ -90,10 +91,12 @@ class StudyLayersDialogs {
       return;
     }
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Row(
           children: [
@@ -101,13 +104,18 @@ class StudyLayersDialogs {
             const SizedBox(width: 10),
             Text(
               l10n.tr('premium_content'),
-              style: GoogleFonts.inter(fontWeight: FontWeight.bold),
+              style: GoogleFonts.inter(
+                fontWeight: FontWeight.bold,
+                color: isDark ? Colors.white : Colors.black,
+              ),
             ),
           ],
         ),
         content: Text(
           l10n.tr('premium_module_desc'),
-          style: GoogleFonts.inter(),
+          style: GoogleFonts.inter(
+            color: isDark ? const Color(0xFFCBD5E1) : Colors.black87,
+          ),
         ),
         actions: [
           Row(
@@ -118,7 +126,7 @@ class StudyLayersDialogs {
                   child: Text(
                     l10n.tr('close'),
                     style: GoogleFonts.inter(
-                      color: Colors.grey[600],
+                      color: isDark ? const Color(0xFF94A3B8) : Colors.grey[600],
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -139,7 +147,7 @@ class StudyLayersDialogs {
                     });
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue,
+                    backgroundColor: isDark ? const Color(0xFF2563EB) : Colors.blue,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     padding: const EdgeInsets.symmetric(vertical: 12),
@@ -167,10 +175,11 @@ class StudyLayersDialogs {
     required LocalizationService l10n,
     required VoidCallback onLoginSuccess,
   }) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         contentPadding: EdgeInsets.zero,
         content: Column(
@@ -179,7 +188,7 @@ class StudyLayersDialogs {
             Container(
               padding: const EdgeInsets.symmetric(vertical: 30),
               decoration: BoxDecoration(
-                color: Colors.blue.withOpacity(0.05),
+                color: isDark ? const Color(0xFF0F172A) : Colors.blue.withOpacity(0.05),
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(24),
                 ),
@@ -187,8 +196,8 @@ class StudyLayersDialogs {
               child: Center(
                 child: Container(
                   padding: const EdgeInsets.all(16),
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
+                  decoration: BoxDecoration(
+                    color: isDark ? const Color(0xFF1E293B) : Colors.white,
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
@@ -208,7 +217,7 @@ class StudyLayersDialogs {
                     style: GoogleFonts.inter(
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
-                      color: const Color(0xFF1E293B),
+                      color: isDark ? Colors.white : const Color(0xFF1E293B),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -217,7 +226,7 @@ class StudyLayersDialogs {
                     textAlign: TextAlign.center,
                     style: GoogleFonts.inter(
                       fontSize: 14,
-                      color: const Color(0xFF64748B),
+                      color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                       height: 1.5,
                     ),
                   ),
@@ -231,7 +240,7 @@ class StudyLayersDialogs {
                             l10n.tr('maybe_later'),
                             style: GoogleFonts.inter(
                               fontWeight: FontWeight.w600,
-                              color: const Color(0xFF94A3B8),
+                              color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF94A3B8),
                             ),
                           ),
                         ),
@@ -254,7 +263,7 @@ class StudyLayersDialogs {
                             }
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blue,
+                            backgroundColor: isDark ? const Color(0xFF2563EB) : Colors.blue,
                             foregroundColor: Colors.white,
                             elevation: 0,
                             padding: const EdgeInsets.symmetric(vertical: 12),
@@ -285,6 +294,7 @@ class StudyLayersDialogs {
     required BuildContext context,
     required LocalizationService l10n,
   }) async {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return await showDialog<bool>(
           context: context,
           builder: (context) => Dialog(
@@ -294,7 +304,7 @@ class StudyLayersDialogs {
               child: Container(
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: isDark ? const Color(0xFF1E293B) : Colors.white,
                   borderRadius: BorderRadius.circular(32),
                   boxShadow: [
                     BoxShadow(
@@ -309,8 +319,8 @@ class StudyLayersDialogs {
                   children: [
                     Container(
                       padding: const EdgeInsets.all(16),
-                      decoration: const BoxDecoration(
-                        color: Color(0xFFFEE2E2),
+                      decoration: BoxDecoration(
+                        color: isDark ? const Color(0xFF7F1D1D).withOpacity(0.3) : const Color(0xFFFEE2E2),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -326,7 +336,7 @@ class StudyLayersDialogs {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF0F172A),
+                        color: isDark ? Colors.white : const Color(0xFF0F172A),
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -335,7 +345,7 @@ class StudyLayersDialogs {
                       textAlign: TextAlign.center,
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 14,
-                        color: const Color(0xFF64748B),
+                        color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                         height: 1.5,
                       ),
                     ),
@@ -355,7 +365,7 @@ class StudyLayersDialogs {
                               l10n.tr('keep_learning_btn'),
                               style: GoogleFonts.plusJakartaSans(
                                 fontWeight: FontWeight.w600,
-                                color: const Color(0xFF94A3B8),
+                                color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF94A3B8),
                               ),
                             ),
                           ),
@@ -365,7 +375,7 @@ class StudyLayersDialogs {
                           child: ElevatedButton(
                             onPressed: () => Navigator.pop(context, true),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF1E293B),
+                              backgroundColor: isDark ? const Color(0xFF475569) : const Color(0xFF1E293B),
                               foregroundColor: Colors.white,
                               padding: const EdgeInsets.symmetric(vertical: 16),
                               shape: RoundedRectangleBorder(
@@ -418,6 +428,7 @@ class _InstructionGuideDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final LocalizationService l10n = LocalizationService();
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Dialog(
       backgroundColor: Colors.transparent,
       elevation: 0,
@@ -426,7 +437,7 @@ class _InstructionGuideDialog extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(32),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: isDark ? const Color(0xFF1E293B) : Colors.white,
             borderRadius: BorderRadius.circular(30),
             boxShadow: [
               BoxShadow(
@@ -443,7 +454,7 @@ class _InstructionGuideDialog extends StatelessWidget {
                 width: 80,
                 height: 80,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF3B82F6).withOpacity(0.1),
+                  color: isDark ? const Color(0xFF0F172A) : const Color(0xFF3B82F6).withOpacity(0.1),
                   shape: BoxShape.circle,
                 ),
                 child: const Center(
@@ -460,7 +471,7 @@ class _InstructionGuideDialog extends StatelessWidget {
                 style: GoogleFonts.inter(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xFF0F172A),
+                  color: isDark ? Colors.white : const Color(0xFF0F172A),
                 ),
               ),
               const SizedBox(height: 12),
@@ -469,16 +480,17 @@ class _InstructionGuideDialog extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: GoogleFonts.inter(
                   fontSize: 14,
-                  color: const Color(0xFF64748B),
+                  color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                   height: 1.5,
                 ),
               ),
               const SizedBox(height: 32),
-              _buildStep(Icons.touch_app_rounded, l10n.tr('instruction_step_1')),
+              _buildStep(Icons.touch_app_rounded, l10n.tr('instruction_step_1'), isDark),
               const SizedBox(height: 16),
               _buildStep(
                 Icons.auto_awesome_rounded,
                 l10n.tr('instruction_step_2'),
+                isDark,
               ),
               const SizedBox(height: 40),
               SizedBox(
@@ -486,7 +498,7 @@ class _InstructionGuideDialog extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: onGetStarted,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF3B82F6),
+                    backgroundColor: isDark ? const Color(0xFF2563EB) : const Color(0xFF3B82F6),
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 18),
                     shape: RoundedRectangleBorder(
@@ -510,7 +522,7 @@ class _InstructionGuideDialog extends StatelessWidget {
     ).animate().fadeIn().scale(begin: const Offset(0.9, 0.9));
   }
 
-  Widget _buildStep(IconData icon, String text) {
+  Widget _buildStep(IconData icon, String text, bool isDark) {
     return Row(
       children: [
         Icon(icon, color: const Color(0xFF3B82F6), size: 20),
@@ -521,7 +533,7 @@ class _InstructionGuideDialog extends StatelessWidget {
             style: GoogleFonts.inter(
               fontSize: 13,
               fontWeight: FontWeight.w500,
-              color: const Color(0xFF334155),
+              color: isDark ? const Color(0xFFCBD5E1) : const Color(0xFF334155),
             ),
           ),
         ),

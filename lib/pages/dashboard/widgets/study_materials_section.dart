@@ -20,12 +20,13 @@ class StudyMaterialsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = LocalizationService();
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return FutureBuilder<List<StudyMaterialModel>>(
       future: studyMaterialsFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return _buildMaterialSkeleton();
+          return _buildMaterialSkeleton(context);
         }
 
         final materials = snapshot.hasData
@@ -35,7 +36,7 @@ class StudyMaterialsSection extends StatelessWidget {
             : <StudyMaterialModel>[];
 
         if (snapshot.hasError || materials.isEmpty) {
-          return _buildEmptyState('No study materials available');
+          return _buildEmptyState(context, 'No study materials available');
         }
 
         final displayMaterials = materials.length > 4
@@ -58,7 +59,7 @@ class StudyMaterialsSection extends StatelessWidget {
                     style: GoogleFonts.inter(
                       fontSize: l10n.getSelectedLanguage() != 'English' ? 17 : 20,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF1E293B),
+                      color: isDark ? Colors.white : const Color(0xFF1E293B),
                     ),
                   ).animate(),
                   if (materials.length > 4)
@@ -112,15 +113,15 @@ class StudyMaterialsSection extends StatelessWidget {
                           Expanded(
                             child: Container(
                               decoration: BoxDecoration(
-                                color: Colors.white,
+                                color: isDark ? Theme.of(context).colorScheme.surface : Colors.white,
                                 borderRadius: BorderRadius.circular(16),
                                 border: Border.all(
-                                  color: const Color(0xFFE2E8F0),
+                                  color: isDark ? Theme.of(context).colorScheme.outlineVariant : const Color(0xFFE2E8F0),
                                   width: 1,
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black.withOpacity(0.06),
+                                    color: Colors.black.withOpacity(isDark ? 0.2 : 0.06),
                                     blurRadius: 10,
                                     offset: const Offset(0, 4),
                                   ),
@@ -142,7 +143,7 @@ class StudyMaterialsSection extends StatelessWidget {
                             style: GoogleFonts.inter(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
-                              color: const Color(0xFF1E293B),
+                              color: isDark ? Colors.white : const Color(0xFF1E293B),
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -160,15 +161,19 @@ class StudyMaterialsSection extends StatelessWidget {
     );
   }
 
-  Widget _buildEmptyState(String message) {
+  Widget _buildEmptyState(BuildContext context, String message) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: isDark ? Theme.of(context).colorScheme.surface : const Color(0xFFF8FAFC),
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(
+          color: isDark ? Theme.of(context).colorScheme.outlineVariant : const Color(0xFFE2E8F0),
+        ),
       ),
       child: Column(
         children: [
@@ -181,7 +186,7 @@ class StudyMaterialsSection extends StatelessWidget {
           Text(
             message,
             style: GoogleFonts.inter(
-              color: const Color(0xFF64748B),
+              color: isDark ? Colors.white70 : const Color(0xFF64748B),
               fontSize: 14,
               fontWeight: FontWeight.w500,
             ),
@@ -191,7 +196,9 @@ class StudyMaterialsSection extends StatelessWidget {
     );
   }
 
-  Widget _buildMaterialSkeleton() {
+  Widget _buildMaterialSkeleton(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -202,12 +209,12 @@ class StudyMaterialsSection extends StatelessWidget {
             width: 150,
             height: 20,
             decoration: BoxDecoration(
-              color: const Color(0xFFF1F5F9),
+              color: isDark ? Colors.grey[850] : const Color(0xFFF1F5F9),
               borderRadius: BorderRadius.circular(8),
             ),
           ).animate(onPlay: (controller) => controller.repeat()).shimmer(
                 duration: const Duration(milliseconds: 1500),
-                color: Colors.white54,
+                color: isDark ? Colors.grey[800] : Colors.white54,
               ),
         ),
         const SizedBox(height: 20),
@@ -227,7 +234,7 @@ class StudyMaterialsSection extends StatelessWidget {
                   Expanded(
                     child: Container(
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF1F5F9),
+                        color: isDark ? Colors.grey[850] : const Color(0xFFF1F5F9),
                         borderRadius: BorderRadius.circular(16),
                       ),
                     ),
@@ -237,7 +244,7 @@ class StudyMaterialsSection extends StatelessWidget {
                     width: 100,
                     height: 12,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF1F5F9),
+                      color: isDark ? Colors.grey[850] : const Color(0xFFF1F5F9),
                       borderRadius: BorderRadius.circular(6),
                     ),
                   ),
@@ -246,7 +253,7 @@ class StudyMaterialsSection extends StatelessWidget {
             ),
           ).animate(onPlay: (controller) => controller.repeat()).shimmer(
                 duration: const Duration(milliseconds: 1500),
-                color: Colors.white54,
+                color: isDark ? Colors.grey[800] : Colors.white54,
               ),
         ),
       ],

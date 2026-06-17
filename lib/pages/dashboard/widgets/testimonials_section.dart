@@ -19,15 +19,17 @@ class TestimonialsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return FutureBuilder<List<TestimonialModel>>(
       future: testimonialsFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return _buildTestimonialSkeleton();
+          return _buildTestimonialSkeleton(context);
         }
 
         if (snapshot.hasError || !snapshot.hasData || snapshot.data!.isEmpty) {
-          return _buildEmptyState('No student feedback yet');
+          return _buildEmptyState(context, 'No student feedback yet');
         }
 
         final testimonials = snapshot.data!;
@@ -55,8 +57,11 @@ class TestimonialsSection extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
-                color: const Color(0xFFF5F3FF),
+                color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF5F3FF),
                 borderRadius: BorderRadius.circular(30),
+                border: Border.all(
+                  color: isDark ? Theme.of(context).colorScheme.outlineVariant : Colors.transparent,
+                ),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -86,7 +91,7 @@ class TestimonialsSection extends StatelessWidget {
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 32,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF1E293B),
+                  color: isDark ? Colors.white : const Color(0xFF1E293B),
                 ),
                 children: [
                   const TextSpan(text: 'What Our '),
@@ -111,7 +116,7 @@ class TestimonialsSection extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 14,
-                  color: const Color(0xFF64748B),
+                  color: isDark ? Colors.white70 : const Color(0xFF64748B),
                   height: 1.6,
                 ),
               ),
@@ -156,7 +161,7 @@ class TestimonialsSection extends StatelessWidget {
                           showDialog(
                             context: context,
                             builder: (dialogContext) => AlertDialog(
-                              backgroundColor: Colors.white,
+                              backgroundColor: isDark ? Theme.of(context).colorScheme.surface : Colors.white,
                               surfaceTintColor: Colors.transparent,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(24),
@@ -174,7 +179,7 @@ class TestimonialsSection extends StatelessWidget {
                                     style: GoogleFonts.plusJakartaSans(
                                       fontWeight: FontWeight.w800,
                                       fontSize: 20,
-                                      color: const Color(0xFF1E293B),
+                                      color: isDark ? Colors.white : const Color(0xFF1E293B),
                                     ),
                                   ),
                                 ],
@@ -183,7 +188,7 @@ class TestimonialsSection extends StatelessWidget {
                                 'You have already submitted a testimonial. Thank you for your feedback!',
                                 style: GoogleFonts.plusJakartaSans(
                                   fontSize: 14,
-                                  color: const Color(0xFF64748B),
+                                  color: isDark ? Colors.white70 : const Color(0xFF64748B),
                                   height: 1.5,
                                 ),
                               ),
@@ -308,136 +313,139 @@ class TestimonialsSection extends StatelessWidget {
     final userName = user?['name'] ?? 'Guest';
     final contentController = TextEditingController();
     int selectedStars = 5;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     showDialog(
       context: context,
       builder: (context) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
-          backgroundColor: Colors.white,
-          surfaceTintColor: Colors.transparent,
-          insetPadding: const EdgeInsets.symmetric(horizontal: 24),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(32),
-          ),
-          title: Column(
-            children: [
-              Container(
-                width: 50,
-                height: 5,
-                decoration: BoxDecoration(
-                  color: Colors.grey[200],
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-              const SizedBox(height: 24),
-              Text(
-                'Give Feedback',
-                style: GoogleFonts.inter(
-                  fontWeight: FontWeight.w900,
-                  fontSize: 24,
-                  color: const Color(0xFF1E293B),
-                ),
-              ),
-            ],
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                'Hi $userName, how was your experience with SkyHigh?',
-                textAlign: TextAlign.center,
-                style: GoogleFonts.inter(
-                  fontSize: 14,
-                  color: const Color(0xFF64748B),
-                  height: 1.5,
-                ),
-              ),
-              const SizedBox(height: 24),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(5, (index) {
-                  final isSelected = index < selectedStars;
-                  return GestureDetector(
-                    onTap: () {
-                      setDialogState(() {
-                        selectedStars = index + 1;
-                      });
-                    },
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      child: Icon(
-                        isSelected
-                            ? Icons.star_rounded
-                            : Icons.star_outline_rounded,
-                        color: isSelected
-                            ? const Color(0xFFFFB300)
-                            : const Color(0xFFE2E8F0),
-                        size: 40,
-                      ),
-                    ),
-                  );
-                }),
-              ),
-              const SizedBox(height: 24),
-              TextField(
-                controller: contentController,
-                maxLines: 4,
-                style: GoogleFonts.inter(
-                  fontSize: 15,
-                  color: const Color(0xFF1E293B),
-                ),
-                decoration: InputDecoration(
-                  hintText: 'Tell us what you liked or what we can improve...',
-                  hintStyle: GoogleFonts.inter(
-                    fontSize: 14,
-                    color: const Color(0xFF94A3B8),
-                  ),
-                  filled: true,
-                  fillColor: const Color(0xFFF8FAFC),
-                  contentPadding: const EdgeInsets.all(20),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(20),
-                    borderSide: BorderSide.none,
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(20),
-                    borderSide: BorderSide.none,
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(20),
-                    borderSide: BorderSide(
-                      color: const Color(0xFF6366F1).withOpacity(0.5),
-                      width: 2,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          actionsPadding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-          actions: [
-            Row(
+        builder: (context, setDialogState) {
+          final localIsDark = Theme.of(context).brightness == Brightness.dark;
+          return AlertDialog(
+            backgroundColor: localIsDark ? Theme.of(context).colorScheme.surface : Colors.white,
+            surfaceTintColor: Colors.transparent,
+            insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(32),
+            ),
+            title: Column(
               children: [
-                Expanded(
-                  child: TextButton(
-                    onPressed: () => Navigator.pop(context),
-                    style: TextButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                Container(
+                  width: 50,
+                  height: 5,
+                  decoration: BoxDecoration(
+                    color: localIsDark ? Colors.grey[700] : Colors.grey[200],
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                const SizedBox(height: 24),
+                Text(
+                  'Give Feedback',
+                  style: GoogleFonts.inter(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 24,
+                    color: localIsDark ? Colors.white : const Color(0xFF1E293B),
+                  ),
+                ),
+              ],
+            ),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Hi $userName, how was your experience with SkyHigh?',
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.inter(
+                    fontSize: 14,
+                    color: localIsDark ? Colors.white70 : const Color(0xFF64748B),
+                    height: 1.5,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(5, (index) {
+                    final isSelected = index < selectedStars;
+                    return GestureDetector(
+                      onTap: () {
+                        setDialogState(() {
+                          selectedStars = index + 1;
+                        });
+                      },
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: Icon(
+                          isSelected
+                              ? Icons.star_rounded
+                              : Icons.star_outline_rounded,
+                          color: isSelected
+                              ? const Color(0xFFFFB300)
+                              : (localIsDark ? Colors.grey[800] : const Color(0xFFE2E8F0)),
+                          size: 40,
+                        ),
                       ),
+                    );
+                  }),
+                ),
+                const SizedBox(height: 24),
+                TextField(
+                  controller: contentController,
+                  maxLines: 4,
+                  style: GoogleFonts.inter(
+                    fontSize: 15,
+                    color: localIsDark ? Colors.white : const Color(0xFF1E293B),
+                  ),
+                  decoration: InputDecoration(
+                    hintText: 'Tell us what you liked or what we can improve...',
+                    hintStyle: GoogleFonts.inter(
+                      fontSize: 14,
+                      color: const Color(0xFF94A3B8),
                     ),
-                    child: Text(
-                      'Cancel',
-                      style: GoogleFonts.inter(
-                        fontWeight: FontWeight.bold,
-                        color: const Color(0xFF64748B),
+                    filled: true,
+                    fillColor: localIsDark ? const Color(0xFF1E293B) : const Color(0xFFF8FAFC),
+                    contentPadding: const EdgeInsets.all(20),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(20),
+                      borderSide: BorderSide.none,
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(20),
+                      borderSide: BorderSide.none,
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(20),
+                      borderSide: BorderSide(
+                        color: const Color(0xFF6366F1).withOpacity(0.5),
+                        width: 2,
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
+              ],
+            ),
+            actionsPadding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+            actions: [
+              Row(
+                children: [
+                  Expanded(
+                    child: TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      style: TextButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                      ),
+                      child: Text(
+                        'Cancel',
+                        style: GoogleFonts.inter(
+                          fontWeight: FontWeight.bold,
+                          color: localIsDark ? Colors.white70 : const Color(0xFF64748B),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
                 Expanded(
                   child: Container(
                     decoration: BoxDecoration(
@@ -524,23 +532,28 @@ class TestimonialsSection extends StatelessWidget {
                     ),
                   ),
                 ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+            ],
+          ),
+        ],
+      );
+    },
+  ),
+);
+}
 
-  Widget _buildEmptyState(String message) {
+  Widget _buildEmptyState(BuildContext context, String message) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       height: 140,
       decoration: BoxDecoration(
-        color: const Color(0xFFF5F3FF),
+        color: isDark ? Theme.of(context).colorScheme.surface : const Color(0xFFF5F3FF),
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE9E4FF)),
+        border: Border.all(
+          color: isDark ? Theme.of(context).colorScheme.outlineVariant : const Color(0xFFE9E4FF),
+        ),
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(24),
@@ -553,7 +566,7 @@ class TestimonialsSection extends StatelessWidget {
                 width: 120,
                 height: 120,
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.5),
+                  color: isDark ? Colors.grey[850]!.withOpacity(0.2) : Colors.white.withOpacity(0.5),
                   shape: BoxShape.circle,
                 ),
               ),
@@ -565,7 +578,7 @@ class TestimonialsSection extends StatelessWidget {
                 width: 100,
                 height: 100,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE9E4FF).withOpacity(0.5),
+                  color: isDark ? Colors.grey[800]!.withOpacity(0.2) : const Color(0xFFE9E4FF).withOpacity(0.5),
                   shape: BoxShape.circle,
                 ),
               ),
@@ -579,7 +592,7 @@ class TestimonialsSection extends StatelessWidget {
                   width: 80,
                   height: 100,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: isDark ? const Color(0xFF1E293B) : Colors.white,
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
@@ -598,7 +611,7 @@ class TestimonialsSection extends StatelessWidget {
                         child: Container(
                           height: 8,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFC4B5FD),
+                            color: isDark ? Colors.grey[700] : const Color(0xFFC4B5FD),
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -615,7 +628,7 @@ class TestimonialsSection extends StatelessWidget {
                               ),
                               height: 6,
                               decoration: BoxDecoration(
-                                color: const Color(0xFFF5F3FF),
+                                color: isDark ? Theme.of(context).colorScheme.surface : const Color(0xFFF5F3FF),
                                 borderRadius: BorderRadius.circular(3),
                               ),
                               child: i == 0
@@ -623,8 +636,8 @@ class TestimonialsSection extends StatelessWidget {
                                       children: [
                                         Container(
                                           width: 6,
-                                          decoration: const BoxDecoration(
-                                            color: Color(0xFFC4B5FD),
+                                          decoration: BoxDecoration(
+                                            color: isDark ? Colors.grey[600] : const Color(0xFFC4B5FD),
                                             shape: BoxShape.circle,
                                           ),
                                         ),
@@ -671,7 +684,7 @@ class TestimonialsSection extends StatelessWidget {
                         width: 60,
                         height: 45,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFC4B5FD),
+                          color: isDark ? Colors.grey[800] : const Color(0xFFC4B5FD),
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Stack(
@@ -684,7 +697,7 @@ class TestimonialsSection extends StatelessWidget {
                                 child: Container(
                                   width: 30,
                                   height: 20,
-                                  color: const Color(0xFFDDD6FE),
+                                  color: isDark ? Colors.grey[700] : const Color(0xFFDDD6FE),
                                 ),
                               ),
                             ),
@@ -696,7 +709,7 @@ class TestimonialsSection extends StatelessWidget {
                                 child: Container(
                                   width: 30,
                                   height: 20,
-                                  color: const Color(0xFFDDD6FE),
+                                  color: isDark ? Colors.grey[700] : const Color(0xFFDDD6FE),
                                 ),
                               ),
                             ),
@@ -723,7 +736,7 @@ class TestimonialsSection extends StatelessWidget {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF1E293B),
+                        color: isDark ? Colors.white : const Color(0xFF1E293B),
                         letterSpacing: -0.2,
                       ),
                     ),
@@ -735,7 +748,7 @@ class TestimonialsSection extends StatelessWidget {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: const Color(0xFF64748B),
+                        color: isDark ? Colors.white70 : const Color(0xFF64748B),
                       ),
                     ),
                   ],
@@ -748,22 +761,26 @@ class TestimonialsSection extends StatelessWidget {
     ).animate().fadeIn(duration: 500.ms);
   }
 
-  Widget _buildSkeletonBox({
+  Widget _buildSkeletonBox(
+    BuildContext context, {
     double width = double.infinity,
     double height = 14,
     double borderRadius = 8,
   }) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: width,
       height: height,
       decoration: BoxDecoration(
-        color: const Color(0xFFE2E8F0),
+        color: isDark ? Colors.grey[800] : const Color(0xFFE2E8F0),
         borderRadius: BorderRadius.circular(borderRadius),
       ),
     );
   }
 
-  Widget _buildTestimonialSkeleton() {
+  Widget _buildTestimonialSkeleton(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -771,9 +788,9 @@ class TestimonialsSection extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Row(
             children: [
-              _buildSkeletonBox(width: 36, height: 36, borderRadius: 10),
+              _buildSkeletonBox(context, width: 36, height: 36, borderRadius: 10),
               const SizedBox(width: 12),
-              _buildSkeletonBox(width: 160, height: 20),
+              _buildSkeletonBox(context, width: 160, height: 20),
             ],
           ),
         ),
@@ -794,7 +811,7 @@ class TestimonialsSection extends StatelessWidget {
                     ),
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF1F5F9),
+                      color: isDark ? Theme.of(context).colorScheme.surface : const Color(0xFFF1F5F9),
                       borderRadius: BorderRadius.circular(24),
                     ),
                     child: Column(
@@ -805,8 +822,8 @@ class TestimonialsSection extends StatelessWidget {
                             Container(
                               width: 44,
                               height: 44,
-                              decoration: const BoxDecoration(
-                                color: Color(0xFFE2E8F0),
+                              decoration: BoxDecoration(
+                                color: isDark ? Colors.grey[800] : const Color(0xFFE2E8F0),
                                 shape: BoxShape.circle,
                               ),
                             ),
@@ -815,13 +832,14 @@ class TestimonialsSection extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  _buildSkeletonBox(width: 100, height: 14),
+                                  _buildSkeletonBox(context, width: 100, height: 14),
                                   const SizedBox(height: 6),
-                                  _buildSkeletonBox(width: 60, height: 10),
+                                  _buildSkeletonBox(context, width: 60, height: 10),
                                 ],
                               ),
                             ),
                             _buildSkeletonBox(
+                              context,
                               width: 40,
                               height: 24,
                               borderRadius: 20,
@@ -829,11 +847,11 @@ class TestimonialsSection extends StatelessWidget {
                           ],
                         ),
                         const SizedBox(height: 16),
-                        _buildSkeletonBox(height: 12),
+                        _buildSkeletonBox(context, height: 12),
                         const SizedBox(height: 8),
-                        _buildSkeletonBox(height: 12),
+                        _buildSkeletonBox(context, height: 12),
                         const SizedBox(height: 8),
-                        _buildSkeletonBox(width: 180, height: 12),
+                        _buildSkeletonBox(context, width: 180, height: 12),
                         const Spacer(),
                         Row(
                           children: List.generate(
@@ -841,6 +859,7 @@ class TestimonialsSection extends StatelessWidget {
                             (i) => Padding(
                               padding: const EdgeInsets.only(right: 4),
                               child: _buildSkeletonBox(
+                                context,
                                 width: 16,
                                 height: 16,
                                 borderRadius: 4,
@@ -852,7 +871,10 @@ class TestimonialsSection extends StatelessWidget {
                     ),
                   )
                   .animate(onPlay: (c) => c.repeat())
-                  .shimmer(duration: 1200.ms, color: const Color(0xFFF8FAFC));
+                  .shimmer(
+                    duration: 1200.ms,
+                    color: isDark ? Colors.grey[850] : const Color(0xFFF8FAFC),
+                  );
             },
           ),
         ),

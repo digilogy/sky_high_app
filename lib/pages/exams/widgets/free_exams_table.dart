@@ -11,11 +11,11 @@ class FreeExamsTable extends StatelessWidget {
 
   const FreeExamsTable({super.key, required this.exams});
 
-  Widget _buildVerticalDivider({double height = 24}) {
+  Widget _buildVerticalDivider(bool isDark, {double height = 24}) {
     return Container(
       height: height,
       width: 1,
-      color: const Color(0xFFE2E8F0),
+      color: isDark ? Colors.white10 : const Color(0xFFE2E8F0),
       margin: const EdgeInsets.symmetric(horizontal: 8),
     );
   }
@@ -23,15 +23,16 @@ class FreeExamsTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (exams.isEmpty) return const SizedBox.shrink();
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: isDark ? Theme.of(context).colorScheme.surface : Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: isDark ? Colors.white10 : const Color(0xFFE2E8F0)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.02),
+            color: isDark ? Colors.black.withOpacity(0.2) : Colors.black.withOpacity(0.02),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -44,7 +45,7 @@ class FreeExamsTable extends StatelessWidget {
           children: [
             // Header Row
             Container(
-              color: const Color(0xFFF8FAFC),
+              color: isDark ? Colors.white.withOpacity(0.04) : const Color(0xFFF8FAFC),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
               child: Row(
                 children: [
@@ -55,12 +56,12 @@ class FreeExamsTable extends StatelessWidget {
                       style: GoogleFonts.inter(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
-                        color: const Color(0xFF64748B),
+                        color: isDark ? Colors.white38 : const Color(0xFF64748B),
                         letterSpacing: 0.5,
                       ),
                     ),
                   ),
-                  _buildVerticalDivider(height: 16),
+                  _buildVerticalDivider(isDark, height: 16),
                   Expanded(
                     flex: 3,
                     child: Text(
@@ -68,12 +69,12 @@ class FreeExamsTable extends StatelessWidget {
                       style: GoogleFonts.inter(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
-                        color: const Color(0xFF64748B),
+                        color: isDark ? Colors.white38 : const Color(0xFF64748B),
                         letterSpacing: 0.5,
                       ),
                     ),
                   ),
-                  _buildVerticalDivider(height: 16),
+                  _buildVerticalDivider(isDark, height: 16),
                   SizedBox(
                     width: 48,
                     child: Text(
@@ -84,12 +85,12 @@ class FreeExamsTable extends StatelessWidget {
                       style: GoogleFonts.inter(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
-                        color: const Color(0xFF64748B),
+                        color: isDark ? Colors.white38 : const Color(0xFF64748B),
                         letterSpacing: 0.5,
                       ),
                     ),
                   ),
-                  _buildVerticalDivider(height: 16),
+                  _buildVerticalDivider(isDark, height: 16),
                   SizedBox(
                     width: 50,
                     child: Text(
@@ -98,7 +99,7 @@ class FreeExamsTable extends StatelessWidget {
                       style: GoogleFonts.inter(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
-                        color: const Color(0xFF64748B),
+                        color: isDark ? Colors.white38 : const Color(0xFF64748B),
                         letterSpacing: 0.5,
                       ),
                     ),
@@ -106,17 +107,17 @@ class FreeExamsTable extends StatelessWidget {
                 ],
               ),
             ),
-            const Divider(height: 1, thickness: 1, color: Color(0xFFE2E8F0)),
+            Divider(height: 1, thickness: 1, color: isDark ? Colors.white10 : const Color(0xFFE2E8F0)),
             // Body Rows
             ListView.separated(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               padding: EdgeInsets.zero,
               itemCount: exams.length,
-              separatorBuilder: (context, index) => const Divider(
+              separatorBuilder: (context, index) => Divider(
                 height: 1,
                 thickness: 1,
-                color: Color(0xFFF1F5F9),
+                color: isDark ? Colors.white10 : const Color(0xFFF1F5F9),
               ),
               itemBuilder: (context, index) {
                 final exam = exams[index];
@@ -126,8 +127,8 @@ class FreeExamsTable extends StatelessWidget {
                     vertical: 12,
                   ),
                   color: index % 2 == 0
-                      ? Colors.white
-                      : const Color(0xFFFAFAFA),
+                      ? (isDark ? Theme.of(context).colorScheme.surface : Colors.white)
+                      : (isDark ? Colors.white.withOpacity(0.02) : const Color(0xFFFAFAFA)),
                   child: Row(
                     children: [
                       SizedBox(
@@ -137,11 +138,11 @@ class FreeExamsTable extends StatelessWidget {
                           style: GoogleFonts.inter(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: const Color(0xFF94A3B8),
+                            color: isDark ? Colors.white38 : const Color(0xFF94A3B8),
                           ),
                         ),
                       ),
-                      _buildVerticalDivider(height: 36),
+                      _buildVerticalDivider(isDark, height: 36),
                       Expanded(
                         flex: 3,
                         child: Column(
@@ -155,7 +156,7 @@ class FreeExamsTable extends StatelessWidget {
                               style: GoogleFonts.inter(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
-                                color: const Color(0xFF1E293B),
+                                color: isDark ? Colors.white : const Color(0xFF1E293B),
                               ),
                             ),
                             if (exam.companyName != null &&
@@ -168,14 +169,14 @@ class FreeExamsTable extends StatelessWidget {
                                 style: GoogleFonts.inter(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w500,
-                                  color: const Color(0xFF64748B),
+                                  color: isDark ? Colors.white54 : const Color(0xFF64748B),
                                 ),
                               ),
                             ],
                           ],
                         ),
                       ),
-                      _buildVerticalDivider(height: 36),
+                      _buildVerticalDivider(isDark, height: 36),
                       SizedBox(
                         width: 48,
                         child: Center(
@@ -185,10 +186,10 @@ class FreeExamsTable extends StatelessWidget {
                               vertical: 2,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFF0FDF4),
+                              color: isDark ? const Color(0xFF16A34A).withOpacity(0.15) : const Color(0xFFF0FDF4),
                               borderRadius: BorderRadius.circular(6),
                               border: Border.all(
-                                color: const Color(0xFFBBF7D0),
+                                color: isDark ? const Color(0xFFBBF7D0).withOpacity(0.3) : const Color(0xFFBBF7D0),
                               ),
                             ),
                             child: Text(
@@ -196,13 +197,13 @@ class FreeExamsTable extends StatelessWidget {
                               style: GoogleFonts.inter(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,
-                                color: const Color(0xFF16A34A),
+                                color: isDark ? const Color(0xFF4ADE80) : const Color(0xFF16A34A),
                               ),
                             ),
                           ),
                         ),
                       ),
-                      _buildVerticalDivider(height: 36),
+                      _buildVerticalDivider(isDark, height: 36),
                       SizedBox(
                         width: 50,
                         child: Center(
