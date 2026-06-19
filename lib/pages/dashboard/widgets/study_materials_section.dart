@@ -5,7 +5,6 @@ import 'package:sky_high/core/services/localization_service.dart';
 import 'package:sky_high/data/models/study_material_model.dart';
 import 'package:sky_high/pages/study_materials/pdf_viewer_page.dart';
 import 'package:sky_high/pages/study_materials/widgets/mini_pdf_preview.dart';
-import 'package:sky_high/pages/study_materials/video_viewer_page.dart';
 import 'package:sky_high/pages/study_materials/all_study_materials_page.dart';
 
 class StudyMaterialsSection extends StatelessWidget {
@@ -77,7 +76,7 @@ class StudyMaterialsSection extends StatelessWidget {
                         style: GoogleFonts.inter(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color: const Color(0xFF6366F1),
+                          color: isDark ? Colors.white70 : const Color(0xFF101844),
                         ),
                       ),
                     ),

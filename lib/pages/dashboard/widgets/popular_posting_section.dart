@@ -36,6 +36,10 @@ class PopularPostingSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = LocalizationService();
+    final screenWidth = MediaQuery.of(context).size.width;
+    final isTablet = screenWidth >= 600;
+    final crossAxisCount = isTablet ? 3 : 2;
+    final childAspectRatio = isTablet ? 1.05 : 0.92;
 
     return FutureBuilder<List<JobModel>>(
       future: postedJobsFuture,
@@ -78,11 +82,11 @@ class PopularPostingSection extends StatelessWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               padding: const EdgeInsets.symmetric(horizontal: 24),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: crossAxisCount,
                 crossAxisSpacing: 16,
                 mainAxisSpacing: 16,
-                childAspectRatio: 0.76,
+                childAspectRatio: childAspectRatio,
               ),
               itemCount: jobs.length,
               itemBuilder: (context, index) {
@@ -239,6 +243,10 @@ class PopularPostingSection extends StatelessWidget {
 
   Widget _buildSkeleton(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final screenWidth = MediaQuery.of(context).size.width;
+    final isTablet = screenWidth >= 600;
+    final crossAxisCount = isTablet ? 3 : 2;
+    final childAspectRatio = isTablet ? 1.05 : 0.92;
 
     return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -259,11 +267,11 @@ class PopularPostingSection extends StatelessWidget {
               shrinkWrap: true,
               padding: const EdgeInsets.symmetric(horizontal: 24),
               physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: crossAxisCount,
                 crossAxisSpacing: 16,
                 mainAxisSpacing: 16,
-                childAspectRatio: 0.76,
+                childAspectRatio: childAspectRatio,
               ),
               itemCount: 4,
               itemBuilder: (context, index) {

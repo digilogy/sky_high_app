@@ -3,6 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sky_high/pages/exams/exam_detail_page.dart';
 import 'package:sky_high/core/services/localization_service.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 class ExamListPage extends StatefulWidget {
   final String categoryName;
@@ -20,7 +21,7 @@ class _ExamListPageState extends State<ExamListPage> {
       'date': 'June 15, 2026',
       'difficulty': 'Hard',
       'icon': Icons.account_balance,
-      'color': const Color(0xFF6366F1),
+      'color': AppColors.primaryButton,
     },
     {
       'title': 'SSC CGL Tier 1',

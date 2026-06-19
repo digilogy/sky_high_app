@@ -7,6 +7,7 @@ import 'package:get_it/get_it.dart';
 import 'package:sky_high/pages/dashboard/dashboard_page.dart';
 import 'dart:math' as math;
 import 'package:sky_high/core/services/localization_service.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
@@ -31,7 +32,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
         title: _l10n.tr('onboarding_title_1'),
         description: _l10n.tr('onboarding_desc_1'),
         highlight: _l10n.tr('onboarding_highlight_1'),
-        color: const Color(0xFF6C63FF),
+        color: AppColors.primaryButton,
         accent: const Color(0xFFFFB347),
       ),
       OnboardingItem(
@@ -242,7 +243,7 @@ class _BackgroundDecor extends StatelessWidget {
                     width: 400,
                     height: 400,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF6C63FF).withOpacity(0.05),
+                      color: AppColors.primaryButton.withOpacity(0.05),
                       shape: BoxShape.circle,
                     ),
                   )

@@ -6,6 +6,7 @@ import 'package:sky_high/core/services/storage_service.dart';
 import 'package:sky_high/core/services/exam_service.dart';
 import 'package:sky_high/data/models/testimonial_model.dart';
 import 'package:sky_high/pages/dashboard/widgets/testimonial_card.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 class TestimonialsSection extends StatelessWidget {
   final Future<List<TestimonialModel>>? testimonialsFuture;
@@ -66,9 +67,9 @@ class TestimonialsSection extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.favorite,
-                    color: Color(0xFF6366F1),
+                    color: isDark ? Colors.white70 : AppColors.primaryButton,
                     size: 14,
                   ),
                   const SizedBox(width: 8),
@@ -77,7 +78,7 @@ class TestimonialsSection extends StatelessWidget {
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF6366F1),
+                      color: isDark ? Colors.white70 : AppColors.primaryButton,
                     ),
                   ),
                 ],
@@ -98,9 +99,9 @@ class TestimonialsSection extends StatelessWidget {
                   TextSpan(
                     text: 'Students',
                     style: GoogleFonts.plusJakartaSans(
-                      color: const Color(0xFF6366F1),
+                      color: isDark ? Colors.white : AppColors.primaryButton,
                       decoration: TextDecoration.underline,
-                      decorationColor: const Color(0xFF6366F1).withOpacity(0.3),
+                      decorationColor: (isDark ? Colors.white : AppColors.primaryButton).withOpacity(0.3),
                       decorationThickness: 4,
                     ),
                   ),
@@ -127,12 +128,10 @@ class TestimonialsSection extends StatelessWidget {
               Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(30),
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF6366F1), Color(0xFF4F46E5)],
-                  ),
+                  color: AppColors.primaryButton,
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF6366F1).withOpacity(0.3),
+                      color: AppColors.primaryButton.withOpacity(0.3),
                       blurRadius: 20,
                       offset: const Offset(0, 10),
                     ),
@@ -168,9 +167,9 @@ class TestimonialsSection extends StatelessWidget {
                               ),
                               title: Row(
                                 children: [
-                                  const Icon(
+                                  Icon(
                                     Icons.info_outline_rounded,
-                                    color: Color(0xFF6366F1),
+                                    color: isDark ? Colors.white : const Color(0xFF101844),
                                     size: 28,
                                   ),
                                   const SizedBox(width: 12),
@@ -196,7 +195,7 @@ class TestimonialsSection extends StatelessWidget {
                                 TextButton(
                                   onPressed: () => Navigator.pop(dialogContext),
                                   style: TextButton.styleFrom(
-                                    foregroundColor: const Color(0xFF6366F1),
+                                    foregroundColor: isDark ? Colors.white : const Color(0xFF101844),
                                     textStyle: GoogleFonts.plusJakartaSans(
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -313,7 +312,6 @@ class TestimonialsSection extends StatelessWidget {
     final userName = user?['name'] ?? 'Guest';
     final contentController = TextEditingController();
     int selectedStars = 5;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     showDialog(
       context: context,
@@ -415,7 +413,7 @@ class TestimonialsSection extends StatelessWidget {
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(20),
                       borderSide: BorderSide(
-                        color: const Color(0xFF6366F1).withOpacity(0.5),
+                        color: (localIsDark ? Colors.white : const Color(0xFF101844)).withOpacity(0.5),
                         width: 2,
                       ),
                     ),
@@ -449,18 +447,11 @@ class TestimonialsSection extends StatelessWidget {
                 Expanded(
                   child: Container(
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          const Color(0xFF6366F1),
-                          const Color(0xFF6366F1).withBlue(220),
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
+                      color: AppColors.primaryButton,
                       borderRadius: BorderRadius.circular(16),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF6366F1).withOpacity(0.3),
+                          color: AppColors.primaryButton.withOpacity(0.3),
                           blurRadius: 12,
                           offset: const Offset(0, 6),
                         ),
@@ -596,7 +587,7 @@ class TestimonialsSection extends StatelessWidget {
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF6366F1).withOpacity(0.05),
+                        color: isDark ? Colors.black.withOpacity(0.3) : const Color(0xFF101844).withOpacity(0.05),
                         blurRadius: 20,
                         offset: const Offset(0, 10),
                       ),
@@ -657,8 +648,8 @@ class TestimonialsSection extends StatelessWidget {
                             width: 12,
                             height: 50,
                             decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                colors: [Color(0xFF6366F1), Color(0xFF4F46E5)],
+                              gradient: LinearGradient(
+                                colors: [isDark ? const Color(0xFF1E293B) : const Color(0xFF101844), const Color(0xFF4F46E5)],
                               ),
                               borderRadius: BorderRadius.circular(6),
                             ),

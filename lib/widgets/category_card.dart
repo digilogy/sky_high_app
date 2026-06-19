@@ -162,7 +162,7 @@ class CategoryCard extends StatelessWidget {
                 //         vertical: 4,
                 //       ),
                 //       decoration: BoxDecoration(
-                //         color: const Color(0xFF6366F1),
+                //         color: const Color(0xFF101844),
                 //         borderRadius: BorderRadius.circular(20),
                 //       ),
                 //       child: Row(

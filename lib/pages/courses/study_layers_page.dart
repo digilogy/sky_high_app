@@ -14,6 +14,7 @@ import 'package:sky_high/data/models/mock_test_set_model.dart';
 import 'package:sky_high/data/models/mcq_set_model.dart';
 import 'package:sky_high/core/services/localization_service.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:sky_high/pages/study_materials/pdf_viewer_page.dart';
 
@@ -131,15 +132,18 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
     }
 
     // Listen to Socket.IO subscription changes
-    _socketSubscription = GetIt.I<SocketService>().onSubscriptionStatusChanged.listen((status) {
-      debugPrint('StudyLayersPage: Received socket subscription status update: $status');
-      if (mounted) {
-        setState(() {
-          _checkSubscription();
-          _fetchApiLayers();
+    _socketSubscription = GetIt.I<SocketService>().onSubscriptionStatusChanged
+        .listen((status) {
+          debugPrint(
+            'StudyLayersPage: Received socket subscription status update: $status',
+          );
+          if (mounted) {
+            setState(() {
+              _checkSubscription();
+              _fetchApiLayers();
+            });
+          }
         });
-      }
-    });
   }
 
   @override
@@ -343,7 +347,9 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
       },
       child: Scaffold(
         key: _scaffoldKey,
-        backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
+        backgroundColor: isDark
+            ? const Color(0xFF0F172A)
+            : const Color(0xFFF1F5F9),
         appBar: AppBar(
           backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
           elevation: 0,
@@ -398,7 +404,9 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
               icon: Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: isDark ? const Color(0xFF818CF8).withOpacity(0.15) : Colors.blue.withOpacity(0.1),
+                  color: isDark
+                      ? const Color(0xFF818CF8).withOpacity(0.15)
+                      : Colors.blue.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(
@@ -509,8 +517,10 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                     Expanded(
                       child: LinearProgressIndicator(
                         value: _progress,
-                        backgroundColor: isDark ? Colors.white12 : const Color(0xFFE5E7EB),
-                        color: const Color(0xFF6366F1),
+                        backgroundColor: isDark
+                            ? Colors.white12
+                            : const Color(0xFFE5E7EB),
+                        color: AppColors.primaryButton,
                         minHeight: 8,
                       ),
                     ),
@@ -550,7 +560,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
   }
 
   Widget _buildContentHeader(String title, {required int index}) {
-    final Color color = const Color(0xFF6366F1);
+    final Color color = AppColors.primaryButton;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
@@ -559,7 +569,9 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF1E293B) : Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: isDark ? Colors.white10 : const Color(0xFFF1F5F9)),
+        border: Border.all(
+          color: isDark ? Colors.white10 : const Color(0xFFF1F5F9),
+        ),
         boxShadow: isDark
             ? []
             : [
@@ -776,7 +788,9 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const CircularProgressIndicator(
-                    valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF10B981)),
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      Color(0xFF10B981),
+                    ),
                   ),
                   const SizedBox(height: 24),
                   Text(
@@ -794,7 +808,9 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                     textAlign: TextAlign.center,
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 14,
-                      color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+                      color: isDark
+                          ? const Color(0xFF94A3B8)
+                          : const Color(0xFF64748B),
                     ),
                   ),
                 ],
@@ -825,7 +841,8 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
         if (success) {
           final rawPdfUrl = response.data['pdfUrl'] ?? '';
           final code = response.data['code'] ?? '';
-          final message = response.data['message'] ?? 'Certificate generated successfully!';
+          final message =
+              response.data['message'] ?? 'Certificate generated successfully!';
 
           // Standardize http to https for ATS/Cleartext security
           String pdfUrl = rawPdfUrl;
@@ -846,7 +863,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
       if (mounted) {
         Navigator.pop(context);
       }
-      
+
       // Show elegant error dialog
       if (mounted) {
         _showCertificateErrorDialog();
@@ -854,7 +871,11 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
     }
   }
 
-  void _showCertificateSuccessDialog(String pdfUrl, String code, String message) {
+  void _showCertificateSuccessDialog(
+    String pdfUrl,
+    String code,
+    String message,
+  ) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     showDialog(
       context: context,
@@ -875,7 +896,9 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: isDark ? const Color(0xFF78350F).withOpacity(0.3) : const Color(0xFFFEF3C7), // Light gold
+                      color: isDark
+                          ? const Color(0xFF78350F).withOpacity(0.3)
+                          : const Color(0xFFFEF3C7), // Light gold
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
@@ -883,7 +906,11 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                       color: Color(0xFFD97706),
                       size: 48,
                     ),
-                  ).animate().scale(delay: 200.ms, duration: 400.ms, curve: Curves.elasticOut),
+                  ).animate().scale(
+                    delay: 200.ms,
+                    duration: 400.ms,
+                    curve: Curves.elasticOut,
+                  ),
                   const SizedBox(height: 24),
                   Text(
                     'Congratulations!',
@@ -900,18 +927,29 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                     textAlign: TextAlign.center,
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 14,
-                      color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+                      color: isDark
+                          ? const Color(0xFF94A3B8)
+                          : const Color(0xFF64748B),
                     ),
                   ),
                   const SizedBox(height: 16),
-                  
+
                   // Certificate Code Card
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
                     decoration: BoxDecoration(
-                      color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
+                      color: isDark
+                          ? const Color(0xFF0F172A)
+                          : const Color(0xFFF8FAFC),
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: isDark ? Colors.white10 : const Color(0xFFE2E8F0)),
+                      border: Border.all(
+                        color: isDark
+                            ? Colors.white10
+                            : const Color(0xFFE2E8F0),
+                      ),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -921,7 +959,9 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                           style: GoogleFonts.plusJakartaSans(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
-                            color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+                            color: isDark
+                                ? const Color(0xFF94A3B8)
+                                : const Color(0xFF64748B),
                           ),
                         ),
                         Text(
@@ -936,7 +976,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                     ),
                   ),
                   const SizedBox(height: 24),
-                  
+
                   // Options
                   Row(
                     children: [
@@ -953,7 +993,11 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                             );
                           },
                           style: OutlinedButton.styleFrom(
-                            side: BorderSide(color: isDark ? Colors.white30 : const Color(0xFF111844)),
+                            side: BorderSide(
+                              color: isDark
+                                  ? Colors.white30
+                                  : const Color(0xFF111844),
+                            ),
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
@@ -964,13 +1008,15 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                             style: GoogleFonts.plusJakartaSans(
                               fontWeight: FontWeight.bold,
                               fontSize: 14,
-                              color: isDark ? Colors.white : const Color(0xFF111844),
+                              color: isDark
+                                  ? Colors.white
+                                  : const Color(0xFF111844),
                             ),
                           ),
                         ),
                       ),
                       const SizedBox(width: 12),
-                      
+
                       // Download PDF (opens in default external browser/app for downloading)
                       Expanded(
                         child: ElevatedButton(
@@ -979,7 +1025,10 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                             final Uri uri = Uri.parse(pdfUrl);
                             try {
                               if (await canLaunchUrl(uri)) {
-                                await launchUrl(uri, mode: LaunchMode.externalApplication);
+                                await launchUrl(
+                                  uri,
+                                  mode: LaunchMode.externalApplication,
+                                );
                               } else {
                                 throw 'Could not launch $pdfUrl';
                               }
@@ -987,7 +1036,9 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                               if (mounted) {
                                 ScaffoldMessenger.of(this.context).showSnackBar(
                                   SnackBar(
-                                    content: Text('Could not open download link: $e'),
+                                    content: Text(
+                                      'Could not open download link: $e',
+                                    ),
                                     backgroundColor: Colors.red,
                                   ),
                                 );
@@ -995,7 +1046,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                             }
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF10B981), // Green download button
+                            backgroundColor: AppColors.primaryButton,
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             shape: RoundedRectangleBorder(
@@ -1041,7 +1092,9 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: isDark ? const Color(0xFF7F1D1D).withOpacity(0.3) : const Color(0xFFFEE2E2), // Light red
+                    color: isDark
+                        ? const Color(0xFF7F1D1D).withOpacity(0.3)
+                        : const Color(0xFFFEE2E2), // Light red
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
@@ -1066,7 +1119,9 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                   textAlign: TextAlign.center,
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 14,
-                    color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+                    color: isDark
+                        ? const Color(0xFF94A3B8)
+                        : const Color(0xFF64748B),
                     height: 1.5,
                   ),
                 ),
@@ -1076,7 +1131,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                   child: ElevatedButton(
                     onPressed: () => Navigator.pop(context),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: isDark ? const Color(0xFF2563EB) : const Color(0xFF111844),
+                      backgroundColor: AppColors.primaryButton,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
@@ -1103,13 +1158,10 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
 
   Widget _buildCompleteAndNextButton() {
     final bool isLastModule = _selectedModuleIndex == _moduleGroups.length - 1;
-    final Color color = const Color(0xFF6366F1);
+    final Color buttonColor = AppColors.primaryButton;
     final bool showGetCertificate =
         (_currentCompletedModule == 'mod8' && _nextModule == null) ||
         _progress >= 1.0;
-    final Color buttonColor = showGetCertificate
-        ? const Color(0xFF10B981)
-        : color;
 
     return Padding(
       padding: const EdgeInsets.only(top: 24),
@@ -1138,12 +1190,15 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                 showDialog(
                   context: context,
                   builder: (context) {
-                    final isDark = Theme.of(context).brightness == Brightness.dark;
+                    final isDark =
+                        Theme.of(context).brightness == Brightness.dark;
                     return Dialog(
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(24),
                       ),
-                      backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
+                      backgroundColor: isDark
+                          ? const Color(0xFF1E293B)
+                          : Colors.white,
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 400),
                         child: Padding(
@@ -1154,7 +1209,11 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                               Container(
                                 padding: const EdgeInsets.all(16),
                                 decoration: BoxDecoration(
-                                  color: isDark ? const Color(0xFF78350F).withOpacity(0.3) : const Color(0xFFFEF3C7), // Light gold/amber
+                                  color: isDark
+                                      ? const Color(0xFF78350F).withOpacity(0.3)
+                                      : const Color(
+                                          0xFFFEF3C7,
+                                        ), // Light gold/amber
                                   shape: BoxShape.circle,
                                 ),
                                 child: const Icon(
@@ -1170,7 +1229,9 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                                 style: GoogleFonts.plusJakartaSans(
                                   fontSize: 20,
                                   fontWeight: FontWeight.w800,
-                                  color: isDark ? Colors.white : const Color(0xFF1E293B),
+                                  color: isDark
+                                      ? Colors.white
+                                      : const Color(0xFF1E293B),
                                 ),
                               ),
                               const SizedBox(height: 12),
@@ -1179,7 +1240,9 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                                 textAlign: TextAlign.center,
                                 style: GoogleFonts.plusJakartaSans(
                                   fontSize: 14,
-                                  color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+                                  color: isDark
+                                      ? const Color(0xFF94A3B8)
+                                      : const Color(0xFF64748B),
                                   height: 1.5,
                                 ),
                               ),
@@ -1189,7 +1252,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                                 child: ElevatedButton(
                                   onPressed: () => Navigator.pop(context),
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: isDark ? const Color(0xFF2563EB) : const Color(0xFF1E293B),
+                                    backgroundColor: AppColors.primaryButton,
                                     foregroundColor: Colors.white,
                                     padding: const EdgeInsets.symmetric(
                                       vertical: 16,

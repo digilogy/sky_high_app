@@ -14,7 +14,11 @@ class AboutUsSection extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      color: isDark ? Theme.of(context).scaffoldBackgroundColor : const Color(0xFFF9F9FB), // Light/dark gray background behind the card
+      color: isDark
+          ? Theme.of(context).scaffoldBackgroundColor
+          : const Color(
+              0xFFF9F9FB,
+            ), // Light/dark gray background behind the card
       // Increased bottom padding to 110 to clear the floating bottom nav bar completely
       padding: const EdgeInsets.fromLTRB(16, 30, 16, 110),
       child: Center(
@@ -22,12 +26,20 @@ class AboutUsSection extends StatelessWidget {
           constraints: const BoxConstraints(maxWidth: 1200),
           child: Container(
             decoration: BoxDecoration(
-              color: isDark ? Theme.of(context).colorScheme.surface : Colors.white,
+              color: isDark
+                  ? Theme.of(context).colorScheme.surface
+                  : Colors.white,
               borderRadius: BorderRadius.circular(32),
-              border: Border.all(color: isDark ? Colors.white10 : const Color(0xFFE2E8F0).withOpacity(0.6)),
+              border: Border.all(
+                color: isDark
+                    ? Colors.white10
+                    : const Color(0xFFE2E8F0).withOpacity(0.6),
+              ),
               boxShadow: [
                 BoxShadow(
-                  color: isDark ? Colors.black.withOpacity(0.2) : const Color(0xFF0F172A).withOpacity(0.03),
+                  color: isDark
+                      ? Colors.black.withOpacity(0.2)
+                      : const Color(0xFF0F172A).withOpacity(0.03),
                   blurRadius: 30,
                   offset: const Offset(0, 15),
                 ),
@@ -57,8 +69,8 @@ class AboutUsSection extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
-                            _buildCompanyColumn(l10n, isDark),
-                            _buildContactColumn(l10n, isDark),
+                            Expanded(child: _buildCompanyColumn(l10n, isDark)),
+                            Expanded(child: _buildContactColumn(l10n, isDark)),
                           ],
                         ),
                       ),
@@ -71,7 +83,12 @@ class AboutUsSection extends StatelessWidget {
                     children: [
                       _buildBrandSection(context, l10n, isDark),
                       const SizedBox(height: 32),
-                      Divider(color: isDark ? Colors.white10 : const Color(0xFFF1F5F9), height: 1),
+                      Divider(
+                        color: isDark
+                            ? Colors.white10
+                            : const Color(0xFFF1F5F9),
+                        height: 1,
+                      ),
                       const SizedBox(height: 32),
                       Wrap(
                         spacing: 40,
@@ -90,7 +107,10 @@ class AboutUsSection extends StatelessWidget {
                     ],
                   ),
                 const SizedBox(height: 40),
-                Divider(color: isDark ? Colors.white10 : const Color(0xFFF1F5F9), height: 1),
+                Divider(
+                  color: isDark ? Colors.white10 : const Color(0xFFF1F5F9),
+                  height: 1,
+                ),
                 const SizedBox(height: 30),
                 // Bottom Copyright & Links
                 if (isDesktop)
@@ -101,7 +121,9 @@ class AboutUsSection extends StatelessWidget {
                         l10n.tr('copyright_text'),
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 12,
-                          color: isDark ? Colors.white38 : const Color(0xFF94A3B8),
+                          color: isDark
+                              ? Colors.white38
+                              : const Color(0xFF94A3B8),
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -124,7 +146,9 @@ class AboutUsSection extends StatelessWidget {
                         l10n.tr('copyright_text'),
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 12,
-                          color: isDark ? Colors.white38 : const Color(0xFF94A3B8),
+                          color: isDark
+                              ? Colors.white38
+                              : const Color(0xFF94A3B8),
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -148,50 +172,27 @@ class AboutUsSection extends StatelessWidget {
     );
   }
 
-  Widget _buildBrandSection(BuildContext context, LocalizationService l10n, bool isDark) {
+  Widget _buildBrandSection(
+    BuildContext context,
+    LocalizationService l10n,
+    bool isDark,
+  ) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         // Brand logo
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: const Color(0xFF6366F1).withOpacity(0.1),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Icon(
-                Icons.school_rounded,
-                color: Color(0xFF6366F1),
-                size: 24,
-              ),
-            ),
-            const SizedBox(width: 12),
-            RichText(
-              text: TextSpan(
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w900,
-                  color: isDark ? Colors.white : const Color(0xFF1E293B),
-                  letterSpacing: 1.0,
-                ),
-                children: const [
-                  TextSpan(text: 'SKY '),
-                  TextSpan(
-                    text: 'HIGH',
-                    style: TextStyle(color: Color(0xFF6366F1)),
-                  ),
-                ],
-              ),
-            ),
-          ],
+        Center(
+          child: Image.asset(
+            'assets/Icons/sky_high_original_logo.png',
+            height: 90,
+            fit: BoxFit.contain,
+          ),
         ),
         const SizedBox(height: 16),
         // Description
         Text(
           l10n.tr('about_platform_desc'),
+          textAlign: TextAlign.center,
           style: GoogleFonts.plusJakartaSans(
             fontSize: 13,
             color: isDark ? Colors.white60 : const Color(0xFF64748B),
@@ -202,6 +203,7 @@ class AboutUsSection extends StatelessWidget {
         const SizedBox(height: 24),
         // Social icons
         Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             _buildSocialIcon(Icons.facebook_rounded, isDark),
             const SizedBox(width: 8),
@@ -222,7 +224,9 @@ class AboutUsSection extends StatelessWidget {
       decoration: BoxDecoration(
         color: isDark ? Colors.white10 : Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: isDark ? Colors.white12 : const Color(0xFFE2E8F0)),
+        border: Border.all(
+          color: isDark ? Colors.white12 : const Color(0xFFE2E8F0),
+        ),
       ),
       child: Icon(
         icon,
@@ -249,7 +253,7 @@ class AboutUsSection extends StatelessWidget {
         _buildCompanyLink(
           l10n.tr('about_us'),
           Icons.info_outline_rounded,
-          const Color(0xFF6366F1),
+          isDark ? const Color(0xFF8B5CF6) : const Color(0xFF101844),
           isDark,
         ),
         // Terms & Conditions with Amber Theme
@@ -277,7 +281,12 @@ class AboutUsSection extends StatelessWidget {
     );
   }
 
-  Widget _buildCompanyLink(String text, IconData icon, Color color, bool isDark) {
+  Widget _buildCompanyLink(
+    String text,
+    IconData icon,
+    Color color,
+    bool isDark,
+  ) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: MouseRegion(
@@ -290,11 +299,7 @@ class AboutUsSection extends StatelessWidget {
                 color: color.withOpacity(0.08),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Icon(
-                icon,
-                size: 15,
-                color: color,
-              ),
+              child: Icon(icon, size: 15, color: color),
             ),
             const SizedBox(width: 10),
             Expanded(
@@ -352,7 +357,12 @@ class AboutUsSection extends StatelessWidget {
     );
   }
 
-  Widget _buildContactItem(IconData icon, String label, String value, bool isDark) {
+  Widget _buildContactItem(
+    IconData icon,
+    String label,
+    String value,
+    bool isDark,
+  ) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -362,34 +372,32 @@ class AboutUsSection extends StatelessWidget {
             color: const Color(0xFF3B82F6).withOpacity(isDark ? 0.15 : 0.08),
             shape: BoxShape.circle,
           ),
-          child: Icon(
-            icon,
-            size: 14,
-            color: const Color(0xFF3B82F6),
-          ),
+          child: Icon(icon, size: 14, color: const Color(0xFF3B82F6)),
         ),
         const SizedBox(width: 10),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              label,
-              style: GoogleFonts.plusJakartaSans(
-                fontSize: 10,
-                fontWeight: FontWeight.w700,
-                color: isDark ? Colors.white38 : const Color(0xFF94A3B8),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w700,
+                  color: isDark ? Colors.white38 : const Color(0xFF94A3B8),
+                ),
               ),
-            ),
-            const SizedBox(height: 1),
-            Text(
-              value,
-              style: GoogleFonts.plusJakartaSans(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: isDark ? Colors.white70 : const Color(0xFF475569),
+              const SizedBox(height: 1),
+              Text(
+                value,
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: isDark ? Colors.white70 : const Color(0xFF475569),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ],
     );

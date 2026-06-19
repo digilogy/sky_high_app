@@ -52,7 +52,7 @@ class LeaderboardPage extends StatelessWidget {
             child: IconButton(
               icon: const Icon(
                 Icons.chevron_left_rounded,
-                color: Color(0xFF6366F1),
+                color: Color(0xFF101844),
                 size: 28,
               ),
               onPressed: () => Navigator.pop(context),
@@ -105,7 +105,7 @@ class LeaderboardPage extends StatelessWidget {
       //       ),
       //       child: const Icon(
       //         Icons.info_outline_rounded,
-      //         color: Color(0xFF6366F1),
+      //         color: Color(0xFF101844),
       //         size: 22,
       //       ),
       //     ),
@@ -183,13 +183,13 @@ class LeaderboardPage extends StatelessWidget {
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF6366F1),
+                  color: const Color(0xFF101844),
                 ),
               ),
               const SizedBox(width: 8),
               const Icon(
                 Icons.trending_up_rounded,
-                color: Color(0xFF6366F1),
+                color: Color(0xFF101844),
                 size: 20,
               ),
             ],
@@ -200,7 +200,7 @@ class LeaderboardPage extends StatelessWidget {
             _l10n.tr('study_learn_desc'),
             Icons.menu_book_rounded,
             const Color(0xFFEEF2FF),
-            const Color(0xFF6366F1),
+            const Color(0xFF101844),
             true,
           ),
           _buildStepItem(
@@ -364,14 +364,14 @@ class LeaderboardPage extends StatelessWidget {
   //       height: 64,
   //       decoration: BoxDecoration(
   //         gradient: const LinearGradient(
-  //           colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
+  //           colors: [Color(0xFF101844), Color(0xFF8B5CF6)],
   //           begin: Alignment.centerLeft,
   //           end: Alignment.centerRight,
   //         ),
   //         borderRadius: BorderRadius.circular(20),
   //         boxShadow: [
   //           BoxShadow(
-  //             color: const Color(0xFF6366F1).withOpacity(0.3),
+  //             color: const Color(0xFF101844).withOpacity(0.3),
   //             blurRadius: 15,
   //             offset: const Offset(0, 8),
   //           ),

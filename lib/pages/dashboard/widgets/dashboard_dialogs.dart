@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:sky_high/core/services/localization_service.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 class DashboardDialogs {
   static void showWIPAlert(BuildContext context, String feature) {
@@ -54,7 +55,7 @@ class DashboardDialogs {
                 child: ElevatedButton(
                   onPressed: () => Navigator.pop(context),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: isDark ? const Color(0xFF2563EB) : const Color(0xFF1E293B),
+                    backgroundColor: AppColors.primaryButton,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
@@ -105,13 +106,13 @@ class DashboardDialogs {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: isDark ? const Color(0xFF312E81).withOpacity(0.4) : const Color(0xFF6366F1).withOpacity(0.1),
+                  color: isDark ? const Color(0xFF312E81).withOpacity(0.4) : const Color(0xFF101844).withOpacity(0.1),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.auto_awesome_rounded,
                   size: 48,
-                  color: Color(0xFF6366F1),
+                  color: isDark ? Colors.white : const Color(0xFF101844),
                 ),
               ),
               const SizedBox(height: 24),
@@ -133,7 +134,7 @@ class DashboardDialogs {
                   l10n.tr('got_it'),
                   style: GoogleFonts.plusJakartaSans(
                     fontWeight: FontWeight.bold,
-                    color: isDark ? const Color(0xFF3B82F6) : const Color(0xFF6366F1),
+                    color: isDark ? const Color(0xFF3B82F6) : const Color(0xFF101844),
                   ),
                 ),
               ),

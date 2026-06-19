@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_colors.dart';
 import '../../core/responsive/responsive_typography.dart';
 import '../../core/responsive/responsive_padding.dart';
 
@@ -72,7 +73,7 @@ class EmptyStateView extends StatelessWidget {
                 AppGap.xl(),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: theme.primaryColor,
+                    backgroundColor: AppColors.primaryButton,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                     shape: RoundedRectangleBorder(

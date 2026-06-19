@@ -6,6 +6,7 @@ import 'package:sky_high/core/services/storage_service.dart';
 import 'package:sky_high/core/services/localization_service.dart';
 import 'package:sky_high/pages/auth/login_page.dart';
 import 'package:sky_high/pages/subscription/payment_screen.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 class StudyLayersDialogs {
   static void showWIPAlert(BuildContext context) {
@@ -49,7 +50,7 @@ class StudyLayersDialogs {
                   child: ElevatedButton(
                     onPressed: () => Navigator.pop(context),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: isDark ? const Color(0xFF2563EB) : const Color(0xFF6366F1),
+                      backgroundColor: AppColors.primaryButton,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
@@ -147,7 +148,7 @@ class StudyLayersDialogs {
                     });
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: isDark ? const Color(0xFF2563EB) : Colors.blue,
+                    backgroundColor: AppColors.primaryButton,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     padding: const EdgeInsets.symmetric(vertical: 12),
@@ -263,7 +264,7 @@ class StudyLayersDialogs {
                             }
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: isDark ? const Color(0xFF2563EB) : Colors.blue,
+                            backgroundColor: AppColors.primaryButton,
                             foregroundColor: Colors.white,
                             elevation: 0,
                             padding: const EdgeInsets.symmetric(vertical: 12),
@@ -375,7 +376,7 @@ class StudyLayersDialogs {
                           child: ElevatedButton(
                             onPressed: () => Navigator.pop(context, true),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: isDark ? const Color(0xFF475569) : const Color(0xFF1E293B),
+                              backgroundColor: AppColors.primaryButton,
                               foregroundColor: Colors.white,
                               padding: const EdgeInsets.symmetric(vertical: 16),
                               shape: RoundedRectangleBorder(
@@ -498,7 +499,7 @@ class _InstructionGuideDialog extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: onGetStarted,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: isDark ? const Color(0xFF2563EB) : const Color(0xFF3B82F6),
+                    backgroundColor: AppColors.primaryButton,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 18),
                     shape: RoundedRectangleBorder(

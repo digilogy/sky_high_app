@@ -6,6 +6,7 @@ import 'package:sky_high/pages/exams/mock_test_page.dart';
 import 'package:get_it/get_it.dart';
 import 'package:sky_high/core/services/storage_service.dart';
 import 'package:sky_high/widgets/login_dialog.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 class AllFreeExamsPage extends StatelessWidget {
   final List<FreeExamModel> exams;
@@ -187,10 +188,10 @@ class AllFreeExamsPage extends StatelessWidget {
                                 child: Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFF6366F1),
+                                    color: AppColors.primaryButton,
                                     borderRadius: BorderRadius.circular(6),
                                     boxShadow: [
-                                      BoxShadow(color: const Color(0xFF6366F1).withOpacity(0.2), blurRadius: 4, offset: const Offset(0, 2)),
+                                      BoxShadow(color: AppColors.primaryButton.withOpacity(0.2), blurRadius: 4, offset: const Offset(0, 2)),
                                     ],
                                   ),
                                   child: Row(

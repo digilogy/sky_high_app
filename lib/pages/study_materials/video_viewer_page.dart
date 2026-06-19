@@ -58,8 +58,8 @@ class _VideoViewerPageState extends State<VideoViewerPage>
         looping: false,
         aspectRatio: _videoPlayerController.value.aspectRatio,
         materialProgressColors: ChewieProgressColors(
-          playedColor: const Color(0xFF6366F1),
-          handleColor: const Color(0xFF6366F1),
+          playedColor: const Color(0xFF101844),
+          handleColor: const Color(0xFF101844),
           backgroundColor: Colors.grey.withOpacity(0.5),
           bufferedColor: Colors.white.withOpacity(0.3),
         ),
@@ -351,7 +351,7 @@ class VideoLoadingWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: const Color(0xFF6366F1).withOpacity(0.15),
+                      color: const Color(0xFF101844).withOpacity(0.15),
                       width: 2,
                     ),
                   ),
@@ -366,10 +366,10 @@ class VideoLoadingWidget extends StatelessWidget {
                     shape: BoxShape.circle,
                     gradient: SweepGradient(
                       colors: [
-                        const Color(0xFF6366F1),
+                        const Color(0xFF101844),
                         const Color(0xFFF43F5E),
-                        const Color(0xFF6366F1).withOpacity(0.1),
-                        const Color(0xFF6366F1),
+                        const Color(0xFF101844).withOpacity(0.1),
+                        const Color(0xFF101844),
                       ],
                     ),
                   ),
@@ -390,7 +390,7 @@ class VideoLoadingWidget extends StatelessWidget {
                   width: 50,
                   height: 50,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF6366F1).withOpacity(0.1),
+                    color: const Color(0xFF101844).withOpacity(0.1),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(

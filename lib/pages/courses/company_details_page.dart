@@ -13,12 +13,13 @@ import 'dart:convert';
 import 'dart:async';
 import 'package:sky_high/core/services/localization_service.dart';
 import 'package:sky_high/core/utils/localization_helper.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 // ─────────────────────────────────────────────
 //  CONSTANTS
 // ─────────────────────────────────────────────
-const _kPurple = Color(0xFF6C63FF);
-const _kPurpleLight = Color(0xFFEEEDFE);
+const _kPurple = Color(0xFF101844);
+const _kPurpleLight = Color(0xFFE8EAF6);
 
 // ─────────────────────────────────────────────
 //  MAIN PAGE
@@ -271,13 +272,13 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                 width: 64,
                 height: 64,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF6C63FF).withOpacity(0.1),
+                  color: AppColors.primaryButton.withOpacity(0.1),
                   shape: BoxShape.circle,
                 ),
                 child: const Center(
                   child: Icon(
                     Icons.info_outline_rounded,
-                    color: Color(0xFF6C63FF),
+                    color: AppColors.primaryButton,
                     size: 32,
                   ),
                 ),
@@ -309,7 +310,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                 child: ElevatedButton(
                   onPressed: () => Navigator.pop(context),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF6C63FF),
+                    backgroundColor: AppColors.primaryButton,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -353,12 +354,12 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
   }
 
   Color _jobAccent(int index) {
-    const accents = [
-      Color(0xFF6C63FF),
-      Color(0xFF10B981),
-      Color(0xFFF59E0B),
-      Color(0xFFEC4899),
-      Color(0xFF3B82F6),
+    final accents = [
+      AppColors.primaryButton,
+      const Color(0xFF10B981),
+      const Color(0xFFF59E0B),
+      const Color(0xFFEC4899),
+      const Color(0xFF3B82F6),
     ];
     return accents[index % accents.length];
   }
@@ -1036,7 +1037,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                                     ? Colors.white12
                                     : const Color(0xFFF1F1FE),
                                 valueColor: const AlwaysStoppedAnimation<Color>(
-                                  Color(0xFF6C63FF),
+                                  AppColors.primaryButton,
                                 ),
                               ),
                             ),
@@ -1079,7 +1080,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF8B80F8),
+                    backgroundColor: AppColors.primaryButton,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     padding: const EdgeInsets.symmetric(
@@ -1995,7 +1996,7 @@ class _SubJobEmptyCardState extends State<_SubJobEmptyCard> {
                       ),
                     ),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: widget.accent,
+                      backgroundColor: AppColors.primaryButton,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 13),
                       shape: RoundedRectangleBorder(

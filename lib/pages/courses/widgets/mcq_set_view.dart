@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sky_high/core/services/localization_service.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 import 'package:sky_high/data/models/mcq_set_model.dart';
 import 'package:sky_high/pages/exams/mock_test_page.dart';
 import 'chapter_folders_view.dart';
@@ -103,7 +104,7 @@ class McqSetView extends StatelessWidget {
             const Icon(
               Icons.arrow_back_ios_new_rounded,
               size: 14,
-              color: Color(0xFF6366F1),
+              color: AppColors.primaryButton,
             ),
             const SizedBox(width: 8),
             Text(
@@ -111,7 +112,7 @@ class McqSetView extends StatelessWidget {
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: const Color(0xFF6366F1),
+                color: AppColors.primaryButton,
               ),
             ),
           ],

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sky_high/core/services/localization_service.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 class ExamDetailPage extends StatelessWidget {
   final Map<String, dynamic> exam;
@@ -215,7 +216,7 @@ class ExamDetailPage extends StatelessWidget {
           );
         },
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF0F172A),
+          backgroundColor: AppColors.primaryButton,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
           ),

@@ -7,6 +7,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:sky_high/pages/courses/company_details_page.dart';
 import 'package:sky_high/pages/courses/study_layers_page.dart';
 import 'package:sky_high/core/services/localization_service.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 class SubcategoryPage extends StatefulWidget {
   final ExamCategoryModel category;
@@ -145,13 +146,13 @@ class _SubcategoryPageState extends State<SubcategoryPage> {
                 child: Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: isDark ? const Color(0xFF6366F1).withOpacity(0.2) : const Color(0xFFF5F3FF),
+                    color: isDark ? AppColors.primaryButton.withOpacity(0.2) : AppColors.primaryButton.withOpacity(0.08),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
                     Icons.search_rounded,
                     size: 20,
-                    color: isDark ? const Color(0xFF818CF8) : const Color(0xFF6366F1),
+                    color: AppColors.primaryButton,
                   ),
                 ),
               ),
@@ -193,7 +194,7 @@ class _SubcategoryPageState extends State<SubcategoryPage> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: isDark ? const BorderSide(color: Color(0xFF6366F1)) : BorderSide.none,
+                    borderSide: const BorderSide(color: AppColors.primaryButton),
                   ),
                 ),
               ),
@@ -289,7 +290,7 @@ class _SubcategoryPageState extends State<SubcategoryPage> {
                     ),
                     child: Icon(
                       Icons.grid_view_rounded,
-                      color: isDark ? const Color(0xFF818CF8) : const Color(0xFF6366F1),
+                      color: AppColors.primaryButton,
                       size: 28,
                     ),
                   ),

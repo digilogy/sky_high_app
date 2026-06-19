@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get_it/get_it.dart';
 import 'package:sky_high/core/services/storage_service.dart';
 import 'package:sky_high/pages/dashboard/dashboard_page.dart';
 import 'package:sky_high/pages/onboarding/onboarding_page.dart';
 import 'package:google_fonts/google_fonts.dart';
-
 import 'package:sky_high/core/services/localization_service.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -69,7 +68,7 @@ class _SplashPageState extends State<SplashPage> {
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF6C63FF).withOpacity(0.1),
+                        color: AppColors.primaryButton.withOpacity(0.1),
                         blurRadius: 40,
                         spreadRadius: 10,
                       ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sky_high/core/services/localization_service.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 class ChapterFoldersView extends StatelessWidget {
   final List<String>? chapterNames;
@@ -97,7 +98,7 @@ class ChapterFoldersView extends StatelessWidget {
                         ),
                         child: const Icon(
                           Icons.folder_rounded,
-                          color: Color(0xFF6366F1),
+                          color: AppColors.primaryButton,
                           size: 20,
                         ),
                       ),

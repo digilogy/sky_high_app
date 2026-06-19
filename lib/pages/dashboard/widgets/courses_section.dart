@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sky_high/core/services/localization_service.dart';
 import 'package:sky_high/data/models/exam_category_model.dart';
 import 'package:sky_high/widgets/category_card.dart';
@@ -68,13 +67,13 @@ class _CoursesSectionState extends State<CoursesSection> {
                           Container(
                             padding: const EdgeInsets.all(4),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF6366F1).withOpacity(0.1),
+                              color: isDark ? Colors.white.withOpacity(0.15) : const Color(0xFF101844).withOpacity(0.1),
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            child: const Icon(
+                            child: Icon(
                               Icons.auto_awesome_rounded,
                               size: 14,
-                              color: Color(0xFF6366F1),
+                              color: isDark ? Colors.white : const Color(0xFF101844),
                             ),
                           ),
                         ],
@@ -106,14 +105,14 @@ class _CoursesSectionState extends State<CoursesSection> {
                                   style: GoogleFonts.plusJakartaSans(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w700,
-                                    color: const Color(0xFF6366F1),
+                                    color: isDark ? Colors.white70 : const Color(0xFF101844),
                                   ),
                                 ),
                                 const SizedBox(width: 4),
-                                const Icon(
+                                Icon(
                                   Icons.arrow_forward_rounded,
                                   size: 14,
-                                  color: Color(0xFF6366F1),
+                                  color: isDark ? Colors.white70 : const Color(0xFF101844),
                                 ),
                               ],
                             ),
@@ -231,13 +230,11 @@ class _CoursesSectionState extends State<CoursesSection> {
                                   width: 24,
                                   height: 4,
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFF6366F1),
+                                    color: localIsDark ? Colors.white : const Color(0xFF101844),
                                     borderRadius: BorderRadius.circular(10),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: const Color(
-                                          0xFF6366F1,
-                                        ).withOpacity(0.3),
+                                        color: (localIsDark ? Colors.white : const Color(0xFF101844)).withOpacity(0.3),
                                         blurRadius: 4,
                                         offset: const Offset(0, 1),
                                       ),
@@ -315,7 +312,7 @@ class _CoursesSectionState extends State<CoursesSection> {
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF6366F1).withOpacity(0.05),
+                        color: const Color(0xFF101844).withOpacity(0.05),
                         blurRadius: 20,
                         offset: const Offset(0, 10),
                       ),
@@ -377,7 +374,7 @@ class _CoursesSectionState extends State<CoursesSection> {
                             height: 50,
                             decoration: BoxDecoration(
                               gradient: const LinearGradient(
-                                colors: [Color(0xFF6366F1), Color(0xFF4F46E5)],
+                                colors: [Color(0xFF101844), Color(0xFF4F46E5)],
                               ),
                               borderRadius: BorderRadius.circular(6),
                             ),

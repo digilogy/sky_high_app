@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sky_high/core/services/localization_service.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 import 'package:sky_high/data/models/study_layer_model.dart';
 import 'package:sky_high/pages/study_materials/pdf_viewer_page.dart';
 import 'package:sky_high/pages/courses/video_player_page.dart';
@@ -90,7 +91,7 @@ class StudyMaterialsView extends StatelessWidget {
                         const Icon(
                           Icons.arrow_back_ios_new_rounded,
                           size: 14,
-                          color: Color(0xFF6366F1),
+                          color: AppColors.primaryButton,
                         ),
                         const SizedBox(width: 8),
                         Text(
@@ -98,7 +99,7 @@ class StudyMaterialsView extends StatelessWidget {
                           style: GoogleFonts.plusJakartaSans(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
-                            color: const Color(0xFF6366F1),
+                            color: AppColors.primaryButton,
                           ),
                         ),
                       ],
@@ -160,7 +161,7 @@ class StudyMaterialsView extends StatelessWidget {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _buildTopicHeader(topicName, const Color(0xFF6366F1)),
+                  _buildTopicHeader(topicName, AppColors.primaryButton),
                   if (useGrid)
                     GridView.builder(
                       shrinkWrap: true,
@@ -347,7 +348,7 @@ class StudyMaterialsView extends StatelessWidget {
     bool isLocked,
   ) {
     final bool isPdf = url?.toLowerCase().endsWith('.pdf') ?? false;
-    final Color color = const Color(0xFF6366F1);
+    final Color color = AppColors.primaryButton;
 
     return Container(
       decoration: BoxDecoration(
@@ -710,9 +711,7 @@ class StudyMaterialsView extends StatelessWidget {
         }
       },
       style: ElevatedButton.styleFrom(
-        backgroundColor: isPdf
-            ? const Color(0xFFEF4444)
-            : const Color(0xFF6366F1),
+        backgroundColor: AppColors.primaryButton,
         foregroundColor: Colors.white,
         elevation: 0,
         minimumSize: const Size(double.infinity, 50),

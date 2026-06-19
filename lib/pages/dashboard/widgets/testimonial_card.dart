@@ -34,7 +34,7 @@ class TestimonialCard extends StatelessWidget {
         border: Border.all(
           color: index % 2 == 0
               ? Colors.transparent
-              : (isDark ? Theme.of(context).colorScheme.outlineVariant : const Color(0xFF6366F1).withOpacity(0.15)),
+              : (isDark ? Theme.of(context).colorScheme.outlineVariant : const Color(0xFF101844).withOpacity(0.15)),
           width: 2,
         ),
         boxShadow: [
@@ -126,10 +126,10 @@ class TestimonialCard extends StatelessWidget {
                     color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.thumb_up_rounded,
                     size: 12,
-                    color: Color(0xFF6366F1),
+                    color: isDark ? Colors.white70 : const Color(0xFF101844),
                   ),
                 )
               else

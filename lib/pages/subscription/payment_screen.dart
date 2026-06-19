@@ -9,6 +9,7 @@ import 'package:dio/dio.dart';
 import 'package:sky_high/pages/dashboard/dashboard_page.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:confetti/confetti.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 class PaymentScreen extends StatefulWidget {
   const PaymentScreen({super.key});
@@ -1556,8 +1557,8 @@ class _PaymentStatusScreenState extends State<PaymentStatusScreen> {
     String descText;
 
     if (_isVerifying) {
-      statusColor = const Color(0xFF6366F1); // Indigo
-      iconBgColor = const Color(0xFF6366F1).withOpacity(0.1);
+      statusColor = AppColors.primaryButton; // Indigo
+      iconBgColor = AppColors.primaryButton.withOpacity(0.1);
       statusIcon = Icons.hourglass_empty_rounded;
       titleText = 'Verifying Payment...';
       descText =
@@ -1617,9 +1618,7 @@ class _PaymentStatusScreenState extends State<PaymentStatusScreen> {
                                     decoration: BoxDecoration(
                                       shape: BoxShape.circle,
                                       border: Border.all(
-                                        color: const Color(
-                                          0xFF6366F1,
-                                        ).withOpacity(0.15),
+                                        color: AppColors.primaryButton.withOpacity(0.15),
                                         width: 2,
                                       ),
                                     ),
@@ -1641,12 +1640,10 @@ class _PaymentStatusScreenState extends State<PaymentStatusScreen> {
                                       shape: BoxShape.circle,
                                       gradient: SweepGradient(
                                         colors: [
-                                          const Color(0xFF6366F1),
+                                          AppColors.primaryButton,
                                           const Color(0xFFF43F5E),
-                                          const Color(
-                                            0xFF6366F1,
-                                          ).withOpacity(0.1),
-                                          const Color(0xFF6366F1),
+                                          AppColors.primaryButton.withOpacity(0.1),
+                                          AppColors.primaryButton,
                                         ],
                                       ),
                                     ),
@@ -1665,7 +1662,7 @@ class _PaymentStatusScreenState extends State<PaymentStatusScreen> {
                               ),
                               const Icon(
                                 Icons.security_rounded,
-                                color: Color(0xFF6366F1),
+                                color: AppColors.primaryButton,
                                 size: 36,
                               ),
                             ],

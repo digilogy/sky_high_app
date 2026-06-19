@@ -5,6 +5,7 @@ import 'package:shimmer/shimmer.dart';
 import 'package:sky_high/core/services/exam_service.dart';
 import 'package:sky_high/core/services/localization_service.dart';
 import 'package:sky_high/data/models/mock_test_result_model.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 class MockTestHistoryPage extends StatefulWidget {
   final int userId;
@@ -204,7 +205,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
               icon: const Icon(Icons.refresh_rounded, size: 18),
               label: const Text('Try Again'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: isDark ? const Color(0xFF2563EB) : const Color(0xFF00897B),
+                backgroundColor: AppColors.primaryButton,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 24,
@@ -266,7 +267,7 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
             ElevatedButton(
               onPressed: () => Navigator.pop(context),
               style: ElevatedButton.styleFrom(
-                backgroundColor: isDark ? const Color(0xFF2563EB) : const Color(0xFF00897B),
+                backgroundColor: AppColors.primaryButton,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 32,

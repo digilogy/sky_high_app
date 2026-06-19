@@ -10,6 +10,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sky_high/core/services/localization_service.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 class MockTestPage extends StatefulWidget {
   final String? setName;
@@ -205,7 +206,7 @@ class _MockTestPageState extends State<MockTestPage> {
                 ElevatedButton(
                   onPressed: () => Navigator.pop(context, true),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF22C55E),
+                    backgroundColor: AppColors.primaryButton,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
@@ -450,7 +451,7 @@ class _MockTestPageState extends State<MockTestPage> {
                 icon: const Icon(Icons.arrow_back_rounded, size: 18),
                 label: Text(_l10n.tr('go_back')),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0F172A),
+                  backgroundColor: AppColors.primaryButton,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 32,
@@ -708,16 +709,14 @@ class _MockTestPageState extends State<MockTestPage> {
                                 _startTimer();
                               },
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF3B82F6),
+                                backgroundColor: AppColors.primaryButton,
                                 foregroundColor: Colors.white,
                                 padding: const EdgeInsets.symmetric(vertical: 20),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(15),
                                 ),
                                 elevation: 8,
-                                shadowColor: const Color(
-                                  0xFF3B82F6,
-                                ).withOpacity(0.4),
+                                shadowColor: AppColors.primaryButton.withOpacity(0.4),
                               ),
                               child: Text(
                                 _l10n.tr('start_test_now'),
@@ -1674,7 +1673,7 @@ class _MockTestPageState extends State<MockTestPage> {
           }
         },
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF0F172A),
+          backgroundColor: AppColors.primaryButton,
           padding: const EdgeInsets.symmetric(vertical: 15),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
@@ -1943,7 +1942,7 @@ class MockTestResultPage extends StatelessWidget {
                             );
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF0F172A),
+                            backgroundColor: AppColors.primaryButton,
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 18),
                             shape: RoundedRectangleBorder(
@@ -1973,16 +1972,14 @@ class MockTestResultPage extends StatelessWidget {
                             );
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF3B82F6),
+                            backgroundColor: AppColors.primaryButton,
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 18),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
                             elevation: 8,
-                            shadowColor: const Color(
-                              0xFF3B82F6,
-                            ).withOpacity(0.4),
+                            shadowColor: AppColors.primaryButton.withOpacity(0.4),
                           ),
                           child: Text(
                             'Retake Test',
@@ -2197,7 +2194,7 @@ class _MockTestReviewPageState extends State<MockTestReviewPage> {
                 );
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF3B82F6),
+                backgroundColor: AppColors.primaryButton,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),

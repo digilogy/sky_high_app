@@ -27,7 +27,7 @@ class QuickActionsGrid extends StatelessWidget {
                 l10n.tr('my_courses'),
                 l10n.tr('continue_learning_sub'),
                 const Color(0xFFF5F3FF),
-                const Color(0xFF6366F1),
+                const Color(0xFF101844),
                 Icons.assignment_rounded,
                 () async {
                   if (categoriesFuture != null) {
@@ -90,13 +90,15 @@ class QuickActionsGrid extends StatelessWidget {
     IconData icon,
     VoidCallback onTap,
   ) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return GestureDetector(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: bgColor,
+          color: isDark ? const Color(0xFF1E293B) : bgColor,
           borderRadius: BorderRadius.circular(24),
+          border: isDark ? Border.all(color: Colors.white10, width: 1) : null,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -104,10 +106,10 @@ class QuickActionsGrid extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: isDark ? Colors.grey[850] : Colors.white,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(icon, color: iconColor, size: 24),
+              child: Icon(icon, color: isDark ? Colors.white : iconColor, size: 24),
             ),
             const Spacer(),
             Text(
@@ -117,7 +119,7 @@ class QuickActionsGrid extends StatelessWidget {
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 14,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFF1E293B),
+                color: isDark ? Colors.white : const Color(0xFF1E293B),
               ),
             ),
             const SizedBox(height: 4),
@@ -132,7 +134,7 @@ class QuickActionsGrid extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 11,
-                      color: const Color(0xFF64748B),
+                      color: isDark ? Colors.white70 : const Color(0xFF64748B),
                       height: 1.3,
                     ),
                   ),
@@ -140,7 +142,7 @@ class QuickActionsGrid extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
-                    color: iconColor,
+                    color: isDark ? Colors.white24 : iconColor,
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(

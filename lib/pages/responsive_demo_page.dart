@@ -269,7 +269,7 @@ class _ResponsiveDemoPageState extends State<ResponsiveDemoPage> {
                 title: 'Quality Courses',
                 subtitle: 'Adaptive Grid Cards',
                 icon: Icons.school,
-                color: const Color(0xFF6C63FF),
+                color: AppColors.primaryButton,
               ),
             ),
             ResponsiveGridCol(
@@ -342,7 +342,7 @@ class _ResponsiveDemoPageState extends State<ResponsiveDemoPage> {
                     const Spacer(),
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primaryBlue,
+                        backgroundColor: AppColors.primaryButton,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                       ),

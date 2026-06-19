@@ -7,6 +7,7 @@ import 'package:sky_high/pages/courses/study_layers_page.dart';
 import 'package:sky_high/pages/exams/mock_test_page.dart';
 import 'package:sky_high/pages/courses/sub_posted_jobs_page.dart';
 import 'package:sky_high/pages/courses/company_details_page.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 class DeeplinkService {
   static final DeeplinkService _instance = DeeplinkService._internal();
@@ -168,7 +169,7 @@ class DeeplinkService {
               mainAxisSize: MainAxisSize.min,
               children: [
                 CircularProgressIndicator(
-                  color: Color(0xFF6C63FF),
+                  color: AppColors.primaryButton,
                 ),
                 SizedBox(height: 16),
                 Text(

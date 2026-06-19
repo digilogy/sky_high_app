@@ -7,6 +7,7 @@ import 'package:sky_high/core/services/storage_service.dart';
 import 'package:sky_high/core/services/payment_service.dart';
 import 'package:sky_high/core/services/api_service.dart';
 import 'dart:async';
+import 'package:sky_high/core/theme/app_colors.dart';
 import 'package:sky_high/core/services/localization_service.dart';
 
 class LoginDialog extends StatefulWidget {
@@ -444,16 +445,11 @@ class _LoginDialogState extends State<LoginDialog> {
                   child: Container(
                     height: 52,
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [
-                          Color(0xFF3B82F6),
-                          Color(0xFF2563EB),
-                        ],
-                      ),
+                      color: AppColors.primaryButton,
                       borderRadius: BorderRadius.circular(16),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF3B82F6).withOpacity(0.3),
+                          color: AppColors.primaryButton.withOpacity(0.3),
                           blurRadius: 15,
                           offset: const Offset(0, 8),
                         ),
@@ -500,7 +496,7 @@ class _LoginDialogState extends State<LoginDialog> {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 10),
           decoration: BoxDecoration(
-            color: isSelected ? const Color(0xFF3B82F6) : Colors.transparent,
+            color: isSelected ? AppColors.primaryButton : Colors.transparent,
             borderRadius: BorderRadius.circular(12),
           ),
           alignment: Alignment.center,

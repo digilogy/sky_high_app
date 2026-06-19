@@ -83,7 +83,7 @@ class ExamCategoryModel {
       case 'teal':
         return 0xFF14B8A6;
       case 'indigo':
-        return 0xFF6366F1;
+        return 0xFF101844;
       default:
         return 0xFFF9A826;
     }

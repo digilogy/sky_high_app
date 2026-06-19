@@ -4,6 +4,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:sky_high/data/models/exam_category_model.dart';
 import 'package:sky_high/data/models/job_model.dart';
 import 'package:sky_high/pages/courses/study_layers_page.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 class SubPostedJobsPage extends StatelessWidget {
   final JobModel parentJob;
@@ -150,7 +151,7 @@ class SubPostedJobsPage extends StatelessWidget {
                       children: [
                         const Icon(
                           Icons.bolt_rounded,
-                          color: Color(0xFF6366F1),
+                          color: AppColors.primaryButton,
                           size: 16,
                         ),
                         const SizedBox(width: 4),
@@ -159,7 +160,7 @@ class SubPostedJobsPage extends StatelessWidget {
                           style: GoogleFonts.inter(
                             fontSize: 11,
                             fontWeight: FontWeight.w800,
-                            color: const Color(0xFF6366F1),
+                            color: AppColors.primaryButton,
                             letterSpacing: 0.5,
                           ),
                         ),
@@ -227,12 +228,12 @@ class SubPostedJobsPage extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEEF2FF),
+                        color: AppColors.primaryButton.withOpacity(0.08),
                         borderRadius: BorderRadius.circular(14),
                       ),
                       child: const Icon(
                         Icons.center_focus_strong_rounded,
-                        color: Color(0xFF6366F1),
+                        color: AppColors.primaryButton,
                         size: 24,
                       ),
                     ),
@@ -297,13 +298,11 @@ class SubPostedJobsPage extends StatelessWidget {
                   width: double.infinity,
                   height: 54,
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF6366F1), Color(0xFF4F46E5)],
-                    ),
+                    color: AppColors.primaryButton,
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF6366F1).withOpacity(0.3),
+                        color: AppColors.primaryButton.withOpacity(0.3),
                         blurRadius: 15,
                         offset: const Offset(0, 6),
                       ),

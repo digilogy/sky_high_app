@@ -11,6 +11,7 @@ import 'dart:math' as math;
 import 'dart:async';
 import 'package:sky_high/core/services/localization_service.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 class LoginPage extends StatefulWidget {
   final bool returnToPreviousPage;
@@ -532,18 +533,11 @@ class _LoginPageState extends State<LoginPage> {
                                   child: Container(
                                     height: screenHeight * 0.078,
                                     decoration: BoxDecoration(
-                                      gradient: const LinearGradient(
-                                        colors: [
-                                          Color(0xFF3B82F6),
-                                          Color(0xFF2563EB),
-                                        ],
-                                      ),
+                                      color: AppColors.primaryButton,
                                       borderRadius: BorderRadius.circular(16),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: const Color(
-                                            0xFF3B82F6,
-                                          ).withOpacity(0.3),
+                                          color: AppColors.primaryButton.withOpacity(0.3),
                                           blurRadius: 20,
                                           offset: const Offset(0, 10),
                                         ),
@@ -654,12 +648,12 @@ class _LoginPageState extends State<LoginPage> {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 14),
           decoration: BoxDecoration(
-            color: isSelected ? const Color(0xFF3B82F6) : Colors.transparent,
+            color: isSelected ? AppColors.primaryButton : Colors.transparent,
             borderRadius: BorderRadius.circular(14),
             boxShadow: isSelected
                 ? [
                     BoxShadow(
-                      color: const Color(0xFF3B82F6).withOpacity(0.2),
+                      color: AppColors.primaryButton.withOpacity(0.2),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -776,8 +770,8 @@ class _LightBackground extends StatelessWidget {
                       shape: BoxShape.circle,
                       gradient: RadialGradient(
                         colors: [
-                          const Color(0xFF6366F1).withOpacity(0.03),
-                          const Color(0xFF6366F1).withOpacity(0),
+                          const Color(0xFF101844).withOpacity(0.03),
+                          const Color(0xFF101844).withOpacity(0),
                         ],
                       ),
                     ),

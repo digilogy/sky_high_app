@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:sky_high/core/services/api_service.dart';
 import 'package:sky_high/pages/study_materials/pdf_viewer_page.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 class MyCertificatesPage extends StatefulWidget {
   const MyCertificatesPage({super.key});
@@ -306,7 +307,7 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
               icon: const Icon(Icons.refresh_rounded, size: 18),
               label: const Text('Try Again'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: isDark ? const Color(0xFF2563EB) : primaryColor,
+                backgroundColor: AppColors.primaryButton,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 24,
@@ -369,7 +370,7 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
                 Navigator.pop(context); // Go back to profile
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: isDark ? const Color(0xFF2563EB) : primaryColor,
+                backgroundColor: AppColors.primaryButton,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 32,
@@ -620,7 +621,7 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
                             } catch (_) {}
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF10B981),
+                            backgroundColor: AppColors.primaryButton,
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 8),
                             shape: RoundedRectangleBorder(

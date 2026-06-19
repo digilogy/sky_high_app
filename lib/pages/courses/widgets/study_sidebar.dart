@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sky_high/core/services/localization_service.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 class StudySidebar extends StatelessWidget {
   final double progress;
@@ -116,7 +117,7 @@ class StudySidebar extends StatelessWidget {
             ? []
             : [
                 BoxShadow(
-                  color: const Color(0xFF6366F1).withOpacity(0.08),
+                  color: AppColors.primaryButton.withOpacity(0.08),
                   blurRadius: 20,
                   offset: const Offset(0, 10),
                 ),
@@ -138,7 +139,7 @@ class StudySidebar extends StatelessWidget {
                       strokeWidth: 6,
                       backgroundColor: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
                       valueColor: const AlwaysStoppedAnimation<Color>(
-                        Color(0xFF6366F1),
+                        AppColors.primaryButton,
                       ),
                     ),
                   ),
@@ -151,7 +152,7 @@ class StudySidebar extends StatelessWidget {
                     ),
                     child: const Icon(
                       Icons.rocket_launch_rounded,
-                      color: Color(0xFF6366F1),
+                      color: AppColors.primaryButton,
                       size: 24,
                     ),
                   ),
@@ -190,7 +191,7 @@ class StudySidebar extends StatelessWidget {
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF6366F1),
+                  color: AppColors.primaryButton,
                 ),
               ),
             ],
@@ -203,7 +204,7 @@ class StudySidebar extends StatelessWidget {
               minHeight: 8,
               backgroundColor: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
               valueColor: const AlwaysStoppedAnimation<Color>(
-                Color(0xFF6366F1),
+                AppColors.primaryButton,
               ),
             ),
           ),
@@ -221,7 +222,7 @@ class StudySidebar extends StatelessWidget {
   ) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final List<Color> modColors = [
-      const Color(0xFF6366F1), // Indigo
+      const Color(0xFF101844), // Indigo
       const Color(0xFFF43F5E), // Rose
       const Color(0xFF10B981), // Emerald
       const Color(0xFFF59E0B), // Amber
@@ -285,12 +286,12 @@ class StudySidebar extends StatelessWidget {
                             Container(
                               padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(
-                                color: dialogIsDark ? const Color(0xFF0F172A) : const Color(0xFFEEF2FF),
+                                color: dialogIsDark ? const Color(0xFF0F172A) : AppColors.primaryButton.withOpacity(0.08),
                                 shape: BoxShape.circle,
                               ),
                               child: const Icon(
                                 Icons.check_circle_outline_rounded,
-                                color: Color(0xFF6366F1),
+                                color: AppColors.primaryButton,
                                 size: 36,
                               ),
                             ),
@@ -324,7 +325,7 @@ class StudySidebar extends StatelessWidget {
                                   onModuleSelected(index, group);
                                 },
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: dialogIsDark ? const Color(0xFF2563EB) : const Color(0xFF6366F1),
+                                  backgroundColor: AppColors.primaryButton,
                                   foregroundColor: Colors.white,
                                   padding: const EdgeInsets.symmetric(
                                     vertical: 16,

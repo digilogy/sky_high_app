@@ -212,7 +212,7 @@ class ContinueStudyingSection extends StatelessWidget {
                             value: (modIndex + 1) / 8,
                             backgroundColor: isDark ? Colors.grey[800] : const Color(0xFFF1F5F9),
                             valueColor: AlwaysStoppedAnimation<Color>(
-                              const Color(0xFF6366F1).withOpacity(0.8),
+                              const Color(0xFF101844).withOpacity(0.8),
                             ),
                             minHeight: 8,
                           ),
@@ -222,11 +222,11 @@ class ContinueStudyingSection extends StatelessWidget {
                           width: double.infinity,
                           padding: const EdgeInsets.symmetric(vertical: 12),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF6366F1),
+                            color: const Color(0xFF101844),
                             borderRadius: BorderRadius.circular(16),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFF6366F1).withOpacity(0.3),
+                                color: const Color(0xFF101844).withOpacity(0.3),
                                 blurRadius: 10,
                                 offset: const Offset(0, 4),
                               ),

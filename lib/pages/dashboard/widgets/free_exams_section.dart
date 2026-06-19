@@ -69,7 +69,7 @@ class FreeExamsSection extends StatelessWidget {
                         style: GoogleFonts.inter(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: const Color(0xFF6366F1),
+                          color: isDark ? Colors.white70 : const Color(0xFF101844),
                         ),
                       ),
                     ),

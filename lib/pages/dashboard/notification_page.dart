@@ -4,6 +4,7 @@ import 'package:sky_high/core/services/notification_service.dart';
 import 'package:sky_high/core/services/localization_service.dart';
 import 'package:sky_high/core/utils/localization_helper.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 class NotificationPage extends StatefulWidget {
   const NotificationPage({super.key});
@@ -181,8 +182,8 @@ class _NotificationPageState extends State<NotificationPage> {
                                     iconData = Icons.campaign_rounded;
                                     break;
                                   case 'low':
-                                    themeColor = const Color(0xFF6C63FF); // Blue/Indigo
-                                    bgLight = isDark ? themeColor.withOpacity(0.15) : const Color(0xFFEEF2FF);
+                                    themeColor = AppColors.primaryButton; // Navy
+                                    bgLight = isDark ? themeColor.withOpacity(0.15) : themeColor.withOpacity(0.08);
                                     iconData = Icons.notifications_rounded;
                                     break;
                                   case 'medium':
@@ -319,8 +320,8 @@ class _NotificationPageState extends State<NotificationPage> {
                                                     if (examName.isNotEmpty)
                                                       _buildBadge(
                                                         '🎓 $examName',
-                                                        const Color(0xFF6C63FF),
-                                                        const Color(0xFFEEF2FF),
+                                                        AppColors.primaryButton,
+                                                        AppColors.primaryButton.withOpacity(0.08),
                                                         isDark,
                                                       ),
                                                     // Company Name tag
@@ -392,8 +393,8 @@ class _NotificationPageState extends State<NotificationPage> {
               activeBg = const Color(0xFFFEF2F2);
               break;
             case 'low':
-              activeColor = const Color(0xFF6C63FF);
-              activeBg = const Color(0xFFEEF2FF);
+              activeColor = AppColors.primaryButton;
+              activeBg = AppColors.primaryButton.withOpacity(0.08);
               break;
             case 'medium':
               activeColor = const Color(0xFFF59E0B);

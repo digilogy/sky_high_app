@@ -7,6 +7,7 @@ import 'package:sky_high/core/services/socket_service.dart';
 import 'package:sky_high/pages/splash/splash_page.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:sky_high/firebase_options.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 import 'package:sky_high/widgets/connectivity_wrapper.dart';
 
 void main() async {
@@ -134,7 +135,26 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
             borderRadius: BorderRadius.circular(12),
           ),
         ),
-        colorSchemeSeed: const Color(0xFF6C63FF),
+        colorSchemeSeed: AppColors.primaryButton,
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppColors.primaryButton,
+            foregroundColor: Colors.white,
+            elevation: 0,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+        ),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: OutlinedButton.styleFrom(
+            foregroundColor: AppColors.primaryButton,
+            side: const BorderSide(color: AppColors.primaryButton),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+        ),
       ),
       darkTheme: ThemeData(
         useMaterial3: true,
@@ -166,7 +186,26 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
             borderRadius: BorderRadius.circular(12),
           ),
         ),
-        colorSchemeSeed: const Color(0xFF6C63FF),
+        colorSchemeSeed: AppColors.primaryButton,
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppColors.primaryButton,
+            foregroundColor: Colors.white,
+            elevation: 0,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+        ),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: OutlinedButton.styleFrom(
+            foregroundColor: AppColors.primaryButton,
+            side: const BorderSide(color: AppColors.primaryButton),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+        ),
       ),
       builder: (context, child) {
         return ConnectivityWrapper(child: child!);

@@ -3,6 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 import 'package:sky_high/core/services/storage_service.dart';
 import 'package:sky_high/core/services/exam_service.dart';
 import 'package:sky_high/core/services/localization_service.dart';
@@ -155,40 +156,45 @@ class _DashboardPageState extends State<DashboardPage> {
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.symmetric(vertical: 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                DashboardHeader(
-                  userName: userName,
-                  notificationCount: _notificationCount,
-                  onLanguageChanged: _refreshData,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 800),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    DashboardHeader(
+                      userName: userName,
+                      notificationCount: _notificationCount,
+                      onLanguageChanged: _refreshData,
+                    ),
+                    const SizedBox(height: 4),
+                    DashboardSearchBar(categoriesFuture: _categoriesFuture),
+                    BannerCarousel(categoriesFuture: _categoriesFuture),
+                    const SizedBox(height: 12),
+                    // QuickActionsGrid(categoriesFuture: _categoriesFuture),
+                    ContinueStudyingSection(
+                      recentStudies: _recentStudies,
+                      onStudiesChanged: _loadRecentStudy,
+                    ),
+                    const SizedBox(height: 30),
+                    CoursesSection(categoriesFuture: _categoriesFuture),
+                    PopularPostingSection(postedJobsFuture: _postedJobsFuture),
+                    const SizedBox(height: 15),
+                    FreeExamsSection(freeExamsFuture: _freeExamsFuture),
+                    StudyMaterialsSection(
+                      studyMaterialsFuture: _studyMaterialsFuture,
+                    ),
+                    const SizedBox(height: 15),
+                    const WhatsAppSection(),
+                    const SizedBox(height: 15),
+                    TestimonialsSection(
+                      testimonialsFuture: _testimonialsFuture,
+                      onRefresh: _refreshData,
+                    ),
+                    const AboutUsSection(),
+                  ],
                 ),
-                const SizedBox(height: 4),
-                DashboardSearchBar(categoriesFuture: _categoriesFuture),
-                BannerCarousel(categoriesFuture: _categoriesFuture),
-                const SizedBox(height: 12),
-                // QuickActionsGrid(categoriesFuture: _categoriesFuture),
-                ContinueStudyingSection(
-                  recentStudies: _recentStudies,
-                  onStudiesChanged: _loadRecentStudy,
-                ),
-                const SizedBox(height: 30),
-                CoursesSection(categoriesFuture: _categoriesFuture),
-                PopularPostingSection(postedJobsFuture: _postedJobsFuture),
-                const SizedBox(height: 15),
-                FreeExamsSection(freeExamsFuture: _freeExamsFuture),
-                StudyMaterialsSection(
-                  studyMaterialsFuture: _studyMaterialsFuture,
-                ),
-                const SizedBox(height: 15),
-                const WhatsAppSection(),
-                const SizedBox(height: 15),
-                TestimonialsSection(
-                  testimonialsFuture: _testimonialsFuture,
-                  onRefresh: _refreshData,
-                ),
-                const AboutUsSection(),
-              ],
+              ),
             ),
           ),
         ),
@@ -238,7 +244,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Widget _buildNavItem(int index, String assetPath, String label) {
     final isSelected = _currentIndex == index;
-    final activeColor = const Color(0xFF6366F1);
+    final activeColor = AppColors.primaryButton;
     final inactiveColor = const Color(0xFF94A3B8);
 
     return InkWell(

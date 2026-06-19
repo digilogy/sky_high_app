@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sky_high/core/services/localization_service.dart';
+import 'package:sky_high/core/theme/app_colors.dart';
 
 class NoInternetPage extends StatelessWidget {
   final VoidCallback? onTryAgain;
@@ -30,7 +31,7 @@ class NoInternetPage extends StatelessWidget {
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF6C63FF).withOpacity(0.08),
+                    color: AppColors.primaryButton.withOpacity(0.08),
                     blurRadius: 100,
                     spreadRadius: 50,
                   ),
@@ -80,9 +81,7 @@ class NoInternetPage extends StatelessWidget {
                               height: 170,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: const Color(
-                                  0xFF6C63FF,
-                                ).withOpacity(0.04),
+                                color: AppColors.primaryButton.withOpacity(0.04),
                               ),
                             )
                             .animate(
@@ -103,9 +102,7 @@ class NoInternetPage extends StatelessWidget {
                               height: 130,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: const Color(
-                                  0xFF6C63FF,
-                                ).withOpacity(0.08),
+                                color: AppColors.primaryButton.withOpacity(0.08),
                               ),
                             )
                             .animate(
@@ -128,13 +125,13 @@ class NoInternetPage extends StatelessWidget {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             gradient: const LinearGradient(
-                              colors: [Color(0xFF6C63FF), Color(0xFF8B5CF6)],
+                              colors: [AppColors.primaryButton, Color(0xFF8B5CF6)],
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFF6C63FF).withOpacity(0.3),
+                                color: AppColors.primaryButton.withOpacity(0.3),
                                 blurRadius: 20,
                                 offset: const Offset(0, 10),
                               ),
@@ -224,7 +221,7 @@ class NoInternetPage extends StatelessWidget {
                               children: [
                                 const Icon(
                                   Icons.error_outline_rounded,
-                                  color: Color(0xFF6C63FF),
+                                  color: AppColors.primaryButton,
                                   size: 20,
                                 ),
                                 const SizedBox(width: 8),
@@ -233,7 +230,7 @@ class NoInternetPage extends StatelessWidget {
                                   style: GoogleFonts.outfit(
                                     fontSize: 13,
                                     fontWeight: FontWeight.bold,
-                                    color: const Color(0xFF6C63FF),
+                                    color: AppColors.primaryButton,
                                     letterSpacing: 1.2,
                                   ),
                                 ),
@@ -274,14 +271,10 @@ class NoInternetPage extends StatelessWidget {
                         child: Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(28),
-                            gradient: const LinearGradient(
-                              colors: [Color(0xFF6C63FF), Color(0xFF8B5CF6)],
-                              begin: Alignment.centerLeft,
-                              end: Alignment.centerRight,
-                            ),
+                            color: AppColors.primaryButton,
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFF6C63FF).withOpacity(0.3),
+                                color: AppColors.primaryButton.withOpacity(0.3),
                                 blurRadius: 15,
                                 offset: const Offset(0, 8),
                               ),
