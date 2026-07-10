@@ -1996,9 +1996,7 @@ class MockTestResultPage extends StatelessWidget {
                     width: double.infinity,
                     child: OutlinedButton(
                       onPressed: () {
-                        Navigator.of(
-                          context,
-                        ).popUntil((route) => route.isFirst);
+                        Navigator.of(context).pop();
                       },
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 18),
@@ -2008,7 +2006,7 @@ class MockTestResultPage extends StatelessWidget {
                         ),
                       ),
                       child: Text(
-                        'Go to Home',
+                        'Go Back',
                         style: GoogleFonts.inter(
                           fontWeight: FontWeight.bold,
                           color: const Color(0xFF64748B),

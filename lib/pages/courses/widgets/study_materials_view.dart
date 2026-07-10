@@ -378,6 +378,7 @@ class StudyMaterialsView extends StatelessWidget {
                   ),
                 );
               } else {
+                print('🎥 Launching video player with URL: $url');
                 Navigator.push(
                   context,
                   MaterialPageRoute(

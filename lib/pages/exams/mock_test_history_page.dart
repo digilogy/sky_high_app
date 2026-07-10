@@ -6,6 +6,7 @@ import 'package:sky_high/core/services/exam_service.dart';
 import 'package:sky_high/core/services/localization_service.dart';
 import 'package:sky_high/data/models/mock_test_result_model.dart';
 import 'package:sky_high/core/theme/app_colors.dart';
+import 'package:sky_high/pages/exams/test_result_detail_page.dart';
 
 class MockTestHistoryPage extends StatefulWidget {
   final int userId;
@@ -459,152 +460,162 @@ class _MockTestHistoryPageState extends State<MockTestHistoryPage> {
       bgLight = isDark ? color.withOpacity(0.12) : const Color(0xFFFEF2F2);
     }
 
-    return Container(
-          margin: const EdgeInsets.only(bottom: 14),
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF1E293B) : Colors.white,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: isDark ? Colors.white10 : const Color(0xFFF1F5F9)),
-            boxShadow: isDark
-                ? []
-                : [
-                    BoxShadow(
-                      color: const Color(0xFF0F172A).withOpacity(0.02),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => TestResultDetailPage(resultId: result.id),
           ),
-          child: Row(
-            children: [
-              // Circular Accuracy Indicator
-              Stack(
-                alignment: Alignment.center,
-                children: [
-                  SizedBox(
-                    height: 52,
-                    width: 52,
-                    child: CircularProgressIndicator(
-                      value: accuracy / 100,
-                      strokeWidth: 5,
-                      backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
-                      valueColor: AlwaysStoppedAnimation<Color>(color),
-                    ),
-                  ),
-                  Text(
-                    '${accuracy.toStringAsFixed(0)}%',
-                    style: GoogleFonts.outfit(
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
-                      color: isDark ? Colors.white : const Color(0xFF1E293B),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(width: 16),
-              // Info Section
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+        );
+      },
+      child: Container(
+            margin: const EdgeInsets.only(bottom: 14),
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: isDark ? const Color(0xFF1E293B) : Colors.white,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: isDark ? Colors.white10 : const Color(0xFFF1F5F9)),
+              boxShadow: isDark
+                  ? []
+                  : [
+                      BoxShadow(
+                        color: const Color(0xFF0F172A).withOpacity(0.02),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+            ),
+            child: Row(
+              children: [
+                // Circular Accuracy Indicator
+                Stack(
+                  alignment: Alignment.center,
                   children: [
+                    SizedBox(
+                      height: 52,
+                      width: 52,
+                      child: CircularProgressIndicator(
+                        value: accuracy / 100,
+                        strokeWidth: 5,
+                        backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
+                        valueColor: AlwaysStoppedAnimation<Color>(color),
+                      ),
+                    ),
                     Text(
-                      result.setName,
+                      '${accuracy.toStringAsFixed(0)}%',
                       style: GoogleFonts.outfit(
-                        fontSize: 15,
+                        fontSize: 13,
                         fontWeight: FontWeight.bold,
                         color: isDark ? Colors.white : const Color(0xFF1E293B),
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 6),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 6,
-                      children: [
-                        // Category pill
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 3,
-                          ),
-                          decoration: BoxDecoration(
-                            color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(
-                            result.displayCategory.toUpperCase(),
-                            style: GoogleFonts.inter(
-                              fontSize: 9,
-                              fontWeight: FontWeight.w700,
-                              color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF475569),
-                            ),
-                          ),
-                        ),
-                        // Language pill
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 3,
-                          ),
-                          decoration: BoxDecoration(
-                            color: bgLight,
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(
-                            result.language.toUpperCase(),
-                            style: GoogleFonts.inter(
-                              fontSize: 9,
-                              fontWeight: FontWeight.w700,
-                              color: color,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    // Date
-                    Text(
-                      result.formattedDate,
-                      style: GoogleFonts.inter(
-                        fontSize: 11,
-                        color: isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8),
-                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ],
                 ),
-              ),
-              const SizedBox(width: 8),
-              // Score section
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    '${result.score}',
-                    style: GoogleFonts.outfit(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w800,
-                      color: color,
-                    ),
+                const SizedBox(width: 16),
+                // Info Section
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        result.setName,
+                        style: GoogleFonts.outfit(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                          color: isDark ? Colors.white : const Color(0xFF1E293B),
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 6),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 6,
+                        children: [
+                          // Category pill
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              result.displayCategory.toUpperCase(),
+                              style: GoogleFonts.inter(
+                                fontSize: 9,
+                                fontWeight: FontWeight.w700,
+                                color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF475569),
+                              ),
+                            ),
+                          ),
+                          // Language pill
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: bgLight,
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              result.language.toUpperCase(),
+                              style: GoogleFonts.inter(
+                                fontSize: 9,
+                                fontWeight: FontWeight.w700,
+                                color: color,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      // Date
+                      Text(
+                        result.formattedDate,
+                        style: GoogleFonts.inter(
+                          fontSize: 11,
+                          color: isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8),
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
                   ),
-                  Text(
-                    'out of ${result.totalQuestions}',
-                    style: GoogleFonts.inter(
-                      fontSize: 10,
-                      color: isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8),
-                      fontWeight: FontWeight.w600,
+                ),
+                const SizedBox(width: 8),
+                // Score section
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      '${result.score}',
+                      style: GoogleFonts.outfit(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                        color: color,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-            ],
+                    Text(
+                      'out of ${result.totalQuestions}',
+                      style: GoogleFonts.inter(
+                        fontSize: 10,
+                        color: isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8),
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
-        )
-        .animate()
-        .fadeIn(delay: (index * 80).ms, duration: 300.ms)
-        .slideY(begin: 0.05, curve: Curves.easeOut);
+    )
+    .animate()
+    .fadeIn(delay: (index * 80).ms, duration: 300.ms)
+    .slideY(begin: 0.05, curve: Curves.easeOut);
   }
 }

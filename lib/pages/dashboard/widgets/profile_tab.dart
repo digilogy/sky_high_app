@@ -12,6 +12,7 @@ import 'package:sky_high/pages/subscription/payment_screen.dart';
 import 'package:sky_high/pages/exams/mock_test_history_page.dart';
 import 'package:sky_high/pages/courses/my_certificates_page.dart';
 import 'package:sky_high/main.dart';
+import 'package:sky_high/pages/auth/profile_details_page.dart';
 import 'package:sky_high/core/theme/app_colors.dart';
 
 class ProfileTab extends StatefulWidget {
@@ -509,7 +510,14 @@ class _ProfileTabState extends State<ProfileTab> {
                     _buildSettingsItem(
                       Icons.person_outline_rounded,
                       l10n.tr('edit_profile'),
-                      () => _showWIPAlert(context, 'Edit Profile'),
+                      () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const ProfileDetailsPage(),
+                          ),
+                        );
+                      },
                       subtitle: 'Update your personal information',
                       gradientColors: [
                         AppColors.primaryButton,
@@ -948,84 +956,6 @@ class _ProfileTabState extends State<ProfileTab> {
     );
   }
 
-  void _showWIPAlert(BuildContext context, String feature) {
-    showDialog(
-      context: context,
-      builder: (dialogContext) {
-        final isDark = Theme.of(dialogContext).brightness == Brightness.dark;
-        return AlertDialog(
-          backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
-          surfaceTintColor: Colors.transparent,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(28),
-          ),
-          contentPadding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFFBEB),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.construction_rounded,
-                  color: Color(0xFFF59E0B),
-                  size: 36,
-                ),
-              ).animate().shake(duration: 500.ms),
-              const SizedBox(height: 20),
-              Text(
-                'Coming Soon',
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
-                  color: isDark ? Colors.white : const Color(0xFF1E293B),
-                ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                'The "$feature" feature is currently under development to give you the best experience.',
-                textAlign: TextAlign.center,
-                style: GoogleFonts.inter(
-                  fontSize: 14,
-                  color: isDark
-                      ? const Color(0xFF94A3B8)
-                      : const Color(0xFF64748B),
-                  height: 1.5,
-                ),
-              ),
-              const SizedBox(height: 24),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () => Navigator.pop(dialogContext),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primaryButton,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    elevation: 0,
-                  ),
-                  child: Text(
-                    'Got it',
-                    style: GoogleFonts.plusJakartaSans(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
   void _showPlanDetailsSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -1089,7 +1019,7 @@ class _ProfileTabState extends State<ProfileTab> {
                       ),
                       const SizedBox(height: 16),
                       Text(
-                        'Sky High Elite',
+                        'Sky High',
                         style: GoogleFonts.plusJakartaSans(
                           color: Colors.white,
                           fontSize: 24,

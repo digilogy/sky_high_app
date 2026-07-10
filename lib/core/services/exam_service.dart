@@ -451,4 +451,17 @@ class ExamService {
       return [];
     }
   }
+
+  Future<Map<String, dynamic>?> getMockTestResultDetail(int resultId) async {
+    try {
+      final response = await _dio.get('$baseUrl/mock-tests/results/detail/$resultId');
+      if (response.statusCode == 200 || response.statusCode == 304) {
+        return response.data as Map<String, dynamic>;
+      }
+      return null;
+    } catch (e) {
+      print('Error getting mock test result detail: $e');
+      return null;
+    }
+  }
 }

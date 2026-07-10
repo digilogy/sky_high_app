@@ -202,7 +202,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
           'amount': razorpayAmount,
           'order_id': _currentOrderId,
           'currency': 'INR',
-          'name': 'Sky High Elite',
+          'name': 'Sky High',
           'description': 'One Year Access — Annual Payment',
           'prefill': {
             'contact': userData?['phone'] ?? '',

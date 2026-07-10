@@ -1,9 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sky_high/core/services/localization_service.dart';
+import 'package:sky_high/pages/dashboard/widgets/dashboard_dialogs.dart';
+import 'package:sky_high/pages/other/web_view_page.dart';
 
 class AboutUsSection extends StatelessWidget {
   const AboutUsSection({super.key});
+
+  void _openWebView(BuildContext context, String url, String title) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => WebViewPage(url: url, title: title),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +80,7 @@ class AboutUsSection extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
-                            Expanded(child: _buildCompanyColumn(l10n, isDark)),
+                            Expanded(child: _buildCompanyColumn(context, l10n, isDark)),
                             Expanded(child: _buildContactColumn(l10n, isDark)),
                           ],
                         ),
@@ -96,7 +107,7 @@ class AboutUsSection extends StatelessWidget {
                         children: [
                           SizedBox(
                             width: double.infinity,
-                            child: _buildCompanyColumn(l10n, isDark),
+                            child: _buildCompanyColumn(context, l10n, isDark),
                           ),
                           SizedBox(
                             width: double.infinity,
@@ -112,58 +123,21 @@ class AboutUsSection extends StatelessWidget {
                   height: 1,
                 ),
                 const SizedBox(height: 30),
-                // Bottom Copyright & Links
-                if (isDesktop)
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        l10n.tr('copyright_text'),
-                        style: GoogleFonts.plusJakartaSans(
-                          fontSize: 12,
-                          color: isDark
-                              ? Colors.white38
-                              : const Color(0xFF94A3B8),
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      Row(
-                        children: [
-                          _buildBottomLink('Privacy Policy', isDark),
-                          _buildBottomSeparator(isDark),
-                          _buildBottomLink('Terms of Service', isDark),
-                          _buildBottomSeparator(isDark),
-                          _buildBottomLink('Cookies Settings', isDark),
-                        ],
-                      ),
-                    ],
-                  )
-                else
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.tr('copyright_text'),
-                        style: GoogleFonts.plusJakartaSans(
-                          fontSize: 12,
-                          color: isDark
-                              ? Colors.white38
-                              : const Color(0xFF94A3B8),
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Wrap(
-                        spacing: 12,
-                        runSpacing: 8,
-                        children: [
-                          _buildBottomLink('Privacy Policy', isDark),
-                          _buildBottomLink('Terms of Service', isDark),
-                          _buildBottomLink('Cookies Settings', isDark),
-                        ],
-                      ),
-                    ],
+                // Bottom Copyright
+                SizedBox(
+                  width: double.infinity,
+                  child: Text(
+                    l10n.tr('copyright_text'),
+                    textAlign: isDesktop ? TextAlign.start : TextAlign.center,
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 12,
+                      color: isDark
+                          ? Colors.white38
+                          : const Color(0xFF94A3B8),
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
+                ),
               ],
             ),
           ),
@@ -205,43 +179,49 @@ class AboutUsSection extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            _buildSocialIcon(Icons.facebook_rounded, isDark),
+            _buildSocialIcon(context, Icons.facebook_rounded, 'Facebook', isDark),
             const SizedBox(width: 8),
-            _buildSocialIcon(Icons.camera_alt_outlined, isDark), // Instagram
+            _buildSocialIcon(context, Icons.camera_alt_outlined, 'Instagram', isDark), // Instagram
             const SizedBox(width: 8),
-            _buildSocialIcon(Icons.business_center_rounded, isDark), // LinkedIn
+            _buildSocialIcon(context, Icons.business_center_rounded, 'LinkedIn', isDark), // LinkedIn
             const SizedBox(width: 8),
-            _buildSocialIcon(Icons.play_arrow_rounded, isDark), // YouTube
+            _buildSocialIcon(context, Icons.play_arrow_rounded, 'YouTube', isDark), // YouTube
           ],
         ),
       ],
     );
   }
 
-  Widget _buildSocialIcon(IconData icon, bool isDark) {
-    return Container(
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: isDark ? Colors.white10 : Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: isDark ? Colors.white12 : const Color(0xFFE2E8F0),
+  Widget _buildSocialIcon(BuildContext context, IconData icon, String name, bool isDark) {
+    return GestureDetector(
+      onTap: () => DashboardDialogs.showWIPAlert(context, name),
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        child: Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: isDark ? Colors.white10 : Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: isDark ? Colors.white12 : const Color(0xFFE2E8F0),
+            ),
+          ),
+          child: Icon(
+            icon,
+            size: 18,
+            color: isDark ? Colors.white70 : const Color(0xFF64748B),
+          ),
         ),
-      ),
-      child: Icon(
-        icon,
-        size: 18,
-        color: isDark ? Colors.white70 : const Color(0xFF64748B),
       ),
     );
   }
 
-  Widget _buildCompanyColumn(LocalizationService l10n, bool isDark) {
+  Widget _buildCompanyColumn(BuildContext context, LocalizationService l10n, bool isDark) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Company',
+          l10n.tr('footer_company'),
           style: GoogleFonts.plusJakartaSans(
             fontSize: 14,
             fontWeight: FontWeight.w800,
@@ -255,27 +235,43 @@ class AboutUsSection extends StatelessWidget {
           Icons.info_outline_rounded,
           isDark ? const Color(0xFF8B5CF6) : const Color(0xFF101844),
           isDark,
+          () => DashboardDialogs.showWIPAlert(context, l10n.tr('about_us')),
         ),
         // Terms & Conditions with Amber Theme
         _buildCompanyLink(
-          'Terms & Conditions',
+          l10n.tr('terms_conditions'),
           Icons.description_outlined,
           const Color(0xFFF59E0B),
           isDark,
+          () => _openWebView(
+            context,
+            'https://dev.skyhighedujobs.com/terms-and-conditions',
+            l10n.tr('terms_conditions'),
+          ),
         ),
         // Privacy Policy with Emerald Theme
         _buildCompanyLink(
-          'Privacy Policy',
+          l10n.tr('privacy_policy'),
           Icons.security_outlined,
           const Color(0xFF10B981),
           isDark,
+          () => _openWebView(
+            context,
+            'https://dev.skyhighedujobs.com/privacy-policy',
+            l10n.tr('privacy_policy'),
+          ),
         ),
-        // Cookies Settings with Pink Theme
+        // Refund Policy with Pink Theme
         _buildCompanyLink(
-          'Cookies settings',
-          Icons.cookie_outlined,
+          l10n.tr('refund_policy'),
+          Icons.currency_exchange_rounded,
           const Color(0xFFEC4899),
           isDark,
+          () => _openWebView(
+            context,
+            'https://dev.skyhighedujobs.com/refund-policy',
+            l10n.tr('refund_policy'),
+          ),
         ),
       ],
     );
@@ -286,35 +282,40 @@ class AboutUsSection extends StatelessWidget {
     IconData icon,
     Color color,
     bool isDark,
+    VoidCallback onTap,
   ) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: color.withOpacity(0.08),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Icon(icon, size: 15, color: color),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                text,
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: 13,
-                  color: isDark ? Colors.white70 : const Color(0xFF475569),
-                  fontWeight: FontWeight.w600,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(8),
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: color.withOpacity(0.08),
+                  borderRadius: BorderRadius.circular(8),
                 ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                child: Icon(icon, size: 15, color: color),
               ),
-            ),
-          ],
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  text,
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 13,
+                    color: isDark ? Colors.white70 : const Color(0xFF475569),
+                    fontWeight: FontWeight.w600,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -325,7 +326,7 @@ class AboutUsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Contact',
+          l10n.tr('footer_contact'),
           style: GoogleFonts.plusJakartaSans(
             fontSize: 14,
             fontWeight: FontWeight.w800,
@@ -350,7 +351,7 @@ class AboutUsSection extends StatelessWidget {
         _buildContactItem(
           Icons.location_on_rounded,
           l10n.tr('address'),
-          'Delhi, India',
+          l10n.tr('delhi_india'),
           isDark,
         ),
       ],
@@ -403,33 +404,4 @@ class AboutUsSection extends StatelessWidget {
     );
   }
 
-  Widget _buildBottomLink(String text, bool isDark) {
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: Text(
-        text,
-        style: GoogleFonts.plusJakartaSans(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: isDark ? Colors.white54 : const Color(0xFF64748B),
-          decoration: TextDecoration.underline,
-          decorationColor: isDark ? Colors.white12 : const Color(0xFFE2E8F0),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildBottomSeparator(bool isDark) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: Container(
-        width: 4,
-        height: 4,
-        decoration: BoxDecoration(
-          color: isDark ? Colors.white24 : const Color(0xFFCBD5E1),
-          shape: BoxShape.circle,
-        ),
-      ),
-    );
-  }
 }

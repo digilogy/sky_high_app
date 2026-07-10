@@ -17,6 +17,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sky_high/core/theme/app_colors.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:sky_high/pages/study_materials/pdf_viewer_page.dart';
+import 'package:sky_high/pages/courses/my_certificates_page.dart';
 
 // Import our newly created modular sub-widgets
 import 'widgets/study_layers_dialogs.dart';
@@ -65,6 +66,9 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
 
   List<McqSetModel> _mcqSets = [];
   bool _isMcqLoading = false;
+  bool _hasPyq = false;
+  bool _hasMcq = false;
+  bool _hasMock = false;
   bool _isTitleExpanded = false;
   final ExamService _examService = ExamService();
   final LocalizationService _l10n = LocalizationService();
@@ -121,6 +125,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
     _checkSubscription();
     _fetchApiLayers();
     _fetchUserProgress();
+    _checkContentAvailability();
 
     // Trigger initial data fetch based on selected module
     if (_selectedModuleIndex == 4) {
@@ -199,7 +204,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
       );
 
       final completedList = data['completedList'];
-      final progressValue = data['progress'];
+      final progressValue = data['progressPercentage'] ?? data['progress'];
       if (mounted) {
         setState(() {
           if (progressValue is num) {
@@ -244,7 +249,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
     if (!_isLoggedIn || moduleIndex >= _moduleKeys.length) return;
     try {
       await ExamService().updateUserProgress(
-        moduleId: _moduleKeys[moduleIndex],
+        moduleId: 'mod${moduleIndex + 1}',
         isCompleted: 1,
         companyId: widget.company.id,
         subJobId: widget.jobId,
@@ -254,6 +259,75 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
     } catch (e) {
       // Silently ignore – the local state is already updated
     }
+  }
+
+  Future<void> _checkContentAvailability() async {
+    // Check PYQs
+    try {
+      final pyqSets = await _examService.getMcqSets(
+        companyId: widget.company.id,
+        questionType: 'pyq',
+      );
+      if (mounted) {
+        setState(() {
+          _hasPyq = pyqSets.isNotEmpty;
+        });
+      }
+    } catch (_) {}
+
+    // Check MCQs
+    try {
+      final mcqSets = await _examService.getMcqSets(
+        companyId: widget.company.id,
+        questionType: 'mcq',
+      );
+      if (mounted) {
+        setState(() {
+          _hasMcq = mcqSets.isNotEmpty;
+        });
+      }
+    } catch (_) {}
+
+    // Check Mock Tests
+    try {
+      final response = await _dio.get(
+        '${ApiService.baseUrl}/mock-tests/sets/${widget.company.name}',
+        queryParameters: {'company_id': widget.company.id},
+      );
+      if (response.statusCode == 200) {
+        final List<dynamic> data = response.data;
+        if (mounted) {
+          setState(() {
+            _hasMock = data.isNotEmpty;
+          });
+        }
+      }
+    } catch (_) {}
+  }
+
+  bool _isModuleEmpty(int index) {
+    if (index == 0 || index == 1) return false; // basic_info and syllabus always have content
+    final group = _moduleGroups[index];
+    final String type = group['type'];
+    if (type == 'preparation_plan') {
+      return !_apiLayers.any((l) => l.layer == 'preparation_plan');
+    }
+    if (type == 'notes') {
+      return !_apiLayers.any((l) => l.layer == 'notes');
+    }
+    if (type == 'pyq') {
+      return !_hasPyq;
+    }
+    if (type == 'mcq') {
+      return !_hasMcq;
+    }
+    if (type == 'video') {
+      return !_apiLayers.any((l) => l.layer == 'video');
+    }
+    if (type == 'mock_test') {
+      return !_hasMock;
+    }
+    return true;
   }
 
   Future<void> _fetchApiLayers() async {
@@ -458,6 +532,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
             });
             _updateProgressOnServer(completedIndex);
           },
+          isModuleEmpty: _isModuleEmpty,
         ),
         body: SafeArea(
           top: false,
@@ -887,186 +962,187 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
           backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 400),
-            child: Padding(
-              padding: const EdgeInsets.all(24.0),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // Gold Premium Icon
-                  Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? const Color(0xFF78350F).withOpacity(0.3)
-                          : const Color(0xFFFEF3C7), // Light gold
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.workspace_premium_rounded,
-                      color: Color(0xFFD97706),
-                      size: 48,
-                    ),
-                  ).animate().scale(
-                    delay: 200.ms,
-                    duration: 400.ms,
-                    curve: Curves.elasticOut,
-                  ),
-                  const SizedBox(height: 24),
-                  Text(
-                    'Congratulations!',
-                    textAlign: TextAlign.center,
-                    style: GoogleFonts.plusJakartaSans(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w800,
-                      color: isDark ? Colors.white : const Color(0xFF111844),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Your certificate has been successfully generated.',
-                    textAlign: TextAlign.center,
-                    style: GoogleFonts.plusJakartaSans(
-                      fontSize: 14,
-                      color: isDark
-                          ? const Color(0xFF94A3B8)
-                          : const Color(0xFF64748B),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-
-                  // Certificate Code Card
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 12,
-                    ),
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? const Color(0xFF0F172A)
-                          : const Color(0xFFF8FAFC),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: isDark
-                            ? Colors.white10
-                            : const Color(0xFFE2E8F0),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          'Certificate Code: ',
-                          style: GoogleFonts.plusJakartaSans(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: isDark
-                                ? const Color(0xFF94A3B8)
-                                : const Color(0xFF64748B),
-                          ),
-                        ),
-                        Text(
-                          code,
-                          style: GoogleFonts.plusJakartaSans(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            color: const Color(0xFF10B981),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-
-                  // Options
-                  Row(
+            child: Stack(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(24.0),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      // View PDF
-                      Expanded(
-                        child: OutlinedButton(
-                          onPressed: () {
-                            Navigator.pop(context); // Close dialog
-                            // Open in PdfViewerPage
-                            PdfViewerPage.open(
-                              this.context,
-                              pdfUrl,
-                              'Course Certificate',
-                            );
-                          },
-                          style: OutlinedButton.styleFrom(
-                            side: BorderSide(
-                              color: isDark
-                                  ? Colors.white30
-                                  : const Color(0xFF111844),
-                            ),
-                            padding: const EdgeInsets.symmetric(vertical: 14),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          child: Text(
-                            'View PDF',
-                            style: GoogleFonts.plusJakartaSans(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                              color: isDark
-                                  ? Colors.white
-                                  : const Color(0xFF111844),
-                            ),
-                          ),
+                      // Gold Premium Icon
+                      Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: isDark
+                              ? const Color(0xFF78350F).withOpacity(0.3)
+                              : const Color(0xFFFEF3C7), // Light gold
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.workspace_premium_rounded,
+                          color: Color(0xFFD97706),
+                          size: 48,
+                        ),
+                      ).animate().scale(
+                        delay: 200.ms,
+                        duration: 400.ms,
+                        curve: Curves.elasticOut,
+                      ),
+                      const SizedBox(height: 24),
+                      Text(
+                        'Congratulations!',
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                          color: isDark ? Colors.white : const Color(0xFF111844),
                         ),
                       ),
-                      const SizedBox(width: 12),
+                      const SizedBox(height: 8),
+                      Text(
+                        'Your certificate has been successfully generated.',
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 14,
+                          color: isDark
+                              ? const Color(0xFF94A3B8)
+                              : const Color(0xFF64748B),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
 
-                      // Download PDF (opens in default external browser/app for downloading)
-                      Expanded(
-                        child: ElevatedButton(
-                          onPressed: () async {
-                            Navigator.pop(context); // Close dialog
-                            final Uri uri = Uri.parse(pdfUrl);
-                            try {
-                              if (await canLaunchUrl(uri)) {
-                                await launchUrl(
-                                  uri,
-                                  mode: LaunchMode.externalApplication,
+                      // Certificate Code Card
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 12,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isDark
+                              ? const Color(0xFF0F172A)
+                              : const Color(0xFFF8FAFC),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: isDark
+                                ? Colors.white10
+                                : const Color(0xFFE2E8F0),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              'Certificate Code: ',
+                              style: GoogleFonts.plusJakartaSans(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: isDark
+                                    ? const Color(0xFF94A3B8)
+                                    : const Color(0xFF64748B),
+                              ),
+                            ),
+                            Text(
+                              code,
+                              style: GoogleFonts.plusJakartaSans(
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                                color: const Color(0xFF10B981),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+
+                      // Options
+                      Row(
+                        children: [
+                          // View PDF
+                          Expanded(
+                            child: OutlinedButton(
+                              onPressed: () {
+                                Navigator.pop(context); // Close dialog
+                                // Open in PdfViewerPage
+                                PdfViewerPage.open(
+                                  this.context,
+                                  pdfUrl,
+                                  'Course Certificate',
                                 );
-                              } else {
-                                throw 'Could not launch $pdfUrl';
-                              }
-                            } catch (e) {
-                              if (mounted) {
-                                ScaffoldMessenger.of(this.context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      'Could not open download link: $e',
-                                    ),
-                                    backgroundColor: Colors.red,
+                              },
+                              style: OutlinedButton.styleFrom(
+                                side: BorderSide(
+                                  color: isDark
+                                      ? Colors.white30
+                                      : const Color(0xFF111844),
+                                ),
+                                padding: const EdgeInsets.symmetric(vertical: 14),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                              child: Text(
+                                'View PDF',
+                                style: GoogleFonts.plusJakartaSans(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 14,
+                                  color: isDark
+                                      ? Colors.white
+                                      : const Color(0xFF111844),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+
+                          // Go to All Certificates
+                          Expanded(
+                            child: ElevatedButton(
+                              onPressed: () {
+                                Navigator.pop(context); // Close dialog
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => const MyCertificatesPage(),
                                   ),
                                 );
-                              }
-                            }
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primaryButton,
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(vertical: 14),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.primaryButton,
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(vertical: 14),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                elevation: 0,
+                              ),
+                              child: Text(
+                                'All Certificates',
+                                style: GoogleFonts.plusJakartaSans(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 12,
+                                  color: Colors.white,
+                                ),
+                              ),
                             ),
-                            elevation: 0,
                           ),
-                          child: Text(
-                            'Download PDF',
-                            style: GoogleFonts.plusJakartaSans(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                            ),
-                          ),
-                        ),
+                        ],
                       ),
                     ],
                   ),
-                ],
-              ),
+                ),
+                Positioned(
+                  top: 12,
+                  right: 12,
+                  child: IconButton(
+                    onPressed: () => Navigator.pop(context),
+                    icon: Icon(
+                      Icons.close_rounded,
+                      color: isDark ? Colors.white60 : Colors.black45,
+                      size: 22,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         );
@@ -1183,6 +1259,18 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
               return;
             }
 
+            final completedIdx = _selectedModuleIndex;
+
+            // Mark completed locally first
+            setState(() {
+              _completedModuleIndices.add(completedIdx);
+            });
+
+            // If logged in, update progress on server immediately!
+            if (_isLoggedIn) {
+              await _updateProgressOnServer(completedIdx);
+            }
+
             // Check if they are on the last module but haven't achieved 100% progress
             if (isLastModule) {
               if (_progress < 1.0) {
@@ -1279,19 +1367,10 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                   },
                 );
                 return;
+              } else {
+                await _generateCertificate();
+                return;
               }
-            }
-
-            final completedIdx = _selectedModuleIndex;
-
-            // Mark completed locally first
-            setState(() {
-              _completedModuleIndices.add(completedIdx);
-            });
-
-            // If logged in, update progress on server immediately!
-            if (_isLoggedIn) {
-              await _updateProgressOnServer(completedIdx);
             }
 
             // Helper to handle advancing to the next module
@@ -1308,6 +1387,92 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
               }
 
               final int nextIndex = completedIdx + 1;
+
+              // Check if next module requires login or subscription
+              if (nextIndex >= 3) {
+                if (!_isLoggedIn) {
+                  if (!mounted) return;
+                  StudyLayersDialogs.showLoginRequiredDialog(
+                    context: context,
+                    l10n: _l10n,
+                    onLoginSuccess: () async {
+                      // Update state after login
+                      setState(() {
+                        _checkSubscription();
+                        _fetchApiLayers();
+                      });
+
+                      // Now that they are logged in, save the progress of the module they just completed!
+                      await _updateProgressOnServer(completedIdx);
+
+                      if (!mounted) return;
+                      // If subscription is paid, advance
+                      if (_isPaidUser) {
+                        setState(() {
+                          _selectedModuleIndex = nextIndex;
+                          _selectedChapterName = null;
+                          if (_selectedModuleIndex == 4) {
+                            _fetchMcqSets('pyq');
+                          } else if (_selectedModuleIndex == 5) {
+                            _fetchMcqSets('mcq');
+                          } else if (_selectedModuleIndex == 7 && _mockTests.isEmpty) {
+                            _fetchMockTests();
+                          }
+                        });
+                      } else {
+                        // If not paid, show locked dialog
+                        StudyLayersDialogs.showLockedDialog(
+                          context: context,
+                          l10n: _l10n,
+                          storage: _storage,
+                          onLoginSuccess: () {
+                            setState(() {
+                              _checkSubscription();
+                              _fetchApiLayers();
+                              _selectedModuleIndex = nextIndex;
+                              _selectedChapterName = null;
+                              if (_selectedModuleIndex == 4) {
+                                _fetchMcqSets('pyq');
+                              } else if (_selectedModuleIndex == 5) {
+                                _fetchMcqSets('mcq');
+                              } else if (_selectedModuleIndex == 7 && _mockTests.isEmpty) {
+                                _fetchMockTests();
+                              }
+                            });
+                          },
+                        );
+                      }
+                    },
+                  );
+                  return;
+                }
+
+                if (!_isPaidUser) {
+                  if (!mounted) return;
+                  StudyLayersDialogs.showLockedDialog(
+                    context: context,
+                    l10n: _l10n,
+                    storage: _storage,
+                    onLoginSuccess: () {
+                      setState(() {
+                        _checkSubscription();
+                        _fetchApiLayers();
+                        _selectedModuleIndex = nextIndex;
+                        _selectedChapterName = null;
+                        if (_selectedModuleIndex == 4) {
+                          _fetchMcqSets('pyq');
+                        } else if (_selectedModuleIndex == 5) {
+                          _fetchMcqSets('mcq');
+                        } else if (_selectedModuleIndex == 7 && _mockTests.isEmpty) {
+                          _fetchMockTests();
+                        }
+                      });
+                    },
+                  );
+                  return;
+                }
+              }
+
               setState(() {
                 _selectedModuleIndex = nextIndex;
                 _selectedChapterName = null;
@@ -1320,65 +1485,6 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                   _fetchMockTests();
                 }
               });
-            }
-
-            // Check if next module requires login or subscription
-            if (!isLastModule && (completedIdx + 1) >= 3) {
-              if (!_isLoggedIn) {
-                if (!mounted) return;
-                StudyLayersDialogs.showLoginRequiredDialog(
-                  context: context,
-                  l10n: _l10n,
-                  onLoginSuccess: () async {
-                    // Update state after login
-                    setState(() {
-                      _checkSubscription();
-                      _fetchApiLayers();
-                    });
-
-                    // Now that they are logged in, save the progress of the module they just completed!
-                    await _updateProgressOnServer(completedIdx);
-
-                    if (!mounted) return;
-                    // If subscription is paid, advance
-                    if (_isPaidUser) {
-                      advanceToNext();
-                    } else {
-                      // If not paid, show locked dialog
-                      StudyLayersDialogs.showLockedDialog(
-                        context: context,
-                        l10n: _l10n,
-                        storage: _storage,
-                        onLoginSuccess: () {
-                          setState(() {
-                            _checkSubscription();
-                            _fetchApiLayers();
-                          });
-                          advanceToNext();
-                        },
-                      );
-                    }
-                  },
-                );
-                return;
-              }
-
-              if (!_isPaidUser) {
-                if (!mounted) return;
-                StudyLayersDialogs.showLockedDialog(
-                  context: context,
-                  l10n: _l10n,
-                  storage: _storage,
-                  onLoginSuccess: () {
-                    setState(() {
-                      _checkSubscription();
-                      _fetchApiLayers();
-                    });
-                    advanceToNext();
-                  },
-                );
-                return;
-              }
             }
 
             // Finally, advance to next module

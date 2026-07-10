@@ -6,6 +6,10 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:sky_high/core/services/api_service.dart';
 import 'package:sky_high/pages/study_materials/pdf_viewer_page.dart';
 import 'package:sky_high/core/theme/app_colors.dart';
+import 'dart:io';
+import 'package:path_provider/path_provider.dart';
+import 'package:sky_high/core/services/local_notification_service.dart';
+import 'package:share_plus/share_plus.dart';
 
 class MyCertificatesPage extends StatefulWidget {
   const MyCertificatesPage({super.key});
@@ -109,8 +113,12 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final primaryColor = isDark ? Colors.white : const Color(0xFF111844);
-    final secondaryPrimary = isDark ? const Color(0xFF94A3B8) : const Color(0xFF4B5694);
-    final accentHighlight = isDark ? const Color(0xFF334155) : const Color(0xFFEAE0CF);
+    final secondaryPrimary = isDark
+        ? const Color(0xFF94A3B8)
+        : const Color(0xFF4B5694);
+    final accentHighlight = isDark
+        ? const Color(0xFF334155)
+        : const Color(0xFFEAE0CF);
     final lightBg = isDark ? const Color(0xFF0F172A) : Colors.white;
 
     return Scaffold(
@@ -129,12 +137,19 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
         foregroundColor: primaryColor,
         centerTitle: true,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: isDark ? Colors.white : primaryColor),
+          icon: Icon(
+            Icons.arrow_back_ios_new_rounded,
+            size: 20,
+            color: isDark ? Colors.white : primaryColor,
+          ),
           onPressed: () => Navigator.pop(context),
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.refresh_rounded, color: isDark ? Colors.white : primaryColor),
+            icon: Icon(
+              Icons.refresh_rounded,
+              color: isDark ? Colors.white : primaryColor,
+            ),
             onPressed: _fetchCertificates,
           ),
           const SizedBox(width: 8),
@@ -147,9 +162,13 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
             padding: const EdgeInsets.all(20.0),
             child: Container(
               decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF8FAFC),
+                color: isDark
+                    ? const Color(0xFF1E293B)
+                    : const Color(0xFFF8FAFC),
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: isDark ? Colors.white10 : const Color(0xFFE2E8F0)),
+                border: Border.all(
+                  color: isDark ? Colors.white10 : const Color(0xFFE2E8F0),
+                ),
                 boxShadow: isDark
                     ? []
                     : [
@@ -170,7 +189,9 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
                 decoration: InputDecoration(
                   hintText: 'Search certificates...',
                   hintStyle: GoogleFonts.plusJakartaSans(
-                    color: isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8),
+                    color: isDark
+                        ? const Color(0xFF64748B)
+                        : const Color(0xFF94A3B8),
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                   ),
@@ -181,7 +202,13 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
                   ),
                   suffixIcon: _searchController.text.isNotEmpty
                       ? IconButton(
-                          icon: Icon(Icons.clear_rounded, size: 20, color: isDark ? const Color(0xFF94A3B8) : primaryColor),
+                          icon: Icon(
+                            Icons.clear_rounded,
+                            size: 20,
+                            color: isDark
+                                ? const Color(0xFF94A3B8)
+                                : primaryColor,
+                          ),
                           onPressed: () {
                             _searchController.clear();
                           },
@@ -273,7 +300,9 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF7F1D1D).withOpacity(0.3) : const Color(0xFFFEE2E2),
+                color: isDark
+                    ? const Color(0xFF7F1D1D).withOpacity(0.3)
+                    : const Color(0xFFFEE2E2),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -296,7 +325,9 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
               'We were unable to connect to the server. Please check your connection and try again.',
               textAlign: TextAlign.center,
               style: GoogleFonts.plusJakartaSans(
-                color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+                color: isDark
+                    ? const Color(0xFF94A3B8)
+                    : const Color(0xFF64748B),
                 fontSize: 14,
                 height: 1.5,
               ),
@@ -325,7 +356,11 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
     );
   }
 
-  Widget _buildEmptyState(Color primaryColor, Color secondaryPrimary, bool isDark) {
+  Widget _buildEmptyState(
+    Color primaryColor,
+    Color secondaryPrimary,
+    bool isDark,
+  ) {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(40.0),
@@ -335,7 +370,9 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
             Container(
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF78350F).withOpacity(0.3) : const Color(0xFFFEF3C7), // gold/yellow light
+                color: isDark
+                    ? const Color(0xFF78350F).withOpacity(0.3)
+                    : const Color(0xFFFEF3C7), // gold/yellow light
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -358,7 +395,9 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
               'Start learning, complete your module paths to 100%, and earn your official certificates of completion!',
               textAlign: TextAlign.center,
               style: GoogleFonts.plusJakartaSans(
-                color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+                color: isDark
+                    ? const Color(0xFF94A3B8)
+                    : const Color(0xFF64748B),
                 fontSize: 14,
                 height: 1.5,
                 fontWeight: FontWeight.w500,
@@ -450,16 +489,27 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
         final issuedAt = cert['issued_at'] ?? '';
         final rawPath = cert['pdf_path'] ?? '';
 
-        // Standardize base path to premium https domain
-        final fullPdfUrl = rawPath.startsWith('http')
-            ? rawPath
-            : 'https://skyhighdevapi.digilogy.dev/$rawPath';
+        // Standardize base path to Amazon S3 bucket URL
+        String fullPdfUrl = '';
+        if (rawPath.startsWith('http')) {
+          if (rawPath.contains('api.skyhighedujobs.com')) {
+            fullPdfUrl = rawPath.replaceFirst('http://', 'https://');
+          } else if (rawPath.contains('/uploads/')) {
+            final parts = rawPath.split('/uploads/');
+            fullPdfUrl =
+                'https://skyhighedujobs.s3.ap-south-1.amazonaws.com/uploads/${parts.last}';
+          } else {
+            fullPdfUrl = rawPath;
+          }
+        } else {
+          fullPdfUrl =
+              'https://skyhighedujobs.s3.ap-south-1.amazonaws.com/$rawPath';
+        }
 
-        final securePdfUrl = fullPdfUrl.startsWith('http://')
-            ? fullPdfUrl.replaceFirst('http://', 'https://')
-            : fullPdfUrl;
+        final securePdfUrl = fullPdfUrl;
 
         return _buildCertificateCard(
+              cert,
               title,
               code,
               issuedAt,
@@ -477,6 +527,7 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
   }
 
   Widget _buildCertificateCard(
+    Map<String, dynamic> cert,
     String title,
     String code,
     String issuedAt,
@@ -490,7 +541,9 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF1E293B) : Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: isDark ? Colors.white10 : const Color(0xFFE2E8F0)),
+        border: Border.all(
+          color: isDark ? Colors.white10 : const Color(0xFFE2E8F0),
+        ),
         boxShadow: isDark
             ? []
             : [
@@ -513,7 +566,10 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: isDark
-                        ? [const Color(0xFF451A03), const Color(0xFF78350F).withOpacity(0.5)]
+                        ? [
+                            const Color(0xFF451A03),
+                            const Color(0xFF78350F).withOpacity(0.5),
+                          ]
                         : [const Color(0xFFFEF3C7), const Color(0xFFFDE68A)],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -573,22 +629,32 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 10,
                       fontWeight: FontWeight.w600,
-                      color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF94A3B8),
+                      color: isDark
+                          ? const Color(0xFF94A3B8)
+                          : const Color(0xFF94A3B8),
                     ),
                   ),
                   const SizedBox(height: 12),
 
-                  // Action Buttons (View, Download)
+                  // Action Buttons (View)
                   Row(
                     children: [
                       // View
                       Expanded(
                         child: OutlinedButton(
                           onPressed: () {
-                            PdfViewerPage.open(context, pdfUrl, title);
+                            PdfViewerPage.open(
+                              context,
+                              pdfUrl,
+                              title,
+                              code: code,
+                            );
                           },
                           style: OutlinedButton.styleFrom(
-                            side: BorderSide(color: isDark ? Colors.white54 : primaryColor, width: 1.5),
+                            side: BorderSide(
+                              color: isDark ? Colors.white54 : primaryColor,
+                              width: 1.5,
+                            ),
                             padding: const EdgeInsets.symmetric(vertical: 8),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
@@ -600,40 +666,6 @@ class _MyCertificatesPageState extends State<MyCertificatesPage> {
                               fontWeight: FontWeight.bold,
                               fontSize: 11,
                               color: primaryColor,
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-
-                      // Download
-                      Expanded(
-                        child: ElevatedButton(
-                          onPressed: () async {
-                            final Uri uri = Uri.parse(pdfUrl);
-                            try {
-                              if (await canLaunchUrl(uri)) {
-                                await launchUrl(
-                                  uri,
-                                  mode: LaunchMode.externalApplication,
-                                );
-                              }
-                            } catch (_) {}
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primaryButton,
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(vertical: 8),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            elevation: 0,
-                          ),
-                          child: Text(
-                            'Get',
-                            style: GoogleFonts.plusJakartaSans(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 11,
                             ),
                           ),
                         ),

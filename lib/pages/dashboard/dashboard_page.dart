@@ -29,6 +29,7 @@ import 'package:sky_high/pages/dashboard/widgets/testimonials_section.dart';
 import 'package:sky_high/pages/dashboard/widgets/about_us_section.dart';
 import 'package:sky_high/pages/dashboard/widgets/profile_tab.dart';
 import 'package:sky_high/pages/dashboard/widgets/popular_posting_section.dart';
+import 'package:sky_high/pages/dashboard/widgets/notification_ticker.dart';
 import 'package:sky_high/data/models/job_model.dart';
 
 class DashboardPage extends StatefulWidget {
@@ -176,6 +177,7 @@ class _DashboardPageState extends State<DashboardPage> {
                       recentStudies: _recentStudies,
                       onStudiesChanged: _loadRecentStudy,
                     ),
+                    const NotificationTicker(),
                     const SizedBox(height: 30),
                     CoursesSection(categoriesFuture: _categoriesFuture),
                     PopularPostingSection(postedJobsFuture: _postedJobsFuture),
@@ -191,7 +193,7 @@ class _DashboardPageState extends State<DashboardPage> {
                       testimonialsFuture: _testimonialsFuture,
                       onRefresh: _refreshData,
                     ),
-                    const AboutUsSection(),
+                    AboutUsSection(),
                   ],
                 ),
               ),

@@ -15,6 +15,7 @@ class StudySidebar extends StatelessWidget {
   final VoidCallback onLoginRequired;
   final VoidCallback onLockedAlert;
   final Function(int completedIndex) onMarkCompleted;
+  final bool Function(int index) isModuleEmpty;
 
   const StudySidebar({
     super.key,
@@ -29,6 +30,7 @@ class StudySidebar extends StatelessWidget {
     required this.onLoginRequired,
     required this.onLockedAlert,
     required this.onMarkCompleted,
+    required this.isModuleEmpty,
   });
 
   @override
@@ -466,15 +468,49 @@ class StudySidebar extends StatelessWidget {
                           letterSpacing: 0.5,
                         ),
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        group['title'],
-                        style: GoogleFonts.plusJakartaSans(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: isDark ? Colors.white : const Color(0xFF1E293B),
-                          height: 1.2,
-                        ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              group['title'],
+                              style: GoogleFonts.plusJakartaSans(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                                color: isDark ? Colors.white : const Color(0xFF1E293B),
+                                height: 1.2,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (completedModuleIndices.contains(index))
+                                const Icon(
+                                  Icons.check_circle_rounded,
+                                  color: Color(0xFF10B981),
+                                  size: 14,
+                                )
+                              else if (isModuleEmpty(index))
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: isDark ? Colors.white12 : const Color(0xFFE2E8F0),
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  child: Text(
+                                    'N/A',
+                                    style: GoogleFonts.plusJakartaSans(
+                                      fontSize: 8,
+                                      fontWeight: FontWeight.bold,
+                                      color: isDark ? Colors.white70 : const Color(0xFF64748B),
+                                    ),
+                                  ),
+                                ),
+
+                            ],
+                          ),
+                        ],
                       ),
                     ],
                   ),

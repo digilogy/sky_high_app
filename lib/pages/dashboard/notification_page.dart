@@ -5,6 +5,8 @@ import 'package:sky_high/core/services/localization_service.dart';
 import 'package:sky_high/core/utils/localization_helper.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:sky_high/core/theme/app_colors.dart';
+import 'package:sky_high/data/models/exam_category_model.dart';
+import 'package:sky_high/pages/courses/company_details_page.dart';
 
 class NotificationPage extends StatefulWidget {
   const NotificationPage({super.key});
@@ -195,8 +197,25 @@ class _NotificationPageState extends State<NotificationPage> {
                                 }
                               }
 
-                              return Container(
-                                    margin: const EdgeInsets.only(bottom: 16),
+                              return GestureDetector(
+                                onTap: () {
+                                  final companyId = notif['company_id'];
+                                  final companyName = notif['company_name'] ?? 'Company';
+                                  if (companyId != null) {
+                                    final companyModel = ExamItemModel(
+                                      id: companyId is int ? companyId : (int.tryParse(companyId.toString()) ?? 0),
+                                      name: companyName,
+                                    );
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => CompanyDetailsPage(company: companyModel),
+                                      ),
+                                    );
+                                  }
+                                },
+                                child: Container(
+                                  margin: const EdgeInsets.only(bottom: 16),
                                     padding: const EdgeInsets.all(16),
                                     decoration: BoxDecoration(
                                       color: isDark ? Theme.of(context).colorScheme.surface : Colors.white,
@@ -347,8 +366,9 @@ class _NotificationPageState extends State<NotificationPage> {
                                           ),
                                         ),
                                       ],
-                                    ),
-                                  )
+                                  ),
+                                ),
+                              )
                                   .animate()
                                   .fadeIn(
                                     delay: (index * 80).ms,

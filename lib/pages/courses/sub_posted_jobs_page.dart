@@ -5,8 +5,10 @@ import 'package:sky_high/data/models/exam_category_model.dart';
 import 'package:sky_high/data/models/job_model.dart';
 import 'package:sky_high/pages/courses/study_layers_page.dart';
 import 'package:sky_high/core/theme/app_colors.dart';
+import 'package:dio/dio.dart';
+import 'package:sky_high/core/services/api_service.dart';
 
-class SubPostedJobsPage extends StatelessWidget {
+class SubPostedJobsPage extends StatefulWidget {
   final JobModel parentJob;
   final List<dynamic> subJobs;
   final ExamItemModel company;
@@ -17,6 +19,48 @@ class SubPostedJobsPage extends StatelessWidget {
     required this.subJobs,
     required this.company,
   });
+
+  @override
+  State<SubPostedJobsPage> createState() => _SubPostedJobsPageState();
+}
+
+class _SubPostedJobsPageState extends State<SubPostedJobsPage> {
+  final Dio _dio = ApiService().dio;
+  final Map<int, double> _subJobProgress = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchSubJobsProgress();
+  }
+
+  Future<void> _fetchSubJobsProgress() async {
+    for (final sj in widget.subJobs) {
+      final subJobId = sj['id'];
+      if (subJobId != null) {
+        try {
+          final response = await _dio.get(
+            '${ApiService.baseUrl}/user-progress',
+            queryParameters: {
+              'company_id': widget.company.id,
+              'sub_job_id': subJobId,
+            },
+          );
+          if (response.statusCode == 200 && response.data != null) {
+            final data = response.data;
+            final progressVal = data['progressPercentage'] ?? data['progress'] ?? 0;
+            if (mounted) {
+              setState(() {
+                _subJobProgress[subJobId] = (progressVal is num) ? progressVal.toDouble() : 0.0;
+              });
+            }
+          }
+        } catch (e) {
+          debugPrint('Error fetching progress for sub job $subJobId: $e');
+        }
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +101,7 @@ class SubPostedJobsPage extends StatelessWidget {
         onPressed: () => Navigator.pop(context),
       ),
       title: Text(
-        company.name.toUpperCase(),
+        widget.company.name.toUpperCase(),
         style: GoogleFonts.inter(
           fontSize: 16,
           fontWeight: FontWeight.bold,
@@ -116,7 +160,7 @@ class SubPostedJobsPage extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            parentJob.title.toUpperCase(),
+                            widget.parentJob.title.toUpperCase(),
                             style: GoogleFonts.inter(
                               fontSize: 22,
                               fontWeight: FontWeight.w900,
@@ -156,7 +200,7 @@ class SubPostedJobsPage extends StatelessWidget {
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          '${subJobs.length} SPECIALIZED SUB-POSTS AVAILABLE',
+                          '${widget.subJobs.length} SPECIALIZED SUB-POSTS AVAILABLE',
                           style: GoogleFonts.inter(
                             fontSize: 11,
                             fontWeight: FontWeight.w800,
@@ -180,10 +224,10 @@ class SubPostedJobsPage extends StatelessWidget {
     return ListView.separated(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: subJobs.length,
+      itemCount: widget.subJobs.length,
       separatorBuilder: (context, index) => const SizedBox(height: 20),
       itemBuilder: (context, index) {
-        final subJob = subJobs[index];
+        final subJob = widget.subJobs[index];
         return _buildEliteCard(context, subJob, index);
       },
     );
@@ -192,6 +236,8 @@ class SubPostedJobsPage extends StatelessWidget {
   Widget _buildEliteCard(BuildContext context, dynamic subJob, int index) {
     final title = subJob['title'] ?? 'SUB-POST';
     final id = subJob['id'];
+    final double progress = _subJobProgress[id] ?? 0.0;
+    final bool isFinished = progress >= 100.0;
 
     return Container(
       width: double.infinity,
@@ -210,13 +256,16 @@ class SubPostedJobsPage extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(32),
         child: InkWell(
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) =>
-                  StudyLayersPage(company: company, jobId: id),
-            ),
-          ),
+          onTap: () async {
+            await Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) =>
+                    StudyLayersPage(company: widget.company, jobId: id),
+              ),
+            );
+            _fetchSubJobsProgress();
+          },
           child: Padding(
             padding: const EdgeInsets.all(24),
             child: Column(
@@ -228,34 +277,58 @@ class SubPostedJobsPage extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: AppColors.primaryButton.withOpacity(0.08),
+                        color: (isFinished ? const Color(0xFF10B981) : AppColors.primaryButton).withOpacity(0.08),
                         borderRadius: BorderRadius.circular(14),
                       ),
-                      child: const Icon(
-                        Icons.center_focus_strong_rounded,
-                        color: AppColors.primaryButton,
+                      child: Icon(
+                        isFinished ? Icons.check_circle_rounded : Icons.center_focus_strong_rounded,
+                        color: isFinished ? const Color(0xFF10B981) : AppColors.primaryButton,
                         size: 24,
                       ),
                     ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          'ACTIVE POST',
-                          style: GoogleFonts.inter(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w900,
-                            color: const Color(0xFF475569),
-                            letterSpacing: 1,
+                        if (isFinished) ...[
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFDCFCE7),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              'FINISHED',
+                              style: GoogleFonts.inter(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w900,
+                                color: const Color(0xFF16803D),
+                                letterSpacing: 1,
+                              ),
+                            ),
                           ),
-                        ),
-                        Text(
-                          'ID: #$id',
-                          style: GoogleFonts.inter(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: const Color(0xFF94A3B8),
-                          ),
+                          const SizedBox(width: 8),
+                        ],
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              'ACTIVE POST',
+                              style: GoogleFonts.inter(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w900,
+                                color: const Color(0xFF475569),
+                                letterSpacing: 1,
+                              ),
+                            ),
+                            Text(
+                              'ID: #$id',
+                              style: GoogleFonts.inter(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: const Color(0xFF94A3B8),
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
@@ -298,11 +371,11 @@ class SubPostedJobsPage extends StatelessWidget {
                   width: double.infinity,
                   height: 54,
                   decoration: BoxDecoration(
-                    color: AppColors.primaryButton,
+                    color: isFinished ? const Color(0xFF10B981) : AppColors.primaryButton,
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.primaryButton.withOpacity(0.3),
+                        color: (isFinished ? const Color(0xFF10B981) : AppColors.primaryButton).withOpacity(0.3),
                         blurRadius: 15,
                         offset: const Offset(0, 6),
                       ),
@@ -313,7 +386,7 @@ class SubPostedJobsPage extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        'Start Training',
+                        isFinished ? 'Review Training' : 'Start Training',
                         style: GoogleFonts.inter(
                           color: Colors.white,
                           fontSize: 15,

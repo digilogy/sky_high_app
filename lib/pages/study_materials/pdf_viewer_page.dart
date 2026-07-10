@@ -3,18 +3,27 @@ import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 import 'package:screen_protector/screen_protector.dart';
 import 'dart:io';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:dio/dio.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:sky_high/core/services/local_notification_service.dart';
 
 class PdfViewerPage extends StatefulWidget {
   final String pdfUrl;
   final String title;
+  final String? code;
 
-  const PdfViewerPage({super.key, required this.pdfUrl, required this.title});
+  const PdfViewerPage({
+    super.key,
+    required this.pdfUrl,
+    required this.title,
+    this.code,
+  });
 
-  static void open(BuildContext context, String url, String title) {
+  static void open(BuildContext context, String url, String title, {String? code}) {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => PdfViewerPage(pdfUrl: url, title: title),
+        builder: (context) => PdfViewerPage(pdfUrl: url, title: title, code: code),
       ),
     );
   }
@@ -26,6 +35,76 @@ class PdfViewerPage extends StatefulWidget {
 class _PdfViewerPageState extends State<PdfViewerPage>
     with WidgetsBindingObserver {
   final GlobalKey<SfPdfViewerState> _pdfViewerKey = GlobalKey();
+  bool _isDownloading = false;
+
+  Future<void> _downloadPdf() async {
+    setState(() {
+      _isDownloading = true;
+    });
+
+    try {
+      final dio = Dio();
+      final title = widget.title;
+      final code = widget.code ?? DateTime.now().millisecondsSinceEpoch.toString();
+      final cleanTitle = title.replaceAll(RegExp(r'[^\w\s\-]'), '').replaceAll(' ', '_');
+      
+      Directory? downloadsDir;
+      if (Platform.isAndroid) {
+        downloadsDir = await getExternalStorageDirectory();
+        downloadsDir ??= await getApplicationDocumentsDirectory();
+      } else {
+        downloadsDir = await getApplicationDocumentsDirectory();
+      }
+
+      final String dirPath = downloadsDir.path;
+      final filePath = '$dirPath/${cleanTitle}_$code.pdf';
+
+      // Standardize http to https for S3/API downloads
+      String downloadUrl = widget.pdfUrl;
+      if (downloadUrl.startsWith('http://')) {
+        downloadUrl = downloadUrl.replaceFirst('http://', 'https://');
+      }
+
+      await dio.download(downloadUrl, filePath);
+
+      setState(() {
+        _isDownloading = false;
+      });
+
+      // Show real status bar notification alert
+      await LocalNotificationService.showDownloadNotification(
+        id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+        title: 'Download Complete',
+        body: 'Tap to view your certificate for $title',
+        filePath: filePath,
+        pdfTitle: title,
+      );
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Certificate downloaded successfully to device.'),
+            backgroundColor: Colors.green,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
+    } catch (e) {
+      setState(() {
+        _isDownloading = false;
+      });
+      debugPrint('Error downloading certificate: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Failed to download PDF. Please try again.'),
+            backgroundColor: Colors.red,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
+    }
+  }
 
   @override
   void initState() {
@@ -133,6 +212,22 @@ class _PdfViewerPageState extends State<PdfViewerPage>
           ),
         ),
         actions: [
+          if (_isDownloading)
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: Center(
+                child: SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF0F172A)),
+                ),
+              ),
+            )
+          else
+            IconButton(
+              icon: const Icon(Icons.file_download_rounded, size: 24),
+              onPressed: _downloadPdf,
+            ),
           IconButton(
             icon: const Icon(Icons.info_outline_rounded, size: 22),
             onPressed: () {

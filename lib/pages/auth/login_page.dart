@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:sky_high/core/services/storage_service.dart';
 import 'package:sky_high/core/services/payment_service.dart';
@@ -10,7 +9,7 @@ import 'package:sky_high/pages/dashboard/dashboard_page.dart';
 import 'dart:math' as math;
 import 'dart:async';
 import 'package:sky_high/core/services/localization_service.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:sky_high/pages/auth/register_page.dart';
 import 'package:sky_high/core/theme/app_colors.dart';
 
 class LoginPage extends StatefulWidget {
@@ -273,7 +272,7 @@ class _LoginPageState extends State<LoginPage> {
                             SizedBox(height: screenHeight * 0.04),
 
                             Text(
-                                  'Sky High Elite',
+                                  'Sky High',
                                   style: GoogleFonts.inter(
                                     fontSize: screenWidth * 0.085,
                                     fontWeight: FontWeight.w800,
@@ -591,7 +590,13 @@ class _LoginPageState extends State<LoginPage> {
                                   ),
                                 ),
                                 GestureDetector(
-                                  onTap: () {},
+                                  onTap: () {
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (_) => const RegisterPage(),
+                                      ),
+                                    );
+                                  },
                                   child: Text(
                                     _l10n.tr('create_profile'),
                                     style: GoogleFonts.inter(

@@ -47,6 +47,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
   final TextEditingController _searchController = TextEditingController();
   bool _isSearching = false;
   List<dynamic> _subJobs = [];
+  final Map<int, double> _subJobProgress = {};
 
   // Which job card is currently expanded (null = none)
   int? _expandedJobIndex;
@@ -212,6 +213,41 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
       setState(() {
         _isLoading = false;
       });
+    }
+  }
+
+  Future<void> _fetchSubJobsProgressForJob(int parentJobId) async {
+    final matchingSubs = _subJobs
+        .where((sj) => sj['parent_job_id'] == parentJobId)
+        .toList();
+
+    for (final sj in matchingSubs) {
+      final subJobId = sj['id'];
+      if (subJobId != null) {
+        try {
+          final response = await _dio.get(
+            '${ApiService.baseUrl}/user-progress',
+            queryParameters: {
+              'company_id': widget.company.id,
+              'sub_job_id': subJobId,
+            },
+          );
+          if (response.statusCode == 200 && response.data != null) {
+            final data = response.data;
+            final progressVal =
+                data['progressPercentage'] ?? data['progress'] ?? 0;
+            if (mounted) {
+              setState(() {
+                _subJobProgress[subJobId] = (progressVal is num)
+                    ? progressVal.toDouble()
+                    : 0.0;
+              });
+            }
+          }
+        } catch (e) {
+          debugPrint('Error fetching progress for sub job $subJobId: $e');
+        }
+      }
     }
   }
 
@@ -675,6 +711,9 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                                       _showNoPostAvailableDialog();
                                       return;
                                     }
+                                    if (!isSelected) {
+                                      _fetchSubJobsProgressForJob(job.id);
+                                    }
                                     setState(() {
                                       _expandedJobIndex = isSelected ? null : i;
                                     });
@@ -707,15 +746,17 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                                             children: [
                                               Row(
                                                 children: [
-                                                  Text(
-                                                    job.title,
-                                                    style:
-                                                        GoogleFonts.plusJakartaSans(
-                                                          fontSize: 16,
-                                                          fontWeight:
-                                                              FontWeight.w700,
-                                                          color: _kDark,
-                                                        ),
+                                                  Expanded(
+                                                    child: Text(
+                                                      job.title,
+                                                      style:
+                                                          GoogleFonts.plusJakartaSans(
+                                                            fontSize: 16,
+                                                            fontWeight:
+                                                                FontWeight.w700,
+                                                            color: _kDark,
+                                                          ),
+                                                    ),
                                                   ),
                                                   const SizedBox(width: 12),
                                                   Container(
@@ -808,8 +849,27 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                                               accent: accent,
                                               company: widget.company,
                                               index: idx,
-                                              onTap: () =>
-                                                  _saveStudyProgress(sj),
+                                              onTap: () async {
+                                                await _saveStudyProgress(sj);
+                                                if (!context.mounted) return;
+                                                await Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                    builder: (_) =>
+                                                        StudyLayersPage(
+                                                          company:
+                                                              widget.company,
+                                                          jobId: sj['id'],
+                                                        ),
+                                                  ),
+                                                );
+                                                _fetchSubJobsProgressForJob(
+                                                  sj['parent_job_id'],
+                                                );
+                                              },
+                                              progress:
+                                                  _subJobProgress[sj['id']] ??
+                                                  0.0,
                                             );
                                           }),
                                       ],
@@ -1018,6 +1078,8 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                       Text(
                         _lastStudiedSubJob!['title'] ??
                             _l10n.tr('resume_course'),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 16,
                           fontWeight: FontWeight.w800,
@@ -1384,6 +1446,9 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                             _showNoPostAvailableDialog();
                             return;
                           }
+                          if (!isSelected) {
+                            _fetchSubJobsProgressForJob(job.id);
+                          }
                           setState(() {
                             _expandedJobIndex = isSelected ? null : i;
                           });
@@ -1531,12 +1596,14 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                 ),
               ),
               const SizedBox(width: 10),
-              Text(
-                job.title,
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: _kDark,
+              Expanded(
+                child: Text(
+                  job.title,
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: _kDark,
+                  ),
                 ),
               ),
             ],
@@ -1557,7 +1624,21 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                 accent: accent,
                 company: widget.company,
                 index: i,
-                onTap: () => _saveStudyProgress(sj),
+                onTap: () async {
+                  await _saveStudyProgress(sj);
+                  if (!context.mounted) return;
+                  await Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => StudyLayersPage(
+                        company: widget.company,
+                        jobId: sj['id'],
+                      ),
+                    ),
+                  );
+                  _fetchSubJobsProgressForJob(sj['parent_job_id']);
+                },
+                progress: _subJobProgress[sj['id']] ?? 0.0,
               );
             }),
         ],
@@ -1679,6 +1760,7 @@ class _SubJobTile extends StatelessWidget {
   final ExamItemModel company;
   final int index;
   final VoidCallback onTap;
+  final double progress;
 
   const _SubJobTile({
     required this.subJob,
@@ -1686,11 +1768,14 @@ class _SubJobTile extends StatelessWidget {
     required this.company,
     required this.index,
     required this.onTap,
+    required this.progress,
   });
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final bool isFinished = progress >= 100.0;
+
     return Container(
           margin: const EdgeInsets.only(bottom: 12),
           padding: const EdgeInsets.all(16),
@@ -1707,12 +1792,13 @@ class _SubJobTile extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: accent.withOpacity(0.1),
+                  color: (isFinished ? const Color(0xFF10B981) : accent)
+                      .withOpacity(0.1),
                   borderRadius: BorderRadius.circular(13),
                 ),
                 child: Icon(
                   Icons.rocket_launch_rounded,
-                  color: accent,
+                  color: isFinished ? const Color(0xFF10B981) : accent,
                   size: 20,
                 ),
               ),
@@ -1721,13 +1807,29 @@ class _SubJobTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      subJob['title'] ?? 'Sub Post',
-                      style: GoogleFonts.plusJakartaSans(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: isDark ? Colors.white : const Color(0xFF1A1D2E),
-                      ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            subJob['title'] ?? 'Sub Post',
+                            style: GoogleFonts.plusJakartaSans(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: isDark
+                                  ? Colors.white
+                                  : const Color(0xFF1A1D2E),
+                            ),
+                          ),
+                        ),
+                        if (isFinished) ...[
+                          const SizedBox(width: 6),
+                          const Icon(
+                            Icons.check_circle_rounded,
+                            color: Color(0xFF10B981),
+                            size: 16,
+                          ),
+                        ],
+                      ],
                     ),
                     const SizedBox(height: 6),
                     Wrap(
@@ -1751,29 +1853,18 @@ class _SubJobTile extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               GestureDetector(
-                onTap: () {
-                  onTap();
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => StudyLayersPage(
-                        company: company,
-                        jobId: subJob['id'],
-                      ),
-                    ),
-                  );
-                },
+                onTap: onTap,
                 child: Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 16,
                     vertical: 9,
                   ),
                   decoration: BoxDecoration(
-                    color: accent,
+                    color: isFinished ? const Color(0xFF10B981) : accent,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    'Start',
+                    isFinished ? 'Review' : 'Start',
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,

@@ -9,9 +9,13 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:sky_high/firebase_options.dart';
 import 'package:sky_high/core/theme/app_colors.dart';
 import 'package:sky_high/widgets/connectivity_wrapper.dart';
+import 'package:sky_high/core/services/local_notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  
+  // Initialize local notifications
+  await LocalNotificationService.init();
 
   // Initialize Firebase
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
