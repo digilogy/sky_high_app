@@ -58,6 +58,33 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
   double _progress = 0.0; // Progress fraction (0.0 - 1.0)
   String? _currentCompletedModule;
   String? _nextModule;
+  String? _subJobTitle;
+  String? _parentJobTitle;
+  String? _companyName;
+
+  String get _breadcrumbText {
+    final parts = <String>[];
+    final comp = _companyName ?? widget.company.name;
+    if (comp.isNotEmpty) parts.add(comp);
+    if (_parentJobTitle != null && _parentJobTitle!.trim().isNotEmpty) {
+      parts.add(_parentJobTitle!.trim());
+    }
+    if (_subJobTitle != null && _subJobTitle!.trim().isNotEmpty) {
+      parts.add(_subJobTitle!.trim());
+    }
+    return parts.join(', ');
+  }
+
+  String? get _subJobSubtitleText {
+    if (_parentJobTitle != null && _subJobTitle != null) {
+      return '$_parentJobTitle • $_subJobTitle';
+    } else if (_subJobTitle != null) {
+      return _subJobTitle;
+    } else if (_parentJobTitle != null) {
+      return _parentJobTitle;
+    }
+    return null;
+  }
 
   final String _currentLangCode = 'en';
 
@@ -84,54 +111,71 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
         'type': 'basic_info',
         'title': _l10n.tr('mod_basic_info'),
         'icon': Icons.info_outline_rounded,
+        'color': const Color(0xFF2563EB), // Blue
+        'points': 25,
       },
       {
-        'type': 'syllabus',
-        'title': _l10n.tr('mod_syllabus'),
+        'type': 'syllabus_prep_plan',
+        'title': _l10n.tr('mod_syllabus_prep_plan'),
         'icon': Icons.menu_book_rounded,
+        'color': const Color(0xFF10B981), // Emerald Green
+        'points': 50,
       },
       {
-        'type': 'preparation_plan',
-        'title': _l10n.tr('mod_prep_plan'),
-        'icon': Icons.track_changes_rounded,
+        'type': 'mcq_pyq_pdf',
+        'title': _l10n.tr('mod_mcq_pyq_pdf'),
+        'icon': Icons.picture_as_pdf_rounded,
+        'color': const Color(0xFF06B6D4), // Teal / Cyan
+        'points': 75,
       },
       {
         'type': 'notes',
         'title': _l10n.tr('mod_notes'),
         'icon': Icons.article_outlined,
-      },
-      {
-        'type': 'pyq',
-        'title': _l10n.tr('mod_pyq'),
-        'icon': Icons.history_rounded,
+        'color': const Color(0xFF8B5CF6), // Purple / Violet
+        'points': 100,
       },
       {
         'type': 'mcq',
         'title': _l10n.tr('mod_mcq'),
         'icon': Icons.quiz_outlined,
+        'color': const Color(0xFFF59E0B), // Amber
+        'points': 125,
+      },
+      {
+        'type': 'pyq',
+        'title': _l10n.tr('mod_pyq'),
+        'icon': Icons.history_rounded,
+        'color': const Color(0xFFF97316), // Orange
+        'points': 150,
       },
       {
         'type': 'video',
         'title': _l10n.tr('mod_video_lessons'),
         'icon': Icons.videocam_rounded,
+        'color': const Color(0xFFF43F5E), // Rose / Red
+        'points': 175,
       },
       {
         'type': 'mock_test',
         'title': _l10n.tr('mod_test_series'),
-        'icon': Icons.quiz_outlined,
+        'icon': Icons.military_tech_rounded,
+        'color': const Color(0xFF4F46E5), // Indigo
+        'points': 200,
       },
     ];
     _selectedModuleIndex = widget.initialModuleIndex ?? 0;
     _checkSubscription();
+    _fetchSubJobDetails();
     _fetchApiLayers();
     _fetchUserProgress();
     _checkContentAvailability();
 
     // Trigger initial data fetch based on selected module
     if (_selectedModuleIndex == 4) {
-      _fetchMcqSets('pyq');
-    } else if (_selectedModuleIndex == 5) {
       _fetchMcqSets('mcq');
+    } else if (_selectedModuleIndex == 5) {
+      _fetchMcqSets('pyq');
     } else if (_selectedModuleIndex == 7) {
       _fetchMockTests();
     }
@@ -174,11 +218,11 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
   /// Module key list aligned with _moduleGroups order
   static const List<String> _moduleKeys = [
     'basic_info',
-    'syllabus',
-    'preparation_plan',
+    'syllabus_prep_plan',
+    'mcq_pyq_pdf',
     'notes',
-    'pyq',
     'mcq',
+    'pyq',
     'video',
     'mock_test',
   ];
@@ -191,6 +235,8 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
         return parsed - 1;
       }
     }
+    // Also support legacy keys if returned
+    if (moduleId == 'syllabus' || moduleId == 'preparation_plan') return 1;
     return _moduleKeys.indexOf(moduleId);
   }
 
@@ -306,28 +352,54 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
   }
 
   bool _isModuleEmpty(int index) {
-    if (index == 0 || index == 1) return false; // basic_info and syllabus always have content
+    if (index == 0) return false; // basic_info always has content
     final group = _moduleGroups[index];
     final String type = group['type'];
-    if (type == 'preparation_plan') {
-      return !_apiLayers.any((l) => l.layer == 'preparation_plan');
+    if (type == 'syllabus_prep_plan') {
+      return !_apiLayers.any((l) =>
+          l.layer.toLowerCase() == 'syllabus' ||
+          l.layer.toLowerCase() == 'preparation_plan');
+    }
+    if (type == 'mcq_pyq_pdf') {
+      return !_apiLayers.any((l) => l.layer.toLowerCase() == 'mcq_pyq_pdf');
     }
     if (type == 'notes') {
-      return !_apiLayers.any((l) => l.layer == 'notes');
-    }
-    if (type == 'pyq') {
-      return !_hasPyq;
+      return !_apiLayers.any((l) => l.layer.toLowerCase() == 'notes');
     }
     if (type == 'mcq') {
       return !_hasMcq;
     }
+    if (type == 'pyq') {
+      return !_hasPyq;
+    }
     if (type == 'video') {
-      return !_apiLayers.any((l) => l.layer == 'video');
+      return !_apiLayers.any((l) => l.layer.toLowerCase() == 'video');
     }
     if (type == 'mock_test') {
       return !_hasMock;
     }
-    return true;
+    return false;
+  }
+
+  Future<void> _fetchSubJobDetails() async {
+    if (widget.jobId == null) return;
+    try {
+      final response = await _dio.get(
+        '${ApiService.baseUrl}/admin/sub-posted-jobs/${widget.jobId}',
+      );
+      if (response.statusCode == 200 && response.data != null) {
+        final data = response.data;
+        if (mounted) {
+          setState(() {
+            _companyName = data['company_name'] ?? _companyName;
+            _parentJobTitle = data['parent_job_title'] ?? _parentJobTitle;
+            _subJobTitle = data['title'] ?? _subJobTitle;
+          });
+        }
+      }
+    } catch (e) {
+      debugPrint('Error fetching sub job details: $e');
+    }
   }
 
   Future<void> _fetchApiLayers() async {
@@ -347,6 +419,11 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
           _apiLayers = data
               .map((json) => StudyLayerModel.fromJson(json))
               .toList();
+          if (_apiLayers.isNotEmpty) {
+            _companyName ??= _apiLayers.first.companyName;
+            _parentJobTitle ??= _apiLayers.first.jobTitle;
+            _subJobTitle ??= _apiLayers.first.subJobTitle;
+          }
           _isLoading = false;
         });
 
@@ -451,7 +528,7 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  widget.company.name,
+                  _companyName ?? widget.company.name,
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
@@ -462,34 +539,42 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                   overflow: TextOverflow.ellipsis,
                 ),
                 Text(
-                  _l10n.tr('learning_journey'),
+                  _subJobSubtitleText ?? _l10n.tr('learning_journey'),
                   style: GoogleFonts.inter(
-                    fontSize: 9,
-                    fontWeight: FontWeight.w800,
-                    color: isDark ? const Color(0xFF818CF8) : Colors.blue,
-                    letterSpacing: 1.2,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                    color: isDark ? const Color(0xFF818CF8) : const Color(0xFF3B82F6),
+                    letterSpacing: 0.5,
                   ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ],
             ),
           ),
           actions: [
-            IconButton(
-              icon: Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: isDark
-                      ? const Color(0xFF818CF8).withOpacity(0.15)
-                      : Colors.blue.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(
-                  Icons.menu_open_rounded,
-                  color: isDark ? const Color(0xFF818CF8) : Colors.blue,
-                  size: 20,
-                ),
-              ),
-              onPressed: () => _scaffoldKey.currentState?.openDrawer(),
+            Builder(
+              builder: (context) {
+                final currentModColor = (_selectedModuleIndex < _moduleGroups.length
+                        ? _moduleGroups[_selectedModuleIndex]['color'] as Color?
+                        : null) ??
+                    Colors.blue;
+                return IconButton(
+                  icon: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: currentModColor.withOpacity(isDark ? 0.2 : 0.1),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Icon(
+                      Icons.menu_open_rounded,
+                      color: currentModColor,
+                      size: 20,
+                    ),
+                  ),
+                  onPressed: () => _scaffoldKey.currentState?.openDrawer(),
+                );
+              },
             ),
             const SizedBox(width: 8),
           ],
@@ -502,6 +587,8 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
           isPaidUser: _isPaidUser,
           isLoggedIn: _isLoggedIn,
           l10n: _l10n,
+          companyName: _companyName ?? widget.company.name,
+          subJobSubtitle: _subJobSubtitleText,
           onModuleSelected: (index, group) {
             _switchToModule(index, group, closeDrawer: true);
           },
@@ -560,9 +647,9 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
       'timestamp': DateTime.now().toIso8601String(),
     });
     if (index == 4) {
-      _fetchMcqSets('pyq');
-    } else if (index == 5) {
       _fetchMcqSets('mcq');
+    } else if (index == 5) {
+      _fetchMcqSets('pyq');
     } else if (index == 7 && _mockTests.isEmpty) {
       _fetchMockTests();
     }
@@ -635,89 +722,141 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
   }
 
   Widget _buildContentHeader(String title, {required int index}) {
-    final Color color = AppColors.primaryButton;
+    final Color color = (index < _moduleGroups.length
+            ? _moduleGroups[index]['color'] as Color?
+            : null) ??
+        AppColors.primaryButton;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF1E293B) : Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: isDark ? Colors.white10 : const Color(0xFFF1F5F9),
+          color: color.withOpacity(isDark ? 0.35 : 0.2),
+          width: 1.5,
         ),
         boxShadow: isDark
-            ? []
+            ? [
+                BoxShadow(
+                  color: color.withOpacity(0.12),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ]
             : [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.04),
+                  color: color.withOpacity(0.08),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),
               ],
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Top pill with company, parent job, and sub job name
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
-              borderRadius: BorderRadius.circular(30),
-              border: isDark ? Border.all(color: Colors.white10) : null,
+              color: color.withOpacity(isDark ? 0.2 : 0.08),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: color.withOpacity(isDark ? 0.35 : 0.2),
+              ),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
-                  padding: const EdgeInsets.all(2),
-                  decoration: BoxDecoration(
-                    color: color,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    Icons.stars_rounded,
-                    color: Colors.white,
-                    size: 12,
-                  ),
+                Icon(
+                  Icons.auto_awesome,
+                  size: 11,
+                  color: color,
                 ),
-                const SizedBox(width: 6),
-                Text(
-                  '${_l10n.tr('mod_prefix')} ${index + 1}',
-                  style: GoogleFonts.plusJakartaSans(
-                    color: color,
-                    fontSize: 9,
-                    fontWeight: FontWeight.w800,
+                const SizedBox(width: 5),
+                Flexible(
+                  child: Text(
+                    _breadcrumbText,
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                      color: color,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 20),
-          Expanded(
-            child: Text(
-              title,
-              style: GoogleFonts.plusJakartaSans(
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-                color: isDark ? Colors.white : const Color(0xFF1E293B),
-                height: 1.2,
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(
+                  color: color.withOpacity(isDark ? 0.2 : 0.08),
+                  borderRadius: BorderRadius.circular(30),
+                  border: Border.all(
+                    color: color.withOpacity(isDark ? 0.4 : 0.25),
+                  ),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(2),
+                      decoration: BoxDecoration(
+                        color: color,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.stars_rounded,
+                        color: Colors.white,
+                        size: 12,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      '${_l10n.tr('mod_prefix')} ${index + 1}',
+                      style: GoogleFonts.plusJakartaSans(
+                        color: color,
+                        fontSize: 9,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              maxLines: 2,
-              softWrap: true,
-            ),
-          ),
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: Image.asset('assets/Icons/books.jpg', fit: BoxFit.contain),
-            ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  title,
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: isDark ? Colors.white : const Color(0xFF1E293B),
+                    height: 1.2,
+                  ),
+                  maxLines: 2,
+                  softWrap: true,
+                ),
+              ),
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: Image.asset('assets/Icons/books.jpg', fit: BoxFit.contain),
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -1412,9 +1551,9 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                           _selectedModuleIndex = nextIndex;
                           _selectedChapterName = null;
                           if (_selectedModuleIndex == 4) {
-                            _fetchMcqSets('pyq');
-                          } else if (_selectedModuleIndex == 5) {
                             _fetchMcqSets('mcq');
+                          } else if (_selectedModuleIndex == 5) {
+                            _fetchMcqSets('pyq');
                           } else if (_selectedModuleIndex == 7 && _mockTests.isEmpty) {
                             _fetchMockTests();
                           }
@@ -1432,9 +1571,9 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                               _selectedModuleIndex = nextIndex;
                               _selectedChapterName = null;
                               if (_selectedModuleIndex == 4) {
-                                _fetchMcqSets('pyq');
-                              } else if (_selectedModuleIndex == 5) {
                                 _fetchMcqSets('mcq');
+                              } else if (_selectedModuleIndex == 5) {
+                                _fetchMcqSets('pyq');
                               } else if (_selectedModuleIndex == 7 && _mockTests.isEmpty) {
                                 _fetchMockTests();
                               }
@@ -1460,9 +1599,9 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                         _selectedModuleIndex = nextIndex;
                         _selectedChapterName = null;
                         if (_selectedModuleIndex == 4) {
-                          _fetchMcqSets('pyq');
-                        } else if (_selectedModuleIndex == 5) {
                           _fetchMcqSets('mcq');
+                        } else if (_selectedModuleIndex == 5) {
+                          _fetchMcqSets('pyq');
                         } else if (_selectedModuleIndex == 7 && _mockTests.isEmpty) {
                           _fetchMockTests();
                         }
@@ -1478,9 +1617,9 @@ class _StudyLayersPageState extends State<StudyLayersPage> {
                 _selectedChapterName = null;
 
                 if (_selectedModuleIndex == 4) {
-                  _fetchMcqSets('pyq');
-                } else if (_selectedModuleIndex == 5) {
                   _fetchMcqSets('mcq');
+                } else if (_selectedModuleIndex == 5) {
+                  _fetchMcqSets('pyq');
                 } else if (_selectedModuleIndex == 7 && _mockTests.isEmpty) {
                   _fetchMockTests();
                 }

@@ -19,6 +19,9 @@ class StudyLayerModel {
   final int? subJobId;
   final int? jobId;
   final int? isActive;
+  final String? companyName;
+  final String? jobTitle;
+  final String? subJobTitle;
   final List<String> imagesGallery;
 
   StudyLayerModel({
@@ -48,6 +51,9 @@ class StudyLayerModel {
     this.subJobId,
     this.jobId,
     this.isActive,
+    this.companyName,
+    this.jobTitle,
+    this.subJobTitle,
     this.imagesGallery = const [],
   });
 
@@ -79,6 +85,9 @@ class StudyLayerModel {
       subJobId: json['sub_job_id'],
       jobId: json['job_id'],
       isActive: json['is_active'],
+      companyName: json['company_name'],
+      jobTitle: json['job_title'],
+      subJobTitle: json['sub_job_title'],
       imagesGallery: _parseImagesGallery(json['images_gallery']),
     );
   }
@@ -194,13 +203,21 @@ class StudyLayerModel {
       case 'basic_info':
         return 1;
       case 'syllabus':
-        return 2;
       case 'preparation_plan':
+      case 'syllabus_prep_plan':
+        return 2;
+      case 'mcq_pyq_pdf':
         return 3;
       case 'notes':
         return 4;
+      case 'mcq':
+        return 5;
+      case 'pyq':
+        return 6;
       case 'video':
         return 7;
+      case 'mock_test':
+        return 8;
       default:
         return 0;
     }

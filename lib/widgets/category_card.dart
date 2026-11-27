@@ -19,8 +19,8 @@ class CategoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = Color(category.displayColorValue);
-    final double topPadding = index % 2 == 0 ? 32 : 20;
-    final double bottomPadding = index % 2 == 0 ? 24 : 16;
+    const double topPadding = 24;
+    const double bottomPadding = 20;
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
@@ -88,11 +88,11 @@ class CategoryCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 14),
-                    // Title
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
+                    // Title with fixed height to ensure uniform card height across 1-line and 2-line titles
+                    SizedBox(
+                      height: 38,
+                      child: Center(
+                        child: Text(
                           category.title.toUpperCase(),
                           textAlign: TextAlign.center,
                           maxLines: 2,
@@ -104,7 +104,7 @@ class CategoryCard extends StatelessWidget {
                             height: 1.2,
                           ),
                         ),
-                      ],
+                      ),
                     ),
                     const SizedBox(height: 14),
                     // Bottom Row

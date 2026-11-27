@@ -13,7 +13,7 @@ class PopularPostingSection extends StatelessWidget {
   const PopularPostingSection({super.key, required this.postedJobsFuture});
 
   // Keyword-based image finder to "search image by name/title"
-  String _getImageUrlByJobTitle(String title) {
+  String? _getImageUrlByJobTitle(String title) {
     final name = title.toLowerCase();
 
     // Technical / Engineering
@@ -29,8 +29,45 @@ class PopularPostingSection extends StatelessWidget {
         name.contains('executive')) {
       return 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=400&auto=format&fit=crop';
     }
-    // Any invalid/unmapped name will return a broken URL to trigger the default fallback image
-    return 'https://images.unsplash.com/broken-url-to-trigger-error-widget-fallback';
+    // Banking / Finance / Accounting / Clerk / Assistant
+    if (name.contains('bank') ||
+        name.contains('clerk') ||
+        name.contains('finance') ||
+        name.contains('account') ||
+        name.contains('assistant')) {
+      return 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=400&auto=format&fit=crop';
+    }
+    // Police / Defense / Security
+    if (name.contains('police') ||
+        name.contains('constable') ||
+        name.contains('security') ||
+        name.contains('defense') ||
+        name.contains('defence')) {
+      return 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?q=80&w=400&auto=format&fit=crop';
+    }
+    // Medical / Healthcare / Nursing
+    if (name.contains('nurse') ||
+        name.contains('medical') ||
+        name.contains('doctor') ||
+        name.contains('health')) {
+      return 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=400&auto=format&fit=crop';
+    }
+    // Teaching / Education
+    if (name.contains('teacher') ||
+        name.contains('professor') ||
+        name.contains('faculty') ||
+        name.contains('lecturer')) {
+      return 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=400&auto=format&fit=crop';
+    }
+    // IT / Software / Computer
+    if (name.contains('developer') ||
+        name.contains('programmer') ||
+        name.contains('software') ||
+        name.contains('computer')) {
+      return 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=400&auto=format&fit=crop';
+    }
+    // Return null for unmapped titles to directly use the local asset fallback
+    return null;
   }
 
   @override
@@ -145,22 +182,31 @@ class PopularPostingSection extends StatelessWidget {
                           ),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(12),
-                            child: CachedNetworkImage(
-                              imageUrl: imageUrl,
-                              fit: BoxFit.cover,
-                              placeholder: (context, url) => Container(
-                                color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
-                                child: const Center(
-                                  child: CircularProgressIndicator.adaptive(
-                                    strokeWidth: 2,
+                            child: (imageUrl != null && imageUrl.isNotEmpty)
+                                ? CachedNetworkImage(
+                                    imageUrl: imageUrl,
+                                    fit: BoxFit.cover,
+                                    placeholder: (context, url) => Container(
+                                      color: isDark
+                                          ? const Color(0xFF1E293B)
+                                          : const Color(0xFFF1F5F9),
+                                      child: const Center(
+                                        child:
+                                            CircularProgressIndicator.adaptive(
+                                          strokeWidth: 2,
+                                        ),
+                                      ),
+                                    ),
+                                    errorWidget: (context, url, error) =>
+                                        Image.asset(
+                                      'assets/Images/dashboard2.jpg',
+                                      fit: BoxFit.cover,
+                                    ),
+                                  )
+                                : Image.asset(
+                                    'assets/Images/dashboard2.jpg',
+                                    fit: BoxFit.cover,
                                   ),
-                                ),
-                              ),
-                              errorWidget: (context, url, error) => Image.asset(
-                                'assets/Images/dashboard2.jpg',
-                                fit: BoxFit.cover,
-                              ),
-                            ),
                           ),
                         ),
                       ),

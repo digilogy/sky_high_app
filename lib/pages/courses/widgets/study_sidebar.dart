@@ -16,6 +16,8 @@ class StudySidebar extends StatelessWidget {
   final VoidCallback onLockedAlert;
   final Function(int completedIndex) onMarkCompleted;
   final bool Function(int index) isModuleEmpty;
+  final String? companyName;
+  final String? subJobSubtitle;
 
   const StudySidebar({
     super.key,
@@ -31,6 +33,8 @@ class StudySidebar extends StatelessWidget {
     required this.onLockedAlert,
     required this.onMarkCompleted,
     required this.isModuleEmpty,
+    this.companyName,
+    this.subJobSubtitle,
   });
 
   @override
@@ -43,34 +47,76 @@ class StudySidebar extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Header
+            // Header with Exam, Learning Journey, and Sub Job Title
             Padding(
-              padding: const EdgeInsets.fromLTRB(24, 20, 12, 10),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              padding: const EdgeInsets.fromLTRB(24, 16, 16, 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          companyName ?? 'SKY HIGH',
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w800,
+                            color: isDark ? Colors.white : const Color(0xFF1E293B),
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () => Navigator.pop(context),
+                        padding: EdgeInsets.zero,
+                        constraints: const BoxConstraints(),
+                        icon: Container(
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.close_rounded,
+                            color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+                            size: 18,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    l10n.tr('learning_journey'),
+                    style: GoogleFonts.inter(
+                      fontSize: 9,
+                      fontWeight: FontWeight.w800,
+                      color: const Color(0xFF3B82F6),
+                      letterSpacing: 1.0,
+                    ),
+                  ),
+                  if (subJobSubtitle != null && subJobSubtitle!.isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      subJobSubtitle!,
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: isDark ? Colors.white70 : const Color(0xFF64748B),
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                  const SizedBox(height: 12),
                   Text(
                     l10n.tr('modules'),
                     style: GoogleFonts.plusJakartaSans(
-                      fontSize: 16,
+                      fontSize: 12,
                       fontWeight: FontWeight.w800,
-                      color: isDark ? Colors.white : const Color(0xFF1E293B),
+                      color: isDark ? Colors.white54 : const Color(0xFF94A3B8),
                       letterSpacing: 0.5,
-                    ),
-                  ),
-                  IconButton(
-                    onPressed: () => Navigator.pop(context),
-                    icon: Container(
-                      padding: const EdgeInsets.all(6),
-                      decoration: BoxDecoration(
-                        color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        Icons.close_rounded,
-                        color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
-                        size: 18,
-                      ),
                     ),
                   ),
                 ],
@@ -224,27 +270,43 @@ class StudySidebar extends StatelessWidget {
   ) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final List<Color> modColors = [
-      const Color(0xFF101844), // Indigo
-      const Color(0xFFF43F5E), // Rose
-      const Color(0xFF10B981), // Emerald
-      const Color(0xFFF59E0B), // Amber
-      const Color(0xFF3B82F6), // Blue
-      const Color(0xFF8B5CF6), // Violet
-      const Color(0xFF0EA5E9), // Sky
+      const Color(0xFF2563EB), // Module 1: Blue
+      const Color(0xFF10B981), // Module 2: Emerald Green
+      const Color(0xFF06B6D4), // Module 3: Teal
+      const Color(0xFF8B5CF6), // Module 4: Purple
+      const Color(0xFFF59E0B), // Module 5: Amber
+      const Color(0xFFF97316), // Module 6: Orange
+      const Color(0xFFF43F5E), // Module 7: Rose
+      const Color(0xFF4F46E5), // Module 8: Indigo
     ];
-    final Color color = modColors[index % modColors.length];
+    final Color color =
+        (group['color'] as Color?) ?? modColors[index % modColors.length];
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF0F172A) : Colors.white,
         borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: isSelected
+              ? color.withOpacity(isDark ? 0.6 : 0.4)
+              : (isDark ? Colors.white10 : const Color(0xFFF1F5F9)),
+          width: isSelected ? 1.5 : 1.0,
+        ),
         boxShadow: isDark
-            ? []
+            ? (isSelected
+                ? [
+                    BoxShadow(
+                      color: color.withOpacity(0.2),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ]
+                : [])
             : [
                 BoxShadow(
                   color: isSelected
-                      ? color.withOpacity(0.12)
+                      ? color.withOpacity(0.15)
                       : Colors.black.withOpacity(0.03),
                   blurRadius: 15,
                   offset: const Offset(0, 6),
@@ -459,15 +521,47 @@ class StudySidebar extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(
-                        '${l10n.tr('module_prefix')} ${index + 1}',
-                        style: GoogleFonts.plusJakartaSans(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w800,
-                          color: color,
-                          letterSpacing: 0.5,
-                        ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            '${l10n.tr('module_prefix')} ${index + 1}',
+                            style: GoogleFonts.plusJakartaSans(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              color: color,
+                              letterSpacing: 0.5,
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: isDark ? const Color(0xFF78350F).withOpacity(0.3) : const Color(0xFFFEF3C7),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.star_rounded,
+                                  color: Color(0xFFF59E0B),
+                                  size: 11,
+                                ),
+                                const SizedBox(width: 2),
+                                Text(
+                                  '${group['points'] ?? ((index + 1) * 25)}',
+                                  style: GoogleFonts.plusJakartaSans(
+                                    fontSize: 9,
+                                    fontWeight: FontWeight.w800,
+                                    color: const Color(0xFFD97706),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
+                      const SizedBox(height: 2),
                       Row(
                         children: [
                           Expanded(
@@ -507,7 +601,6 @@ class StudySidebar extends StatelessWidget {
                                     ),
                                   ),
                                 ),
-
                             ],
                           ),
                         ],

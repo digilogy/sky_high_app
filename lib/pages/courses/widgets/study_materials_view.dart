@@ -4,6 +4,7 @@ import 'package:sky_high/core/services/localization_service.dart';
 import 'package:sky_high/core/theme/app_colors.dart';
 import 'package:sky_high/data/models/study_layer_model.dart';
 import 'package:sky_high/pages/study_materials/pdf_viewer_page.dart';
+import 'package:sky_high/pages/study_materials/document_viewer_page.dart';
 import 'package:sky_high/pages/courses/video_player_page.dart';
 import 'chapter_folders_view.dart';
 
@@ -37,18 +38,69 @@ class StudyMaterialsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isSyllabusAndPrepPlan = layerName.toLowerCase() == 'syllabus_prep_plan';
+
+    if (isSyllabusAndPrepPlan) {
+      final syllabusItems = apiLayers
+          .where((item) => item.layer.toLowerCase() == 'syllabus')
+          .toList();
+      final prepPlanItems = apiLayers
+          .where((item) => item.layer.toLowerCase() == 'preparation_plan')
+          .toList();
+
+      if (syllabusItems.isEmpty && prepPlanItems.isEmpty) {
+        return emptyContent;
+      }
+
+      return SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (syllabusItems.isNotEmpty) ...[
+              _buildCombinedSectionHeader(
+                title: 'Syllabus',
+                icon: Icons.menu_book_rounded,
+                color: const Color(0xFF10B981),
+              ),
+              const SizedBox(height: 12),
+              ...syllabusItems.map(
+                (item) => _buildLayerContentCard(context, item, isGrid: false),
+              ),
+              const SizedBox(height: 24),
+            ],
+            if (prepPlanItems.isNotEmpty) ...[
+              _buildCombinedSectionHeader(
+                title: 'Preparation Plan',
+                icon: Icons.track_changes_rounded,
+                color: const Color(0xFFF59E0B),
+              ),
+              const SizedBox(height: 12),
+              ...prepPlanItems.map(
+                (item) => _buildLayerContentCard(context, item, isGrid: false),
+              ),
+            ],
+          ],
+        ),
+      );
+    }
+
     final filteredItems = apiLayers
         .where((item) => item.layer.toLowerCase() == layerName.toLowerCase())
         .toList();
 
     if (filteredItems.isEmpty) {
-      return (selectedModuleIndex >= 3 && selectedModuleIndex <= 7)
+      return (selectedModuleIndex >= 2 && selectedModuleIndex <= 7)
           ? dummyFoldersView
           : emptyContent;
     }
 
-    // Always show folders first if no chapter is selected (Skip for first 3 modules)
-    if (selectedChapterName == null && selectedModuleIndex >= 3) {
+    // Always show folders first if no chapter is selected (for modules with chapter/topic hierarchy)
+    final bool hasChapters = layerName.toLowerCase() == 'notes' ||
+        layerName.toLowerCase() == 'mcq_pyq_pdf' ||
+        (selectedModuleIndex >= 2 && layerName.toLowerCase() != 'basic_info');
+
+    if (selectedChapterName == null && hasChapters) {
       return _buildRealChapterFoldersView(context, filteredItems);
     }
 
@@ -339,6 +391,36 @@ class StudyMaterialsView extends StatelessWidget {
     }
   }
 
+  Widget _buildCombinedSectionHeader({
+    required String title,
+    required IconData icon,
+    required Color color,
+  }) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.withOpacity(0.2)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 16, color: color),
+          const SizedBox(width: 8),
+          Text(
+            title,
+            style: GoogleFonts.plusJakartaSans(
+              fontSize: 14,
+              fontWeight: FontWeight.w800,
+              color: color,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildGridResourceCard(
     BuildContext context,
     StudyLayerModel item,
@@ -347,7 +429,7 @@ class StudyMaterialsView extends StatelessWidget {
     String date,
     bool isLocked,
   ) {
-    final bool isPdf = url?.toLowerCase().endsWith('.pdf') ?? false;
+    final format = detectDocumentFormat(url);
     final Color color = AppColors.primaryButton;
 
     return Container(
@@ -370,23 +452,7 @@ class StudyMaterialsView extends StatelessWidget {
             if (isLocked) {
               onLockedAlert();
             } else if (url != null) {
-              if (isPdf) {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => PdfViewerPage(pdfUrl: url, title: title),
-                  ),
-                );
-              } else {
-                print('🎥 Launching video player with URL: $url');
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) =>
-                        VideoPlayerPage(videoUrl: url, title: title),
-                  ),
-                );
-              }
+              _openResource(context, url, title, format);
             }
           },
           borderRadius: BorderRadius.circular(20),
@@ -395,7 +461,7 @@ class StudyMaterialsView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildResourceIcon(isPdf),
+                _buildResourceIcon(format),
                 const Spacer(),
                 Text(
                   title,
@@ -429,7 +495,7 @@ class StudyMaterialsView extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        isPdf ? 'View PDF' : 'Watch Video',
+                        _getActionText(format),
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
@@ -453,34 +519,61 @@ class StudyMaterialsView extends StatelessWidget {
     );
   }
 
-  Widget _buildResourceIcon(bool isPdf) {
+  Widget _buildResourceIcon(DocumentFormat format) {
+    Color bg;
+    Color fg;
+    String tag;
+    IconData icon;
+
+    switch (format) {
+      case DocumentFormat.word:
+        bg = const Color(0xFFDBEAFE);
+        fg = const Color(0xFF2563EB);
+        tag = 'DOC';
+        icon = Icons.description_rounded;
+        break;
+      case DocumentFormat.ppt:
+        bg = const Color(0xFFFFEDD5);
+        fg = const Color(0xFFEA580C);
+        tag = 'PPT';
+        icon = Icons.slideshow_rounded;
+        break;
+      case DocumentFormat.video:
+        bg = const Color(0xFFEDE9FE);
+        fg = const Color(0xFF7C3AED);
+        tag = 'VIDEO';
+        icon = Icons.play_circle_filled_rounded;
+        break;
+      case DocumentFormat.pdf:
+      default:
+        bg = const Color(0xFFFFE4E6);
+        fg = const Color(0xFFFB7185);
+        tag = 'PDF';
+        icon = Icons.picture_as_pdf_rounded;
+        break;
+    }
+
     return Container(
       width: 50,
       height: 65,
       decoration: BoxDecoration(
-        color: const Color(0xFFFFE4E6),
+        color: bg,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Stack(
         alignment: Alignment.center,
         children: [
-          Icon(
-            isPdf
-                ? Icons.description_rounded
-                : Icons.play_circle_filled_rounded,
-            color: const Color(0xFFFB7185),
-            size: 32,
-          ),
+          Icon(icon, color: fg, size: 28),
           Positioned(
-            bottom: 8,
+            bottom: 6,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
               decoration: BoxDecoration(
-                color: const Color(0xFFFB7185),
+                color: fg,
                 borderRadius: BorderRadius.circular(3),
               ),
               child: Text(
-                isPdf ? 'PDF' : 'VIDEO',
+                tag,
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 7,
                   fontWeight: FontWeight.w900,
@@ -602,9 +695,7 @@ class StudyMaterialsView extends StatelessWidget {
   ) {
     if (url == null && !isLocked) return const SizedBox.shrink();
 
-    final bool isPdf = url?.toLowerCase().endsWith('.pdf') ?? false;
-    final bool isVideo = url?.toLowerCase().endsWith('.mp4') == true ||
-        url?.toLowerCase().endsWith('.m3u8') == true;
+    final format = detectDocumentFormat(url);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
@@ -650,7 +741,7 @@ class StudyMaterialsView extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           if (url != null && !isLocked)
-            _buildActionButton(context, title, url, isPdf, isVideo)
+            _buildActionButton(context, title, url, format)
           else
             _buildNotAvailablePrompt(),
         ],
@@ -689,28 +780,10 @@ class StudyMaterialsView extends StatelessWidget {
     BuildContext context,
     String title,
     String url,
-    bool isPdf,
-    bool isVideo,
+    DocumentFormat format,
   ) {
     return ElevatedButton(
-      onPressed: () {
-        if (isPdf) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => PdfViewerPage(pdfUrl: url, title: title),
-            ),
-          );
-        } else if (isVideo) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) =>
-                  VideoPlayerPage(videoUrl: url, title: title),
-            ),
-          );
-        }
-      },
+      onPressed: () => _openResource(context, url, title, format),
       style: ElevatedButton.styleFrom(
         backgroundColor: AppColors.primaryButton,
         foregroundColor: Colors.white,
@@ -722,18 +795,62 @@ class StudyMaterialsView extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(
-            isPdf
-                ? Icons.picture_as_pdf_rounded
-                : Icons.play_circle_fill_rounded,
+            _getActionIcon(format),
             size: 20,
           ),
           const SizedBox(width: 10),
           Text(
-            isPdf ? 'View PDF' : 'Watch Video',
+            _getActionText(format),
             style: GoogleFonts.inter(fontWeight: FontWeight.bold),
           ),
         ],
       ),
     );
+  }
+
+  String _getActionText(DocumentFormat format) {
+    switch (format) {
+      case DocumentFormat.word:
+        return 'View Document';
+      case DocumentFormat.ppt:
+        return 'View PPT';
+      case DocumentFormat.video:
+        return 'Watch Video';
+      case DocumentFormat.pdf:
+      default:
+        return 'View PDF';
+    }
+  }
+
+  IconData _getActionIcon(DocumentFormat format) {
+    switch (format) {
+      case DocumentFormat.word:
+        return Icons.description_rounded;
+      case DocumentFormat.ppt:
+        return Icons.slideshow_rounded;
+      case DocumentFormat.video:
+        return Icons.play_circle_fill_rounded;
+      case DocumentFormat.pdf:
+      default:
+        return Icons.picture_as_pdf_rounded;
+    }
+  }
+
+  void _openResource(
+    BuildContext context,
+    String url,
+    String title,
+    DocumentFormat format,
+  ) {
+    if (format == DocumentFormat.video) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => VideoPlayerPage(videoUrl: url, title: title),
+        ),
+      );
+    } else {
+      DocumentViewerPage.open(context, url, title);
+    }
   }
 }

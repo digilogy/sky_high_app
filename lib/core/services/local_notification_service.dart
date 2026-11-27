@@ -16,10 +16,11 @@ class LocalNotificationService {
           requestSoundPermission: true,
         );
 
-    const InitializationSettings initializationSettings = InitializationSettings(
-      android: initializationSettingsAndroid,
-      iOS: initializationSettingsIOS,
-    );
+    const InitializationSettings initializationSettings =
+        InitializationSettings(
+          android: initializationSettingsAndroid,
+          iOS: initializationSettingsIOS,
+        );
 
     await _notificationsPlugin.initialize(
       settings: initializationSettings,
@@ -42,7 +43,8 @@ class LocalNotificationService {
     // Request permissions for Android 13+
     _notificationsPlugin
         .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
+          AndroidFlutterLocalNotificationsPlugin
+        >()
         ?.requestNotificationsPermission();
   }
 
@@ -53,14 +55,15 @@ class LocalNotificationService {
     required String filePath,
     required String pdfTitle,
   }) async {
-    const AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
-      'certificate_downloads',
-      'Certificate Downloads',
-      channelDescription: 'Notifications for downloaded certificates',
-      importance: Importance.max,
-      priority: Priority.high,
-      showWhen: true,
-    );
+    const AndroidNotificationDetails androidDetails =
+        AndroidNotificationDetails(
+          'certificate_downloads',
+          'Certificate Downloads',
+          channelDescription: 'Notifications for downloaded certificates',
+          importance: Importance.max,
+          priority: Priority.high,
+          showWhen: true,
+        );
 
     const DarwinNotificationDetails iosDetails = DarwinNotificationDetails(
       presentAlert: true,
